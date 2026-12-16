@@ -61,6 +61,12 @@ weights are not retroactively changed.
 
 ## Current Experiments
 
+**[TOE v1.0 research notebook](experiments/toe-v1/README.md)** ·
+[60 interactive sandboxes and reproduction bundles](experiments/toe-v1/INDEX.md).
+The four-role model has an exact recoverability boundary. Its asymmetric
+information order still admits a static solution. These exploratory results
+provide no experimental confirmation of a physical switch.
+
 Switch clock/EM/environment gate successes are **synthetic methodology only**.
 Their modeled injected candidate is not an observed physical signal. The existing
 three CI edge-case tests are engineering software checks, not physical GV evidence.

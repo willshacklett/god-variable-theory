@@ -1,0 +1,3818 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 09 · Can exchange make a clock?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1040px;padding:28px 5% 60px;color:#e8f3fa;background:radial-gradient(ellipse at 70% 12%,#10263a,transparent 45%),#060e19;font:16px/1.52 system-ui}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header,small,h3{font:bold 12px/1.6 monospace;text-transform:uppercase;letter-spacing:1.5px;color:#79dfff}header{border-bottom:1px solid #334655;padding-bottom:15px}h1,h2{font:normal clamp(36px,6vw,64px)/1.08 Georgia;margin:30px 0 15px}h2{font-size:30px;margin-top:6px}p{color:#bccfdd;margin:10px 0 18px}b,strong{color:#ffd494}section,details{border-top:1px solid #314251;padding:24px 0;margin-top:20px}select,button{background:#12283b;color:#e8f3fa;font:inherit;border:1px solid #42607a;border-radius:8px;padding:10px 12px;cursor:pointer;max-width:100%}label{display:block;font-size:14px;color:#a6c6d8}select{display:block;width:100%;margin-top:6px}button:hover,select:hover{border-color:#76daf8}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:#0a1929;border:1px solid #284157;border-radius:15px;padding:18px;min-width:0}.yes{border-color:#56d3ec;background:#0c2838}.off{opacity:.58}svg{width:100%;display:block;margin:auto;max-width:560px}summary{cursor:pointer;color:#8be5ff}pre{font-size:13px;overflow:auto;background:#06101c;padding:14px}#out,#conclusion{border-left:2px solid #ffc172;padding:0 14px;margin:20px 0}#equation{font:18px monospace;color:#86e5fc;padding:18px 0}.card p{margin:4px 0}#cards{margin-top:18px}#cards small{color:#aac3d6}#cards .yes small{color:#7ce5ff}article{padding:22px 0}a{color:#94e1ff}@media(max-width:650px){.grid{grid-template-columns:1fr;gap:12px}.card{padding:14px}header{font-size:10px}body{padding-top:18px}h2{font-size:26px}}
+</style>
+<style>
+body{max-width:1150px;padding:26px 5% 55px}header,.row,.buttons{flex-wrap:wrap}h2{line-height:1.18}.buttons{display:flex;gap:7px;margin:14px 0}button{font-size:14px;padding:9px 11px}button[aria-pressed=true]{background:#8ae3ff;color:#071623}button:disabled{opacity:.55;cursor:default}input{width:100%;accent-color:#82dffc;margin:12px 0}label{font-size:15px}select{font-size:16px}.panel{background:radial-gradient(ellipse at 22% 33%,#13394f,#091827 75%);border:1px solid #27485f;border-radius:16px;padding:19px}.metric{font:29px Georgia;color:#ffcf91}.small{font:14px/1.5 system-ui;color:#b4cede}.grid{align-items:center}.scroll{overflow:auto;max-height:360px}td,th{font-size:14px;text-align:right;padding:9px;border-bottom:1px solid #2a4358;font-variant-numeric:tabular-nums}th{color:#82dff4;position:sticky;top:0;background:#0c1b2a}table{width:100%;border-collapse:collapse;white-space:nowrap}td:first-child,th:first-child{text-align:left}.active{background:#173d4e}summary{padding:7px 0}#plots{display:grid;grid-template-columns:35% 1fr;align-items:center;gap:10px}#phase svg{max-width:295px}#plot svg{max-width:600px}.mono{font:16px/1.7 monospace;overflow-wrap:anywhere;color:#a1e6ff}#hash{font-size:12px}.card h3{margin:0}.card p{margin:8px 0}.gold{color:#ffc87c}.cyan{color:#76e2ff}.legend{text-align:center;font-size:14px;color:#bed2dd}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}#report{border-left:2px solid #f8c479;padding-left:12px;margin:14px 0}#read{font:15px monospace;color:#d6f1ff}#key{display:flex;justify-content:space-between;font:14px monospace}#play{min-width:82px}#metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}#metrics .card{padding:12px}.tight{margin:6px 0} @media(max-width:670px){body{padding:15px 4%}header{font-size:10px}h2{font-size:26px}.panel{padding:11px}.buttons{gap:5px}button{font-size:14px;padding:9px}.grid,#plots{grid-template-columns:1fr;gap:6px}#phase svg{max-height:210px}.metric{font-size:24px}.controls{gap:7px}#read{font-size:13px}.mono{font-size:14px}}
+</style>
+<header><span>GV &nbsp; / &nbsp; God Variable</span><span>Thought experiment 09</span></header>
+<h1>Can exchange make a clock?</h1>
+<p>Two signed quantities, A and B, share one fixed total, Q = A² + B². Can they oscillate without a prescribed waveform, rate or direction?</p>
+<div class=card><small>Result &nbsp; / &nbsp; Conditional oscillation</small><p><b>The waveform can follow from the rule.</b> For linear exchange that preserves Q at every state, every nonzero rule produces harmonic motion when Q is positive. The zero rule also qualifies. The strength of the interaction sets the rate, and its sign sets the direction.</p></div>
+<section><small>01 &nbsp; / &nbsp; Interactive experiment</small><h2>Change the law, keep the total.</h2>
+<p>Each curve starts at A = 1, B = 0. The solver uses only the current values of A and B to calculate the next step. It receives no sine or cosine data. The parameter s supplies an ordering for change. No physical seconds are assigned.</p>
+<div class=panel>
+<div class=buttons id=examples><button data-p="1,0,0">Linear</button><button data-p="-1,0,0">Reverse</button><button data-p="0,0,0">No motion</button><button data-p="2,1,0">Uneven speed</button><button data-p="0,1,-1">Swap symmetry</button><button data-p="1,1,0">Stall</button></div>
+<div class=mono>A′ = −gB &nbsp; B′ = gA &nbsp; g = c + aA + bB</div>
+<div class=controls><label>Constant c<select id=c></select></label><label>A weight a<select id=a></select></label><label>B weight b<select id=b></select></label></div>
+<div id=plots><div><div id=phase></div><div class=legend>State space · Q = 1</div></div><div><div id=plot></div><div class=legend><span class=cyan>● A</span> &nbsp; <span class=gold>● B</span> &nbsp; against parameter s</div></div></div>
+<div class=row><button id=play>Play</button><div id=read></div></div>
+<input id=pos type=range min=0 max=2048 step=1 value=256 aria-label="Sample along the trajectory">
+<div id=key><span>s = 0</span><span>s = 8</span></div>
+<div id=report aria-live=polite></div>
+<div id=metrics><div class=card><small>Measured return</small><div class=metric id=meas></div></div><div class=card><small>Analytic period</small><div class=metric id=period></div></div></div>
+<p class=small>Playback only reveals the computed samples. Its speed is for display. Red markers on the circle are stationary states. The zero law leaves the entire circle stationary.</p></div>
+<p><b>Try Swap symmetry.</b> At the start A changes slowly and B rises. As A and B approach equality, the interaction fades to zero. The state never completes a lap. Switch to <b>Uneven speed</b> to see a repeating wave with unequal speeds around the circle.</p>
+</section>
+<section><small>02 &nbsp; / &nbsp; The simplest law</small><h2>Where did the sine wave come from?</h2>
+<p>Start with all constant linear rules A′ = pA + qB and B′ = rA + tB. Preserving the total for every possible pair makes this expression vanish everywhere.</p>
+<div class=mono>Q′ / 2 = pA² + (q + r)AB + tB² = 0</div>
+<p>Setting B = 0 forces p = 0. Setting A = 0 forces t = 0. The remaining mixed term requires q = −r. Call r the signed coupling k. The only surviving family is</p>
+<div class=panel><div class=mono>A′ = −kB &nbsp; &nbsp; B′ = kA<br>A″ = −k²A &nbsp; B″ = −k²B</div><p class=tight>These are the equations of the ordinary harmonic oscillator. For k ≠ 0 the period is 2π/|k| in units of s. Any real k works. Changing the unit of s rescales k. If k = 0, or if both quantities start at zero, there is no motion.</p></div>
+<p>Of 625 matrices with entries drawn from {−2, −1, 0, 1, 2}, only five passed. The algebra applies to all real coefficients. The discrete test checks the implementation.</p>
+<div class=scroll><table><thead><tr><th>k</th><th>A′</th><th>B′</th><th>Period</th><th>Swap alone</th><th>Swap + reversal</th></tr></thead><tbody id=linear></tbody></table></div>
+<p class=small>A and B are signed amplitudes. Their squared shares A² and B² repeat in half the full linear period. A complete return here requires the signed pair to return.</p></section>
+<section><small>03 &nbsp; / &nbsp; The symmetry test</small><h2>What does “no preferred direction” mean?</h2>
+<div class=grid><div class=card><h3>Both directions allowed</h3><p>For every positive coupling, its negative works too. The family makes no choice. An individual nonzero law picks a direction once its sign is specified.</p></div><div class=card><h3>The same law after a swap</h3><p>If exchanging A and B must leave the individual law unchanged, it cannot keep circulating. When A = B, symmetry requires A′ = B′. Conservation requires A′ = −B′ there. Both rates must vanish.</p></div></div>
+<p>A smooth first-order rule depending only on the current state cannot carry the trajectory through a stationary point. Every full lap crosses the equality line, so this stronger symmetry blocks every full lap. Exchanging A and B <em>and</em> reversing s is a different symmetry. All five linear rules pass that test.</p>
+<details><summary>Why this covers smooth nonlinear laws on a circle</summary>
+<p>At a nonzero state the balance condition AA′ + BB′ = 0 forces the velocity to be perpendicular to (A,B). It therefore has the form g(A,B)(−B,A). At fixed radius R &gt; 0 this means dθ/ds = g(R cos θ,R sin θ).</p>
+<p>If g is smooth and nowhere zero on the circle, it has one sign and a strictly positive minimum absolute speed. The state completes each lap in the finite parameter interval ∫₀²π dθ/|g|. If g has even one zero on that circle, a stationary point blocks a full return. There is no way for a nonconstant path to turn back and retrace a segment under a unique, autonomous first-order law. Additional variables or explicit dependence on s would change this reasoning.</p>
+<p>Swap symmetry demands g(B,A) = −g(A,B). Swap together with parameter reversal demands g(B,A) = g(A,B). Only the first forces g to vanish on the diagonal. The squared total already gives the circle. It is an input to this test.</p></details></section>
+<section><small>04 &nbsp; / &nbsp; Challenge the linear assumption</small><h2>What if the exchange rate depends on the state?</h2>
+<p>Use g = c + aA + bB. On a circle of radius R the variable part ranges from −R√(a² + b²) to +R√(a² + b²). A sustained orbit exists exactly when</p>
+<div class=mono>|c| &gt; R√(a² + b²).</div>
+<p>The constant term must outweigh every opposing contribution. This family therefore cannot keep circulating with c = 0. For a circulating solution the full period is 2π / √[c² − R²(a² + b²)], obtained by integrating the reciprocal speed around the circle.</p>
+<div class=scroll><table><thead><tr><th>Behavior at R = 1</th><th>Rules</th><th>Stationary points</th></tr></thead><tbody id=counts></tbody></table></div>
+<p>These are counts on the specified grid. They carry no probability claim. The linear cases appear again inside this broader family. The crossing and touching labels describe where the speed function is zero, even if the selected trajectory begins at rest.</p>
+<details><summary>All 125 rules and numerical checks</summary><p>The selected row is highlighted. Return means the first crossing of B = 0 with A positive and the original direction. A stationary state has no nonconstant period.</p>
+<div class=scroll><table><thead><tr><th>c, a, b</th><th>Behavior</th><th>Swap</th><th>Measured</th><th>Analytic</th><th>Max Q drift</th></tr></thead><tbody id=allrows></tbody></table></div>
+<p id=accuracy></p></details></section>
+<section><small>05 &nbsp; / &nbsp; Reproduction</small><h2>How the experiment was checked</h2>
+<p>The protocol was written and hashed locally before execution. All coefficients in the chosen grids were tested. Python integrated each of the 125 laws from s = 0 to 8 with fourth-order Runge–Kutta at both step sizes, 1/128 and 1/256. No renormalization, frequency fitting or rejected runs. The page independently integrates the selected trajectory at 1/256. Analytic results determine persistence beyond the displayed interval.</p>
+<p>We classified each rule by its speed range and checked it independently by counting real roots of a rational parametrization of the unit circle. No numerical trajectory was used to decide which laws deserve to count as periodic.</p>
+<details><summary>Read the original protocol</summary><div class=mono id=hash>d5ca6fcaf5313af33736c0ece1a0c083ff2f5955641afdfeea7f4b992a036650</div><pre id=plan>GV 09 | Complementary exchange | Local record before computation
+Question: What, if anything, forces persistent oscillation of two real signed
+amplitudes with Q = A^2 + B^2 fixed? Persistent means nonconstant periodic
+return of the full state, not just a sign change or near return. The zero
+state and zero exchange are retained. Q=1 fixes units for examples only.
+No time, frequencies, direction or waveforms in the static constraint.
+A continuous parameter s is an explicit additional assumption for dynamics.
+Test waveform, rate, handedness and passage of time separately.
+
+1. Include all smooth autonomous first-order laws tangent to a circle.
+Determine the condition for periodic orbits, including zeros of the vector
+field. Test the no-preferred-direction interpretation that interchanging A
+and B leaves the individual law unchanged, versus pairing mirror laws.
+2. Derive all real constant linear generators preserving Q for ALL states.
+Audit all 625 matrices with entries -2,-1,0,1,2. Include the zero law.
+Test ordinary exchange symmetry and time reversal separately. Compare the
+result with the simple harmonic oscillator. Do not select a coefficient.
+3. Challenge linearity using the full affine angular factor
+g=c+a*A+b*B multiplying the tangent (-B,A). Analyze all real parameters.
+Independently check all 125 triples from the same integer grid at radius 1,
+classifying exact zero, circulating, touching zero and crossing zero.
+Include cases where a nonzero coupling stalls. Confirm classifications
+with an algebraic real-root test. Counts are not probabilities.
+4. Integrate the 125 grid laws directly from (1,0) by fixed-step RK4 on
+0 &lt;= s &lt;= 8 using steps 1/128 and 1/256. No projection or renormalization.
+Save every endpoint, maximum absolute Q drift, and endpoint disagreement.
+For circulating cases independently measure first return by interpolating
+the first same-direction B=0 crossing with A&gt;0. Compare with the analytic
+period after measurement. Report missing returns, drift or period errors
+above 1e-4, or endpoint disagreement above 1e-4 without changing the run.
+Mathematical arguments, not finite trajectories, decide persistence.
+No data fitting, seeds, threshold changes or claims of new physics.
+</pre></details>
+<details><summary>Inspect the Python source and raw results</summary><p>Python 3.10 or later. Standard library only.</p><div class=buttons><button id=py>Python</button><button id=js>Results</button><button id=txt>Protocol</button></div><pre id=code>&quot;&quot;&quot;GV 09. Python 3.10+, standard library. python GV09.py &gt; GV09.json&quot;&quot;&quot;
+from itertools import product
+from math import hypot,pi,sqrt
+from collections import Counter
+import json
+grid=range(-2,3)
+def linear():
+    rows=[]
+    for p,q,r,t in product(grid,repeat=4):
+        # Half of Q&#x27; as a quadratic form. Three evaluations determine its coefficients.
+        def d(x,y):return x*(p*x+q*y)+y*(r*x+t*y)
+        keep=all(d(*v)==0 for v in ((1,0),(0,1),(1,1)))
+        assert keep==(p==t==0 and q==-r)
+        if keep:
+            rows.append(dict(M=[[p,q],[r,t]],k=r,swap=(p==t and q==r),
+                             swap_and_reverse=(p==-t and q==-r)))
+    return rows
+
+def classify(c,a,b):
+    if c==a==b==0:return &#x27;stationary&#x27;
+    D=c*c-a*a-b*b
+    return &#x27;circulating&#x27; if D&gt;0 else &#x27;touching&#x27; if D==0 else &#x27;crossing&#x27;
+
+def roots(c,a,b):
+    # Intersect g=0 with unit circle by rational parametrization.
+    # A=(1-u*u)/(1+u*u), B=2*u/(1+u*u). u=infinity is (-1,0).
+    p,q,r=c-a,2*b,c+a
+    if not p:
+        if not q and not r:return &#x27;stationary&#x27;
+        count=1+int(q!=0)
+    else:
+        disc=q*q-4*p*r
+        count=int(disc&gt;=0)+int(disc&gt;0)
+    return [&#x27;circulating&#x27;,&#x27;touching&#x27;,&#x27;crossing&#x27;][count]
+
+def integrate(c,a,b,n):
+    h=1/n
+    def f(x,y):
+        g=c+a*x+b*y
+        return -g*y,g*x
+    x,y=1.,0.
+    drift=0.;ret=None
+    for i in range(8*n):
+        u,v=f(x,y)
+        j,k=f(x+h*u/2,y+h*v/2)
+        l,m=f(x+h*j/2,y+h*k/2)
+        w,z=f(x+h*l,y+h*m)
+        X=x+h*(u+2*j+2*l+w)/6
+        Y=y+h*(v+2*k+2*m+z)/6
+        if ret is None and y*(c+a)&lt;0&lt;=Y*(c+a):
+            frac=-y/(Y-y)
+            if x+frac*(X-x)&gt;0:ret=(i+frac)*h
+        drift=max(drift,abs(X*X+Y*Y-1))
+        x,y=X,Y
+    return dict(endpoint=[x,y],drift=drift,first_return=ret)
+
+def study():
+    mats=linear();rows=[];flags=[]
+    for c,a,b in product(grid,repeat=3):
+        kind=classify(c,a,b)
+        assert kind==roots(c,a,b)
+        coarse,fine=[integrate(c,a,b,n) for n in (128,256)]
+        gap=hypot(*(x-y for x,y in zip(coarse[&#x27;endpoint&#x27;],fine[&#x27;endpoint&#x27;])))
+        period=2*pi/sqrt(c*c-a*a-b*b) if kind==&#x27;circulating&#x27; else None
+        if gap&gt;1e-4: flags.append([c,a,b,&#x27;endpoint&#x27;])
+        for tag,r in [(&#x27;coarse&#x27;,coarse),(&#x27;fine&#x27;,fine)]:
+            t=r[&#x27;first_return&#x27;]
+            r[&#x27;period_error&#x27;]=abs(t-period) if t is not None and period else None
+            if r[&#x27;drift&#x27;]&gt;1e-4:flags.append([c,a,b,tag,&#x27;drift&#x27;])
+            if (t is None)!=(period is None):flags.append([c,a,b,tag,&#x27;return&#x27;])
+            if (r[&#x27;period_error&#x27;] or 0)&gt;1e-4:flags.append([c,a,b,tag,&#x27;period&#x27;])
+        # Swap alone requires g(B,A)=-g(A,B). Swap + reverse requires equality.
+        rows.append(dict(c=c,a=a,b=b,kind=kind,swap=(c==0 and a==-b),
+            swap_and_reverse=a==b,period=period,coarse=coarse,fine=fine,gap=gap))
+    runs=[row[tag] for row in rows for tag in (&#x27;coarse&#x27;,&#x27;fine&#x27;)]
+    return dict(linear_tested=5**4,linear_preserved=mats,counts=dict(Counter(r[&#x27;kind&#x27;] for r in rows)),
+        max_drift=max(r[&#x27;drift&#x27;] for r in runs),max_endpoint_gap=max(r[&#x27;gap&#x27;] for r in rows),
+        max_period_error=max(r[&#x27;period_error&#x27;] or 0 for r in runs),flags=flags,rows=rows)
+if __name__==&#x27;__main__&#x27;:print(json.dumps(study(),indent=2))
+</pre></details></section>
+<div class=card><small>What remains open</small><h2>Why would exchange start?</h2><p>Conservation restricts the form of motion. It does not require motion, choose a physical rate or create the parameter s. The next question is whether direction could come from an independently specified initial state while a single law remains symmetric. That would require going beyond this two-amplitude, first-order model.</p></div>
+<script>
+const D={
+  "linear_tested": 625,
+  "linear_preserved": [
+    {
+      "M": [
+        [
+          0,
+          -2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "k": 2,
+      "swap": false,
+      "swap_and_reverse": true
+    },
+    {
+      "M": [
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "k": 1,
+      "swap": false,
+      "swap_and_reverse": true
+    },
+    {
+      "M": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "k": 0,
+      "swap": true,
+      "swap_and_reverse": true
+    },
+    {
+      "M": [
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "k": -1,
+      "swap": false,
+      "swap_and_reverse": true
+    },
+    {
+      "M": [
+        [
+          0,
+          2
+        ],
+        [
+          -2,
+          0
+        ]
+      ],
+      "k": -2,
+      "swap": false,
+      "swap_and_reverse": true
+    }
+  ],
+  "counts": {
+    "crossing": 88,
+    "touching": 16,
+    "circulating": 20,
+    "stationary": 1
+  },
+  "max_drift": 4.677178422340944e-09,
+  "max_endpoint_gap": 1.778490087283901e-08,
+  "max_period_error": 6.803635335117519e-06,
+  "flags": [],
+  "rows": [
+    {
+      "c": -2,
+      "a": -2,
+      "b": -2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": true,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.1487376284356748e-07,
+          -1.0000000023385818
+        ],
+        "drift": 4.677178422340944e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.1268588035185244e-07,
+          -1.0000000001506948
+        ],
+        "drift": 3.0140379081444735e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 3.094136268267013e-09
+    },
+    {
+      "c": -2,
+      "a": -2,
+      "b": -1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.5997852242222023,
+          -0.8001610373583838
+        ],
+        "drift": 1.8662532630386863e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.5997852246369146,
+          -0.8001610365259073
+        ],
+        "drift": 1.0797862604050579e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 9.300556601738997e-10
+    },
+    {
+      "c": -2,
+      "a": -2,
+      "b": 0,
+      "kind": "touching",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.9922178987472995,
+          -0.1245136174661929
+        ],
+        "drift": 2.5168932493713214e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.9922178988298349,
+          -0.12451361864054993
+        ],
+        "drift": 1.441200492280359e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.1772538069297414e-09
+    },
+    {
+      "c": -2,
+      "a": -2,
+      "b": 1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.9999999438599169,
+          -0.00033557552216667623
+        ],
+        "drift": 2.436552737350439e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.9999999437191927,
+          -0.00033557524035992756
+        ],
+        "drift": 1.2582312969300347e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 3.1498943933874267e-10
+    },
+    {
+      "c": -2,
+      "a": -2,
+      "b": 2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -1.0000000014286954,
+          -2.2649909218472726e-07
+        ],
+        "drift": 4.075813464510247e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -1.0000000001222287,
+          -2.251926284345534e-07
+        ],
+        "drift": 2.8226709858358845e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.8476208489916333e-09
+    },
+    {
+      "c": -2,
+      "a": -1,
+      "b": -2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.00022369451414125223,
+          -0.9999999763549734
+        ],
+        "drift": 2.749183325434501e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.00022369194849586012,
+          -0.9999999750675708
+        ],
+        "drift": 1.7323253942436168e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 2.8705298826233507e-09
+    },
+    {
+      "c": -2,
+      "a": -1,
+      "b": -1,
+      "kind": "circulating",
+      "swap": false,
+      "swap_and_reverse": true,
+      "period": 4.442882938158366,
+      "coarse": {
+        "endpoint": [
+          -0.8160965206985773,
+          0.5779156241418667
+        ],
+        "drift": 6.442190114697155e-10,
+        "first_return": 4.442889401171911,
+        "period_error": 6.4630135447885095e-06
+      },
+      "fine": {
+        "endpoint": [
+          -0.8160965152582359,
+          0.577915632062261
+        ],
+        "drift": 4.1527670191499055e-11,
+        "first_return": 4.4428847394118955,
+        "period_error": 1.8012535294431586e-06
+      },
+      "gap": 9.608848060586644e-09
+    },
+    {
+      "c": -2,
+      "a": -1,
+      "b": 0,
+      "kind": "circulating",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": 3.6275987284684357,
+      "coarse": {
+        "endpoint": [
+          -0.2587634841665199,
+          -0.9659407116585803
+        ],
+        "drift": 9.647114218580555e-10,
+        "first_return": 3.6275988017332432,
+        "period_error": 7.326480755409648e-08
+      },
+      "fine": {
+        "endpoint": [
+          -0.2587634935042118,
+          -0.9659407095660306
+        ],
+        "drift": 4.1896597302581995e-11,
+        "first_return": 3.627598719846191,
+        "period_error": 8.62224469599937e-09
+      },
+      "gap": 9.569287025352135e-09
+    },
+    {
+      "c": -2,
+      "a": -1,
+      "b": 1,
+      "kind": "circulating",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": 4.442882938158366,
+      "coarse": {
+        "endpoint": [
+          -0.015228986881460085,
+          0.9998840321627306
+        ],
+        "drift": 9.474546702747944e-10,
+        "first_return": 4.4428763232879165,
+        "period_error": 6.614870449617172e-06
+      },
+      "fine": {
+        "endpoint": [
+          -0.015228980471347344,
+          0.9998840323595447
+        ],
+        "drift": 3.90052434795507e-11,
+        "first_return": 4.442881151747201,
+        "period_error": 1.7864111647725167e-06
+      },
+      "gap": 6.413133489160271e-09
+    },
+    {
+      "c": -2,
+      "a": -1,
+      "b": 2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.8002415670594384,
+          0.599677776756524
+        ],
+        "drift": 2.2229502683046576e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.8002415656157185,
+          0.5996777774753344
+        ],
+        "drift": 1.5661072438888368e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.6127664191983284e-09
+    },
+    {
+      "c": -2,
+      "a": 0,
+      "b": -2,
+      "kind": "touching",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.117241382850817,
+          -0.9931034484859027
+        ],
+        "drift": 1.2473637678311889e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.11724137953112658,
+          -0.9931034482889604
+        ],
+        "drift": 7.778644395273204e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 3.32552714765151e-09
+    },
+    {
+      "c": -2,
+      "a": 0,
+      "b": -1,
+      "kind": "circulating",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": 3.6275987284684357,
+      "coarse": {
+        "endpoint": [
+          0.4632307562585465,
+          -0.886237703021647
+        ],
+        "drift": 5.385377699340665e-10,
+        "first_return": 3.627605532103771,
+        "period_error": 6.803635335117519e-06
+      },
+      "fine": {
+        "endpoint": [
+          0.4632307514503058,
+          -0.8862377056487821
+        ],
+        "drift": 1.9245049998062314e-11,
+        "first_return": 3.627600424278457,
+        "period_error": 1.6958100212960403e-06
+      },
+      "gap": 5.479143893845621e-09
+    },
+    {
+      "c": -2,
+      "a": 0,
+      "b": 0,
+      "kind": "circulating",
+      "swap": false,
+      "swap_and_reverse": true,
+      "period": 3.141592653589793,
+      "coarse": {
+        "endpoint": [
+          -0.9576594825121395,
+          0.28790330902514416
+        ],
+        "drift": 2.0695356539590648e-10,
+        "first_return": 3.1415926811020793,
+        "period_error": 2.7512286226993865e-08
+      },
+      "fine": {
+        "endpoint": [
+          -0.9576594804632872,
+          0.28790331618847087
+        ],
+        "drift": 6.468159341466162e-12,
+        "first_return": 3.1415926574236357,
+        "period_error": 3.833842576739244e-09
+      },
+      "gap": 7.450573490444595e-09
+    },
+    {
+      "c": -2,
+      "a": 0,
+      "b": 1,
+      "kind": "circulating",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": 3.6275987284684357,
+      "coarse": {
+        "endpoint": [
+          -0.40461486420214354,
+          -0.9144871848336794
+        ],
+        "drift": 5.625505616890791e-10,
+        "first_return": 3.627591983162395,
+        "period_error": 6.745306040834009e-06
+      },
+      "fine": {
+        "endpoint": [
+          -0.40461488055283334,
+          -0.9144871778367056
+        ],
+        "drift": 1.962263684873733e-11,
+        "first_return": 3.627597026405735,
+        "period_error": 1.7020627005592814e-06
+      },
+      "gap": 1.778490087283901e-08
+    },
+    {
+      "c": -2,
+      "a": 0,
+      "b": 2,
+      "kind": "touching",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.13274336365579834,
+          0.9911504425145571
+        ],
+        "drift": 1.7544615760201054e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.13274336295760236,
+          0.9911504424852042
+        ],
+        "drift": 8.147083008225309e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 6.988127124504221e-10
+    },
+    {
+      "c": -2,
+      "a": 1,
+      "b": -2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.8000805149445042,
+          -0.599892631993544
+        ],
+        "drift": 3.1400460009933795e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.800080514650465,
+          -0.5998926321402568
+        ],
+        "drift": 1.9519053040539802e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 3.286086422362604e-10
+    },
+    {
+      "c": -2,
+      "a": 1,
+      "b": -1,
+      "kind": "circulating",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": 4.442882938158366,
+      "coarse": {
+        "endpoint": [
+          -0.04637126009343831,
+          0.9989242738362102
+        ],
+        "drift": 1.3781468188867052e-09,
+        "first_return": 4.442889477607437,
+        "period_error": 6.5394490711412345e-06
+      },
+      "fine": {
+        "endpoint": [
+          -0.046371243307643535,
+          0.9989242752746834
+        ],
+        "drift": 6.350930892295992e-11,
+        "first_return": 4.442884732520791,
+        "period_error": 1.7943624248673018e-06
+      },
+      "gap": 1.684731763396615e-08
+    },
+    {
+      "c": -2,
+      "a": 1,
+      "b": 0,
+      "kind": "circulating",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": 3.6275987284684357,
+      "coarse": {
+        "endpoint": [
+          0.6825269574721291,
+          -0.7308604187997185
+        ],
+        "drift": 8.439374754587448e-10,
+        "first_return": 3.6275987308711986,
+        "period_error": 2.4027628775513676e-09
+      },
+      "fine": {
+        "endpoint": [
+          0.6825269535617345,
+          -0.7308604228182837
+        ],
+        "drift": 3.8119729595109675e-11,
+        "first_return": 3.627598728620917,
+        "period_error": 1.5248113882648795e-10
+      },
+      "gap": 5.607142898758094e-09
+    },
+    {
+      "c": -2,
+      "a": 1,
+      "b": 1,
+      "kind": "circulating",
+      "swap": false,
+      "swap_and_reverse": true,
+      "period": 4.442882938158366,
+      "coarse": {
+        "endpoint": [
+          0.7944499477976679,
+          0.6073296301365425
+        ],
+        "drift": 1.6368776334374502e-09,
+        "first_return": 4.442876398591538,
+        "period_error": 6.539566828500654e-06
+      },
+      "fine": {
+        "endpoint": [
+          0.7944499497862111,
+          0.6073296281773156
+        ],
+        "drift": 7.56122942036086e-11,
+        "first_return": 4.4428811447914365,
+        "period_error": 1.7933669296255061e-06
+      },
+      "gap": 2.7915719849989997e-09
+    },
+    {
+      "c": -2,
+      "a": 1,
+      "b": 2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.0006713746921701219,
+          0.9999997741552645
+        ],
+        "drift": 3.713089280488191e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.0006713756037131818,
+          0.9999997746174488
+        ],
+        "drift": 1.947916272726502e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.0220200921393043e-09
+    },
+    {
+      "c": -2,
+      "a": 2,
+      "b": -2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 0.0
+    },
+    {
+      "c": -2,
+      "a": 2,
+      "b": -1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 0.0
+    },
+    {
+      "c": -2,
+      "a": 2,
+      "b": 0,
+      "kind": "touching",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 0.0
+    },
+    {
+      "c": -2,
+      "a": 2,
+      "b": 1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 0.0
+    },
+    {
+      "c": -2,
+      "a": 2,
+      "b": 2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": true,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 0.0
+    },
+    {
+      "c": -1,
+      "a": -2,
+      "b": -2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": true,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.41143782940305834,
+          -0.9114378285210196
+        ],
+        "drift": 2.7230135923872467e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.41143782843902194,
+          -0.9114378275569832
+        ],
+        "drift": 1.7241341687679324e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.3633533603530146e-09
+    },
+    {
+      "c": -1,
+      "a": -2,
+      "b": -1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.5020017201003985e-07,
+          -1.0000000003065215
+        ],
+        "drift": 7.332169316143222e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.5005715237465035e-07,
+          -1.0000000000204827
+        ],
+        "drift": 4.364053562966319e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 3.198011594776979e-10
+    },
+    {
+      "c": -1,
+      "a": -2,
+      "b": 0,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.4999985601050316,
+          -0.8660262350426038
+        ],
+        "drift": 1.0619413126633503e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.4999985601050411,
+          -0.8660262351045819
+        ],
+        "drift": 6.324119006251294e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 6.197809006284017e-11
+    },
+    {
+      "c": -1,
+      "a": -2,
+      "b": 1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.7999998380640463,
+          -0.6000002162970088
+        ],
+        "drift": 8.875109536177206e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.7999998379583504,
+          -0.600000216085612
+        ],
+        "drift": 4.845723822199943e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 2.3634767804314474e-10
+    },
+    {
+      "c": -1,
+      "a": -2,
+      "b": 2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.9114378276715437,
+          -0.411437830536087
+        ],
+        "drift": 2.4874218240711343e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.9114378269331105,
+          -0.4114378297976538
+        ],
+        "drift": 1.6500911748096314e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.0443022512584404e-09
+    },
+    {
+      "c": -1,
+      "a": -1,
+      "b": -2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.6000000726429588,
+          -0.7999999462933358
+        ],
+        "drift": 1.240897384846562e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.600000072061302,
+          -0.7999999460025075
+        ],
+        "drift": 7.758682585290444e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 6.503120851618421e-10
+    },
+    {
+      "c": -1,
+      "a": -1,
+      "b": -1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": true,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.0003355190455792646,
+          -0.9999999438641803
+        ],
+        "drift": 3.0139402085183065e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.0003355189050089387,
+          -0.9999999437230915
+        ],
+        "drift": 1.9122481376143696e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.9916342050307444e-10
+    },
+    {
+      "c": -1,
+      "a": -1,
+      "b": 0,
+      "kind": "touching",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.9692307692253966,
+          -0.2461538461450454
+        ],
+        "drift": 1.441200492280359e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.9692307692305141,
+          -0.24615384615390556
+        ],
+        "drift": 8.596234835067662e-12,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.0231857054463254e-11
+    },
+    {
+      "c": -1,
+      "a": -1,
+      "b": 1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.9999997749007683,
+          -0.0006711504482011972
+        ],
+        "drift": 2.8226709858358845e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.9999997747872598,
+          -0.0006711503347563573
+        ],
+        "drift": 1.851718778311806e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.6048027735993073e-10
+    },
+    {
+      "c": -1,
+      "a": -1,
+      "b": 2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -1.0000000004585585,
+          -4.5037008155448053e-07
+        ],
+        "drift": 1.080757261462395e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -1.000000000033634,
+          -4.501576173649424e-07
+        ],
+        "drift": 7.256684142475933e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 4.750809368196626e-10
+    },
+    {
+      "c": -1,
+      "a": 0,
+      "b": -2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.8660256267175839,
+          -0.4999996141815792
+        ],
+        "drift": 3.133129311549965e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.866025626547948,
+          -0.49999961418158007
+        ],
+        "drift": 1.94950722232079e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.6963586091611117e-10
+    },
+    {
+      "c": -1,
+      "a": 0,
+      "b": -1,
+      "kind": "touching",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.21951219524003648,
+          -0.9756097561108553
+        ],
+        "drift": 7.778244714984339e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.2195121951293264,
+          -0.9756097560983913
+        ],
+        "drift": 4.85900208957446e-12,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.1140948725754077e-10
+    },
+    {
+      "c": -1,
+      "a": 0,
+      "b": 0,
+      "kind": "circulating",
+      "swap": false,
+      "swap_and_reverse": true,
+      "period": 6.283185307179586,
+      "coarse": {
+        "endpoint": [
+          -0.14550003356267482,
+          -0.9893582466579158
+        ],
+        "drift": 3.2350788714552436e-12,
+        "first_return": 6.283185314847271,
+        "period_error": 7.667685153478487e-09
+      },
+      "fine": {
+        "endpoint": [
+          -0.14550003379325183,
+          -0.9893582466255889
+        ],
+        "drift": 1.0291767438275201e-13,
+        "first_return": 6.2831853072144295,
+        "period_error": 3.484323940483591e-11
+      },
+      "gap": 2.328320929526425e-10
+    },
+    {
+      "c": -1,
+      "a": 0,
+      "b": 1,
+      "kind": "touching",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.2800000000820733,
+          0.9600000000010106
+        ],
+        "drift": 8.147083008225309e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.28000000000621456,
+          0.9600000000002288
+        ],
+        "drift": 4.3862691256890685e-12,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 7.586279241771122e-11
+    },
+    {
+      "c": -1,
+      "a": 0,
+      "b": 2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.8660285063620726,
+          0.49999462622472823
+        ],
+        "drift": 8.656694250319674e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.8660285063199301,
+          0.4999946262247623
+        ],
+        "drift": 4.740718928530896e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 4.214252548563078e-11
+    },
+    {
+      "c": -1,
+      "a": 1,
+      "b": -2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 0.0
+    },
+    {
+      "c": -1,
+      "a": 1,
+      "b": -1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 0.0
+    },
+    {
+      "c": -1,
+      "a": 1,
+      "b": 0,
+      "kind": "touching",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 0.0
+    },
+    {
+      "c": -1,
+      "a": 1,
+      "b": 1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": true,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 0.0
+    },
+    {
+      "c": -1,
+      "a": 1,
+      "b": 2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 0.0
+    },
+    {
+      "c": -1,
+      "a": 2,
+      "b": -2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.9114378280078496,
+          0.41143782760968334
+        ],
+        "drift": 3.118432179149977e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.9114378278973366,
+          0.41143782749916996
+        ],
+        "drift": 1.9452217614457368e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.562892014671406e-10
+    },
+    {
+      "c": -1,
+      "a": 2,
+      "b": -1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.8000000540361086,
+          0.5999999280159443
+        ],
+        "drift": 7.691514092300622e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.800000054018087,
+          0.5999999279799014
+        ],
+        "drift": 4.829470157119431e-12,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 4.029718948534793e-11
+    },
+    {
+      "c": -1,
+      "a": 2,
+      "b": 0,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.500001439892199,
+          0.8660245724603088
+        ],
+        "drift": 4.289990584993575e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.500001439892194,
+          0.8660245724606868
+        ],
+        "drift": 2.6608715231191127e-12,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 3.7795293907782985e-13
+    },
+    {
+      "c": -1,
+      "a": 2,
+      "b": 1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          4.501219749164937e-07,
+          1.000000000037251
+        ],
+        "drift": 7.648504052326643e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          4.5013945860911153e-07,
+          1.000000000002278
+        ],
+        "drift": 4.815481347009154e-12,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 3.909986846738095e-11
+    },
+    {
+      "c": -1,
+      "a": 2,
+      "b": 2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": true,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.41143782350204594,
+          0.911437829847727
+        ],
+        "drift": 2.9730040651543277e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.4114378234011259,
+          0.9114378297468068
+        ],
+        "drift": 1.8992363237657628e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.4272266056840846e-10
+    },
+    {
+      "c": 0,
+      "a": -2,
+      "b": -2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": true,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.7071067817101053,
+          -0.7071067815356011
+        ],
+        "drift": 1.2340608535055253e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.7071067813011551,
+          -0.70710678112665
+        ],
+        "drift": 7.737188667533701e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 5.783435571565095e-10
+    },
+    {
+      "c": 0,
+      "a": -2,
+      "b": -1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.4472136143894259,
+          -0.8944271817210654
+        ],
+        "drift": 2.96742852512466e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.44721361432731566,
+          -0.8944271815968451
+        ],
+        "drift": 1.8978152382942426e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.3888256793986102e-10
+    },
+    {
+      "c": 0,
+      "a": -2,
+      "b": 0,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          2.250703512273559e-07,
+          -0.999999999992232
+        ],
+        "drift": 3.246166668802175e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          2.2507034954885436e-07,
+          -0.9999999999997335
+        ],
+        "drift": 1.9844792475964823e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 7.501555120572815e-12
+    },
+    {
+      "c": 0,
+      "a": -2,
+      "b": 1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.44721354628075644,
+          -0.894427215760397
+        ],
+        "drift": 2.9698110637355057e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.4472135462244595,
+          -0.8944272156478009
+        ],
+        "drift": 1.898192714122615e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.2588570724056356e-10
+    },
+    {
+      "c": 0,
+      "a": -2,
+      "b": 2,
+      "kind": "crossing",
+      "swap": true,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.7071067810576129,
+          -0.7071067820747011
+        ],
+        "drift": 1.1609646577426247e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.7071067807035859,
+          -0.7071067817206743
+        ],
+        "drift": 7.509526334104066e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 5.00669670141894e-10
+    },
+    {
+      "c": 0,
+      "a": -1,
+      "b": -2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.8944271947346062,
+          -0.44721358838006575
+        ],
+        "drift": 3.125926184566197e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.8944271946035185,
+          -0.4472135883145218
+        ],
+        "drift": 1.947220162890062e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.4656054956902233e-10
+    },
+    {
+      "c": 0,
+      "a": -1,
+      "b": -1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": true,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.7071139303892051,
+          -0.7070996319663166
+        ],
+        "drift": 7.737055440770746e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.7071139303635557,
+          -0.7070996319406787
+        ],
+        "drift": 4.841904654995233e-12,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 3.626560398900977e-11
+    },
+    {
+      "c": 0,
+      "a": -1,
+      "b": 0,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.0006709251804622488,
+          -0.9999997749294346
+        ],
+        "drift": 1.9844792475964823e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.0006709251803122818,
+          -0.9999997749296667
+        ],
+        "drift": 1.2281287098403482e-12,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 2.763741009336197e-13
+    },
+    {
+      "c": 0,
+      "a": -1,
+      "b": 1,
+      "kind": "crossing",
+      "swap": true,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.707065111326522,
+          -0.7071484486422713
+        ],
+        "drift": 7.509526334104066e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.7070651113026382,
+          -0.707148448618303
+        ],
+        "drift": 4.772626738258623e-12,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 3.383664442838433e-11
+    },
+    {
+      "c": 0,
+      "a": -1,
+      "b": 2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.8944271266057572,
+          -0.44721372457231107
+        ],
+        "drift": 2.8111735161928664e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.8944271265000249,
+          -0.4472137245194432
+        ],
+        "drift": 1.8487211761453182e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.182130878912751e-10
+    },
+    {
+      "c": 0,
+      "a": 0,
+      "b": -2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 0.0
+    },
+    {
+      "c": 0,
+      "a": 0,
+      "b": -1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 0.0
+    },
+    {
+      "c": 0,
+      "a": 0,
+      "b": 0,
+      "kind": "stationary",
+      "swap": true,
+      "swap_and_reverse": true,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 0.0
+    },
+    {
+      "c": 0,
+      "a": 0,
+      "b": 1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 0.0
+    },
+    {
+      "c": 0,
+      "a": 0,
+      "b": 2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 0.0
+    },
+    {
+      "c": 0,
+      "a": 1,
+      "b": -2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.8944271947346062,
+          0.44721358838006575
+        ],
+        "drift": 3.125926184566197e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.8944271946035185,
+          0.4472135883145218
+        ],
+        "drift": 1.947220162890062e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.4656054956902233e-10
+    },
+    {
+      "c": 0,
+      "a": 1,
+      "b": -1,
+      "kind": "crossing",
+      "swap": true,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.7071139303892051,
+          0.7070996319663166
+        ],
+        "drift": 7.737055440770746e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.7071139303635557,
+          0.7070996319406787
+        ],
+        "drift": 4.841904654995233e-12,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 3.626560398900977e-11
+    },
+    {
+      "c": 0,
+      "a": 1,
+      "b": 0,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.0006709251804622488,
+          0.9999997749294346
+        ],
+        "drift": 1.9844792475964823e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.0006709251803122818,
+          0.9999997749296667
+        ],
+        "drift": 1.2281287098403482e-12,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 2.763741009336197e-13
+    },
+    {
+      "c": 0,
+      "a": 1,
+      "b": 1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": true,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.707065111326522,
+          0.7071484486422713
+        ],
+        "drift": 7.509526334104066e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.7070651113026382,
+          0.707148448618303
+        ],
+        "drift": 4.772626738258623e-12,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 3.383664442838433e-11
+    },
+    {
+      "c": 0,
+      "a": 1,
+      "b": 2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.8944271266057572,
+          0.44721372457231107
+        ],
+        "drift": 2.8111735161928664e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.8944271265000249,
+          0.4472137245194432
+        ],
+        "drift": 1.8487211761453182e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.182130878912751e-10
+    },
+    {
+      "c": 0,
+      "a": 2,
+      "b": -2,
+      "kind": "crossing",
+      "swap": true,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.7071067817101053,
+          0.7071067815356011
+        ],
+        "drift": 1.2340608535055253e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.7071067813011551,
+          0.70710678112665
+        ],
+        "drift": 7.737188667533701e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 5.783435571565095e-10
+    },
+    {
+      "c": 0,
+      "a": 2,
+      "b": -1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.4472136143894259,
+          0.8944271817210654
+        ],
+        "drift": 2.96742852512466e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.44721361432731566,
+          0.8944271815968451
+        ],
+        "drift": 1.8978152382942426e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.3888256793986102e-10
+    },
+    {
+      "c": 0,
+      "a": 2,
+      "b": 0,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          2.250703512273559e-07,
+          0.999999999992232
+        ],
+        "drift": 3.246166668802175e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          2.2507034954885436e-07,
+          0.9999999999997335
+        ],
+        "drift": 1.9844792475964823e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 7.501555120572815e-12
+    },
+    {
+      "c": 0,
+      "a": 2,
+      "b": 1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.44721354628075644,
+          0.894427215760397
+        ],
+        "drift": 2.9698110637355057e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.4472135462244595,
+          0.8944272156478009
+        ],
+        "drift": 1.898192714122615e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.2588570724056356e-10
+    },
+    {
+      "c": 0,
+      "a": 2,
+      "b": 2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": true,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.7071067810576129,
+          0.7071067820747011
+        ],
+        "drift": 1.1609646577426247e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.7071067807035859,
+          0.7071067817206743
+        ],
+        "drift": 7.509526334104066e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 5.00669670141894e-10
+    },
+    {
+      "c": 1,
+      "a": -2,
+      "b": -2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": true,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.9114378280078496,
+          -0.41143782760968334
+        ],
+        "drift": 3.118432179149977e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.9114378278973366,
+          -0.41143782749916996
+        ],
+        "drift": 1.9452217614457368e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.562892014671406e-10
+    },
+    {
+      "c": 1,
+      "a": -2,
+      "b": -1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.8000000540361086,
+          -0.5999999280159443
+        ],
+        "drift": 7.691514092300622e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.800000054018087,
+          -0.5999999279799014
+        ],
+        "drift": 4.829470157119431e-12,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 4.029718948534793e-11
+    },
+    {
+      "c": 1,
+      "a": -2,
+      "b": 0,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.500001439892199,
+          -0.8660245724603088
+        ],
+        "drift": 4.289990584993575e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.500001439892194,
+          -0.8660245724606868
+        ],
+        "drift": 2.6608715231191127e-12,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 3.7795293907782985e-13
+    },
+    {
+      "c": 1,
+      "a": -2,
+      "b": 1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          4.501219749164937e-07,
+          -1.000000000037251
+        ],
+        "drift": 7.648504052326643e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          4.5013945860911153e-07,
+          -1.000000000002278
+        ],
+        "drift": 4.815481347009154e-12,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 3.909986846738095e-11
+    },
+    {
+      "c": 1,
+      "a": -2,
+      "b": 2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.41143782350204594,
+          -0.911437829847727
+        ],
+        "drift": 2.9730040651543277e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.4114378234011259,
+          -0.9114378297468068
+        ],
+        "drift": 1.8992363237657628e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.4272266056840846e-10
+    },
+    {
+      "c": 1,
+      "a": -1,
+      "b": -2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 0.0
+    },
+    {
+      "c": 1,
+      "a": -1,
+      "b": -1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": true,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 0.0
+    },
+    {
+      "c": 1,
+      "a": -1,
+      "b": 0,
+      "kind": "touching",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 0.0
+    },
+    {
+      "c": 1,
+      "a": -1,
+      "b": 1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 0.0
+    },
+    {
+      "c": 1,
+      "a": -1,
+      "b": 2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 0.0
+    },
+    {
+      "c": 1,
+      "a": 0,
+      "b": -2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.8660256267175839,
+          0.4999996141815792
+        ],
+        "drift": 3.133129311549965e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.866025626547948,
+          0.49999961418158007
+        ],
+        "drift": 1.94950722232079e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.6963586091611117e-10
+    },
+    {
+      "c": 1,
+      "a": 0,
+      "b": -1,
+      "kind": "touching",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.21951219524003648,
+          0.9756097561108553
+        ],
+        "drift": 7.778244714984339e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.2195121951293264,
+          0.9756097560983913
+        ],
+        "drift": 4.85900208957446e-12,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.1140948725754077e-10
+    },
+    {
+      "c": 1,
+      "a": 0,
+      "b": 0,
+      "kind": "circulating",
+      "swap": false,
+      "swap_and_reverse": true,
+      "period": 6.283185307179586,
+      "coarse": {
+        "endpoint": [
+          -0.14550003356267482,
+          0.9893582466579158
+        ],
+        "drift": 3.2350788714552436e-12,
+        "first_return": 6.283185314847271,
+        "period_error": 7.667685153478487e-09
+      },
+      "fine": {
+        "endpoint": [
+          -0.14550003379325183,
+          0.9893582466255889
+        ],
+        "drift": 1.0291767438275201e-13,
+        "first_return": 6.2831853072144295,
+        "period_error": 3.484323940483591e-11
+      },
+      "gap": 2.328320929526425e-10
+    },
+    {
+      "c": 1,
+      "a": 0,
+      "b": 1,
+      "kind": "touching",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.2800000000820733,
+          -0.9600000000010106
+        ],
+        "drift": 8.147083008225309e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.28000000000621456,
+          -0.9600000000002288
+        ],
+        "drift": 4.3862691256890685e-12,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 7.586279241771122e-11
+    },
+    {
+      "c": 1,
+      "a": 0,
+      "b": 2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.8660285063620726,
+          -0.49999462622472823
+        ],
+        "drift": 8.656694250319674e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.8660285063199301,
+          -0.4999946262247623
+        ],
+        "drift": 4.740718928530896e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 4.214252548563078e-11
+    },
+    {
+      "c": 1,
+      "a": 1,
+      "b": -2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.6000000726429588,
+          0.7999999462933358
+        ],
+        "drift": 1.240897384846562e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.600000072061302,
+          0.7999999460025075
+        ],
+        "drift": 7.758682585290444e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 6.503120851618421e-10
+    },
+    {
+      "c": 1,
+      "a": 1,
+      "b": -1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.0003355190455792646,
+          0.9999999438641803
+        ],
+        "drift": 3.0139402085183065e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.0003355189050089387,
+          0.9999999437230915
+        ],
+        "drift": 1.9122481376143696e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.9916342050307444e-10
+    },
+    {
+      "c": 1,
+      "a": 1,
+      "b": 0,
+      "kind": "touching",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.9692307692253966,
+          0.2461538461450454
+        ],
+        "drift": 1.441200492280359e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.9692307692305141,
+          0.24615384615390556
+        ],
+        "drift": 8.596234835067662e-12,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.0231857054463254e-11
+    },
+    {
+      "c": 1,
+      "a": 1,
+      "b": 1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": true,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.9999997749007683,
+          0.0006711504482011972
+        ],
+        "drift": 2.8226709858358845e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.9999997747872598,
+          0.0006711503347563573
+        ],
+        "drift": 1.851718778311806e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.6048027735993073e-10
+    },
+    {
+      "c": 1,
+      "a": 1,
+      "b": 2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -1.0000000004585585,
+          4.5037008155448053e-07
+        ],
+        "drift": 1.080757261462395e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -1.000000000033634,
+          4.501576173649424e-07
+        ],
+        "drift": 7.256684142475933e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 4.750809368196626e-10
+    },
+    {
+      "c": 1,
+      "a": 2,
+      "b": -2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.41143782940305834,
+          0.9114378285210196
+        ],
+        "drift": 2.7230135923872467e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.41143782843902194,
+          0.9114378275569832
+        ],
+        "drift": 1.7241341687679324e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.3633533603530146e-09
+    },
+    {
+      "c": 1,
+      "a": 2,
+      "b": -1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.5020017201003985e-07,
+          1.0000000003065215
+        ],
+        "drift": 7.332169316143222e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.5005715237465035e-07,
+          1.0000000000204827
+        ],
+        "drift": 4.364053562966319e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 3.198011594776979e-10
+    },
+    {
+      "c": 1,
+      "a": 2,
+      "b": 0,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.4999985601050316,
+          0.8660262350426038
+        ],
+        "drift": 1.0619413126633503e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.4999985601050411,
+          0.8660262351045819
+        ],
+        "drift": 6.324119006251294e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 6.197809006284017e-11
+    },
+    {
+      "c": 1,
+      "a": 2,
+      "b": 1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.7999998380640463,
+          0.6000002162970088
+        ],
+        "drift": 8.875109536177206e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.7999998379583504,
+          0.600000216085612
+        ],
+        "drift": 4.845723822199943e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 2.3634767804314474e-10
+    },
+    {
+      "c": 1,
+      "a": 2,
+      "b": 2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": true,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.9114378276715437,
+          0.411437830536087
+        ],
+        "drift": 2.4874218240711343e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.9114378269331105,
+          0.4114378297976538
+        ],
+        "drift": 1.6500911748096314e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.0443022512584404e-09
+    },
+    {
+      "c": 2,
+      "a": -2,
+      "b": -2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": true,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 0.0
+    },
+    {
+      "c": 2,
+      "a": -2,
+      "b": -1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 0.0
+    },
+    {
+      "c": 2,
+      "a": -2,
+      "b": 0,
+      "kind": "touching",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 0.0
+    },
+    {
+      "c": 2,
+      "a": -2,
+      "b": 1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 0.0
+    },
+    {
+      "c": 2,
+      "a": -2,
+      "b": 2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.0,
+          0.0
+        ],
+        "drift": 0.0,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 0.0
+    },
+    {
+      "c": 2,
+      "a": -1,
+      "b": -2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.8000805149445042,
+          0.599892631993544
+        ],
+        "drift": 3.1400460009933795e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.800080514650465,
+          0.5998926321402568
+        ],
+        "drift": 1.9519053040539802e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 3.286086422362604e-10
+    },
+    {
+      "c": 2,
+      "a": -1,
+      "b": -1,
+      "kind": "circulating",
+      "swap": false,
+      "swap_and_reverse": true,
+      "period": 4.442882938158366,
+      "coarse": {
+        "endpoint": [
+          -0.04637126009343831,
+          -0.9989242738362102
+        ],
+        "drift": 1.3781468188867052e-09,
+        "first_return": 4.442889477607437,
+        "period_error": 6.5394490711412345e-06
+      },
+      "fine": {
+        "endpoint": [
+          -0.046371243307643535,
+          -0.9989242752746834
+        ],
+        "drift": 6.350930892295992e-11,
+        "first_return": 4.442884732520791,
+        "period_error": 1.7943624248673018e-06
+      },
+      "gap": 1.684731763396615e-08
+    },
+    {
+      "c": 2,
+      "a": -1,
+      "b": 0,
+      "kind": "circulating",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": 3.6275987284684357,
+      "coarse": {
+        "endpoint": [
+          0.6825269574721291,
+          0.7308604187997185
+        ],
+        "drift": 8.439374754587448e-10,
+        "first_return": 3.6275987308711986,
+        "period_error": 2.4027628775513676e-09
+      },
+      "fine": {
+        "endpoint": [
+          0.6825269535617345,
+          0.7308604228182837
+        ],
+        "drift": 3.8119729595109675e-11,
+        "first_return": 3.627598728620917,
+        "period_error": 1.5248113882648795e-10
+      },
+      "gap": 5.607142898758094e-09
+    },
+    {
+      "c": 2,
+      "a": -1,
+      "b": 1,
+      "kind": "circulating",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": 4.442882938158366,
+      "coarse": {
+        "endpoint": [
+          0.7944499477976679,
+          -0.6073296301365425
+        ],
+        "drift": 1.6368776334374502e-09,
+        "first_return": 4.442876398591538,
+        "period_error": 6.539566828500654e-06
+      },
+      "fine": {
+        "endpoint": [
+          0.7944499497862111,
+          -0.6073296281773156
+        ],
+        "drift": 7.56122942036086e-11,
+        "first_return": 4.4428811447914365,
+        "period_error": 1.7933669296255061e-06
+      },
+      "gap": 2.7915719849989997e-09
+    },
+    {
+      "c": 2,
+      "a": -1,
+      "b": 2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.0006713746921701219,
+          -0.9999997741552645
+        ],
+        "drift": 3.713089280488191e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.0006713756037131818,
+          -0.9999997746174488
+        ],
+        "drift": 1.947916272726502e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.0220200921393043e-09
+    },
+    {
+      "c": 2,
+      "a": 0,
+      "b": -2,
+      "kind": "touching",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.117241382850817,
+          0.9931034484859027
+        ],
+        "drift": 1.2473637678311889e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.11724137953112658,
+          0.9931034482889604
+        ],
+        "drift": 7.778644395273204e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 3.32552714765151e-09
+    },
+    {
+      "c": 2,
+      "a": 0,
+      "b": -1,
+      "kind": "circulating",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": 3.6275987284684357,
+      "coarse": {
+        "endpoint": [
+          0.4632307562585465,
+          0.886237703021647
+        ],
+        "drift": 5.385377699340665e-10,
+        "first_return": 3.627605532103771,
+        "period_error": 6.803635335117519e-06
+      },
+      "fine": {
+        "endpoint": [
+          0.4632307514503058,
+          0.8862377056487821
+        ],
+        "drift": 1.9245049998062314e-11,
+        "first_return": 3.627600424278457,
+        "period_error": 1.6958100212960403e-06
+      },
+      "gap": 5.479143893845621e-09
+    },
+    {
+      "c": 2,
+      "a": 0,
+      "b": 0,
+      "kind": "circulating",
+      "swap": false,
+      "swap_and_reverse": true,
+      "period": 3.141592653589793,
+      "coarse": {
+        "endpoint": [
+          -0.9576594825121395,
+          -0.28790330902514416
+        ],
+        "drift": 2.0695356539590648e-10,
+        "first_return": 3.1415926811020793,
+        "period_error": 2.7512286226993865e-08
+      },
+      "fine": {
+        "endpoint": [
+          -0.9576594804632872,
+          -0.28790331618847087
+        ],
+        "drift": 6.468159341466162e-12,
+        "first_return": 3.1415926574236357,
+        "period_error": 3.833842576739244e-09
+      },
+      "gap": 7.450573490444595e-09
+    },
+    {
+      "c": 2,
+      "a": 0,
+      "b": 1,
+      "kind": "circulating",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": 3.6275987284684357,
+      "coarse": {
+        "endpoint": [
+          -0.40461486420214354,
+          0.9144871848336794
+        ],
+        "drift": 5.625505616890791e-10,
+        "first_return": 3.627591983162395,
+        "period_error": 6.745306040834009e-06
+      },
+      "fine": {
+        "endpoint": [
+          -0.40461488055283334,
+          0.9144871778367056
+        ],
+        "drift": 1.962263684873733e-11,
+        "first_return": 3.627597026405735,
+        "period_error": 1.7020627005592814e-06
+      },
+      "gap": 1.778490087283901e-08
+    },
+    {
+      "c": 2,
+      "a": 0,
+      "b": 2,
+      "kind": "touching",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.13274336365579834,
+          -0.9911504425145571
+        ],
+        "drift": 1.7544615760201054e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.13274336295760236,
+          -0.9911504424852042
+        ],
+        "drift": 8.147083008225309e-11,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 6.988127124504221e-10
+    },
+    {
+      "c": 2,
+      "a": 1,
+      "b": -2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          0.00022369451414125223,
+          0.9999999763549734
+        ],
+        "drift": 2.749183325434501e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          0.00022369194849586012,
+          0.9999999750675708
+        ],
+        "drift": 1.7323253942436168e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 2.8705298826233507e-09
+    },
+    {
+      "c": 2,
+      "a": 1,
+      "b": -1,
+      "kind": "circulating",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": 4.442882938158366,
+      "coarse": {
+        "endpoint": [
+          -0.8160965206985773,
+          -0.5779156241418667
+        ],
+        "drift": 6.442190114697155e-10,
+        "first_return": 4.442889401171911,
+        "period_error": 6.4630135447885095e-06
+      },
+      "fine": {
+        "endpoint": [
+          -0.8160965152582359,
+          -0.577915632062261
+        ],
+        "drift": 4.1527670191499055e-11,
+        "first_return": 4.4428847394118955,
+        "period_error": 1.8012535294431586e-06
+      },
+      "gap": 9.608848060586644e-09
+    },
+    {
+      "c": 2,
+      "a": 1,
+      "b": 0,
+      "kind": "circulating",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": 3.6275987284684357,
+      "coarse": {
+        "endpoint": [
+          -0.2587634841665199,
+          0.9659407116585803
+        ],
+        "drift": 9.647114218580555e-10,
+        "first_return": 3.6275988017332432,
+        "period_error": 7.326480755409648e-08
+      },
+      "fine": {
+        "endpoint": [
+          -0.2587634935042118,
+          0.9659407095660306
+        ],
+        "drift": 4.1896597302581995e-11,
+        "first_return": 3.627598719846191,
+        "period_error": 8.62224469599937e-09
+      },
+      "gap": 9.569287025352135e-09
+    },
+    {
+      "c": 2,
+      "a": 1,
+      "b": 1,
+      "kind": "circulating",
+      "swap": false,
+      "swap_and_reverse": true,
+      "period": 4.442882938158366,
+      "coarse": {
+        "endpoint": [
+          -0.015228986881460085,
+          -0.9998840321627306
+        ],
+        "drift": 9.474546702747944e-10,
+        "first_return": 4.4428763232879165,
+        "period_error": 6.614870449617172e-06
+      },
+      "fine": {
+        "endpoint": [
+          -0.015228980471347344,
+          -0.9998840323595447
+        ],
+        "drift": 3.90052434795507e-11,
+        "first_return": 4.442881151747201,
+        "period_error": 1.7864111647725167e-06
+      },
+      "gap": 6.413133489160271e-09
+    },
+    {
+      "c": 2,
+      "a": 1,
+      "b": 2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.8002415670594384,
+          -0.599677776756524
+        ],
+        "drift": 2.2229502683046576e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.8002415656157185,
+          -0.5996777774753344
+        ],
+        "drift": 1.5661072438888368e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.6127664191983284e-09
+    },
+    {
+      "c": 2,
+      "a": 2,
+      "b": -2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          1.1487376284356748e-07,
+          1.0000000023385818
+        ],
+        "drift": 4.677178422340944e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          1.1268588035185244e-07,
+          1.0000000001506948
+        ],
+        "drift": 3.0140379081444735e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 3.094136268267013e-09
+    },
+    {
+      "c": 2,
+      "a": 2,
+      "b": -1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.5997852242222023,
+          0.8001610373583838
+        ],
+        "drift": 1.8662532630386863e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.5997852246369146,
+          0.8001610365259073
+        ],
+        "drift": 1.0797862604050579e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 9.300556601738997e-10
+    },
+    {
+      "c": 2,
+      "a": 2,
+      "b": 0,
+      "kind": "touching",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.9922178987472995,
+          0.1245136174661929
+        ],
+        "drift": 2.5168932493713214e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.9922178988298349,
+          0.12451361864054993
+        ],
+        "drift": 1.441200492280359e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.1772538069297414e-09
+    },
+    {
+      "c": 2,
+      "a": 2,
+      "b": 1,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": false,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -0.9999999438599169,
+          0.00033557552216667623
+        ],
+        "drift": 2.436552737350439e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -0.9999999437191927,
+          0.00033557524035992756
+        ],
+        "drift": 1.2582312969300347e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 3.1498943933874267e-10
+    },
+    {
+      "c": 2,
+      "a": 2,
+      "b": 2,
+      "kind": "crossing",
+      "swap": false,
+      "swap_and_reverse": true,
+      "period": null,
+      "coarse": {
+        "endpoint": [
+          -1.0000000014286954,
+          2.2649909218472726e-07
+        ],
+        "drift": 4.075813464510247e-09,
+        "first_return": null,
+        "period_error": null
+      },
+      "fine": {
+        "endpoint": [
+          -1.0000000001222287,
+          2.251926284345534e-07
+        ],
+        "drift": 2.8226709858358845e-10,
+        "first_return": null,
+        "period_error": null
+      },
+      "gap": 1.8476208489916333e-09
+    }
+  ]
+},$=id=>document.getElementById(id),arr=n=>Array.from({length:n},(_,i)=>i),pi=Math.PI,cyan='#78ddff',gold='#ffcb81',white='#e6f6ff';
+const svg=(w,h,desc)=>'<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+desc+'">';
+const label=(x,y,t,c=white,s=16)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+s+'" fill="'+c+'">'+t+'</text>';
+const line=(x,y,a,b,c,w=2)=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+const circle=(x,y,r,c,stroke=cyan)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="2"/>';
+const tr=(r,active=false)=>'<tr class="'+(active?'active':'')+'">'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+const num=x=>x==null?'—':x.toFixed(6),yes=x=>x?'Yes':'No',desc={circulating:'Persistent orbit',touching:'One stopping point',crossing:'Two stopping points',stationary:'Every state stationary'};
+let history09=[],current,timer=null;
+function integrate(c,a,b){
+ const f=(x,y)=>{let g=c+a*x+b*y;return [-y*g,x*g]};
+ let x=1,y=0,h=1/256,out=[[x,y]];
+ for(let i=0;i<2048;i++){
+ let [u,v]=f(x,y),[j,k]=f(x+h*u/2,y+h*v/2),[l,m]=f(x+h*j/2,y+h*k/2),[w,z]=f(x+h*l,y+h*m);
+ x+=h*(u+2*j+2*l+w)/6;y+=h*(v+2*k+2*m+z)/6;out.push([x,y])
+ }return out
+}
+function render(){
+ const {c,a,b}=current;
+ let h=svg(270,270,'Signed A and B on a unit circle')+line(14,135,256,135,'#386079')+line(135,14,135,256,'#386079')+circle(135,135,103,'none','#62889e')+label(254,126,'A',cyan)+label(151,18,'B',gold);
+ const d=a*a+b*b;
+ if(d>0&&d>=c*c)for(let v of [-1,1]){
+ const f=Math.sqrt(d-c*c)*v;
+ h+=circle(135+103*(-a*c-b*f)/d,135-103*(-b*c+a*f)/d,6,'#ff8181','#ff8181')}
+ $('phase').innerHTML=h+'<g id="phMark"></g></svg>';
+ let s=svg(550,265,'A and B against s');
+ for(let i of [-1,0,1])s+=line(35,120-i*99,531,120-i*99,'#47617a',1)+label(16,126-i*99,i);
+ for(let i=0;i<=8;i++)s+=label(35+i*62,250,i,'#adc6dc');
+ [cyan,gold].forEach((color,j)=>{s+='<polyline stroke="'+color+'" stroke-width="2.7" fill="none" points="'+arr(513).map(i=>(35+i*496/512)+','+(120-history09[4*i][j]*99)).join(' ')+'"/>'});
+ $('plot').innerHTML=s+'<g id="traceMark"></g></svg>';marker()
+}
+function marker(){
+ let k=+$('pos').value,[x,y]=history09[k],u=135+103*x,v=135-103*y,j=35+k*496/2048;
+ $('phMark').innerHTML=line(135,135,u,v,white)+circle(u,v,4,white,white);
+ $('traceMark').innerHTML=line(j,10,j,228,white,1)+circle(j,120-x*99,4,cyan)+circle(j,120-y*99,4,gold,gold);
+ $('read').textContent='s '+(k/256).toFixed(2)+'   A '+x.toFixed(3)+'   B '+y.toFixed(3)
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function run(){
+ stop();
+ let [c,a,b]=['c','a','b'].map(id=>+$(id).value);
+ current=D.rows.find(r=>r.c===c&&r.a===a&&r.b===b);history09=integrate(c,a,b);
+ for(let el of $('examples').querySelectorAll('button'))el.setAttribute('aria-pressed',el.dataset.p===[c,a,b].join(','));
+ let kind=current.kind;
+ $('report').innerHTML='<b>'+desc[kind]+'</b><p class=tight>'+(kind==='circulating'?(c>0?'Counterclockwise':'Clockwise')+' for increasing s. '+(a||b?'The speed changes around the orbit.':'The speed is constant.'):c+a===0?'The selected starting point stays fixed.':'The state approaches a zero of the exchange rate without completing a lap.')+'</p><div class=small>Swap alone: '+yes(current.swap)+' &nbsp; · &nbsp; Swap and reverse: '+yes(current.swap_and_reverse)+'</div>';
+ $('meas').textContent=num(current.fine.first_return);$('period').textContent=num(current.period);
+ $('allrows').innerHTML=D.rows.map(r=>tr([[r.c,r.a,r.b].join(', '),r.kind,yes(r.swap),num(r.fine.first_return),num(r.period),r.fine.drift.toExponential(2)],r===current)).join('');
+ render()
+}
+function preset(k){['c','a','b'].forEach((id,j)=>$(id).value=k[j]);$('pos').value=256;run()}
+for(let id of ['c','a','b']){$(id).innerHTML=[-2,-1,0,1,2].map(i=>'<option value="'+i+'">'+i+'</option>').join('');$(id).onchange=run}
+$('examples').onclick=e=>{if(e.target.dataset.p)preset(e.target.dataset.p.split(','))};
+$('play').onclick=()=>{if(timer!==null)return stop();$('pos').value=0;marker();$('play').textContent='Pause';timer=setInterval(()=>{let i=Math.min(2048,+$('pos').value+8);$('pos').value=i;marker();if(i===2048)stop()},32)};
+$('pos').oninput=()=>{stop();marker()};
+$('linear').innerHTML=D.linear_preserved.map(({k,swap,swap_and_reverse})=>tr([k,k?-k+' B':'0',k?k+' A':'0',k?num(2*pi/Math.abs(k)):'—',yes(swap),yes(swap_and_reverse)])).join('');
+$('counts').innerHTML=['circulating','touching','crossing','stationary'].map((k,i)=>tr([desc[k],D.counts[k],['None','One','Two','All'][i]])).join('');
+$('accuracy').textContent='Across both step sizes, maximum Q drift was '+D.max_drift.toExponential(3)+', maximum endpoint disagreement was '+D.max_endpoint_gap.toExponential(3)+', and maximum period error was '+D.max_period_error.toExponential(3)+'. Flags: '+D.flags.length+'.';
+function dl(name,s){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/plain'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('py').onclick=()=>dl('GV09.py',$('code').textContent);$('txt').onclick=()=>dl('GV09-plan.txt',$('plan').textContent);$('js').onclick=()=>dl('GV09.json',JSON.stringify(D,null,2));preset([1,0,0])
+</script></html>

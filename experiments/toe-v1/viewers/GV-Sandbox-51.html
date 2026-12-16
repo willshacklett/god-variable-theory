@@ -1,0 +1,49 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 51 · Before the switch</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:790px;padding:5vw 5vw 70px;background:#071320;color:#edfafb;font:17px/1.55 system-ui}small,b,output{color:#62ead4}small{font: bold 13px monospace;letter-spacing:2px}h1{font:normal clamp(37px,7vw,60px)/1.06 Georgia;margin:24px 0}h2{font-size:22px}section{background:#0d2235;border:1px solid #234056;padding:5%;border-radius:18px;margin:25px 0}p{color:#bfd3e2}button{background:#152e47;color:white;padding:11px 13px;border:1px solid #406582;border-radius:10px;font:inherit;cursor:pointer;margin:4px 2px}button[aria-pressed=true]{background:#62ead4;color:#052028}#tray{padding:18px 0;border-block:1px dashed #44637a;margin:18px 0}input{width:100%;accent-color:#62ead4}strong{display:block;font:34px Georgia}#numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;color:#abc7dc;font-size:14px}strong{color:white}summary{cursor:pointer}footer{font-size:14px;color:#98b8c9}</style>
+<small>GOD VARIABLE &nbsp; / &nbsp; SANDBOX 51</small>
+<h1>Before the switch</h1>
+<p>Can a rule make a distinction with nothing to judge? Try removing the last candidate, then remove the argument from the rule itself.</p>
+<section><small>01 &nbsp; / &nbsp; A RULE ABOUT THINGS</small>
+<h2><label for="n">Candidates &nbsp; <output id="count">0</output></label></h2>
+<input type=range min=0 max=12 value=0 id=n oninput="resetList()">
+<p>Tap a candidate to change its verdict. Numbers identify positions on this page only.</p>
+<div id=tray></div><div id=numbers></div><p id=verdict aria-live=polite></p>
+<details><summary>Why does symmetry matter?</summary><p>If a rule admits one candidate and rejects another, exchanging the two changes the verdicts at their positions. With no distinguishing features, a rule invariant under every relabeling must treat all candidates alike. A rule can use differences once additional structure is supplied.</p></details></section>
+<section><small>02 &nbsp; / &nbsp; A RULE WITH NO ARGUMENT</small><h2>Can a statement stand alone?</h2>
+<p>Hold the candidate set empty. Compare a rule applied to one object with a proposition that takes no object.</p>
+<button id=one onclick="mode(1)">One argument</button><button id=zero onclick="mode(0)">No arguments</button>
+<p id=explain aria-live=polite></p>
+</section>
+<section><small>03 &nbsp; / &nbsp; SELF-CONSISTENCY</small><h2>Which truth values satisfy p = f(p)?</h2>
+<p>Each button sets the value of f for the indicated input. These are simultaneous constraints with no clock.</p>
+<button id=a onclick="change(0)"></button><button id=b onclick="change(1)"></button>
+<p id=answer aria-live=polite></p>
+</section>
+<h2>Where the assumptions enter</h2>
+<p>The first experiment supplies a domain, even at size zero. The second supplies a proposition and truth values. The third supplies an equation. None generates its own logical framework. A truth value by itself says nothing about which physical systems exist.</p>
+<footer>8,191 classifiers enumerated for sizes 0–12 · No sampling · No time variable</footer>
+<script>
+const el=id=>document.getElementById(id)
+let bits=[],f=[0,1]
+function resetList(){bits=Array(+el('n').value).fill(0);show()}
+function swap(i){bits[i]^=1;show()}
+function show(){
+let n=bits.length,k=bits.reduce((x,y)=>x+y,0)
+el('count').textContent=n
+el('tray').innerHTML=bits.map((v,i)=>'<button aria-pressed="'+!!v+'" onclick="swap('+i+')">'+(i+1)+' · '+(v?'Admit':'Reject')+'</button>').join('')||'No candidates. No verdicts to display.'
+el('numbers').innerHTML=[['Rules',2**n],['Using both verdicts',Math.max(0,2**n-2)],['Unchanged by relabeling',n?2:1]].map(([s,x])=>'<div><strong>'+x+'</strong>'+s+'</div>').join('')
+el('verdict').textContent=!n?'“Admit all” and “reject all” give the same empty table.':k&&k<n?'This split changes if you exchange an admitted and a rejected candidate.':'All verdicts match. Relabeling leaves this table unchanged.'
+}
+function mode(i){
+el('one').setAttribute('aria-pressed',!!i);el('zero').setAttribute('aria-pressed',!i)
+el('explain').textContent=i?'Zero input rows. Only one table exists, the empty table. No object gets a verdict.':'One input row, the empty tuple (). Two tables exist. The proposition may be true or false. The logical framework supplies this distinction.'
+}
+function change(i){f[i]^=1;solve()}
+function solve(){
+let v=['False','True']
+for(let i of [0,1])el(i?'b':'a').textContent='f('+v[i]+') = '+v[f[i]]
+el('answer').textContent='Solutions — '+(v.filter((_,i)=>f[i]===i).join(' and ')||'none')+'. '+(f[0]===f[1]?'The rule fixes a preferred truth value.':'The rule respects truth reversal.')
+}
+resetList();mode(1);solve()
+</script></html>

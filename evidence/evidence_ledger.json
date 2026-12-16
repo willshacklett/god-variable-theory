@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "as_of": "2026-10-05",
+  "as_of": "2026-12-15",
   "baseline_commit": "e5711b10fbce7f4949e62ee31db0c2216e19652a",
   "status_scope": "Status describes the explicitly named hypothesis and evidence_scope, not confirmation of physical GV. Synthetic-methodology successes are not physical evidence.",
   "experiments": [
@@ -343,6 +343,37 @@
       "reproduction_command": null,
       "sources": ["docs/PHYSICAL_EXPERIMENT_PROGRAM.md", "docs/PHYSICAL_EXPERIMENT_HARDWARE.md", "docs/PHYSICAL_EXPERIMENT_FAILURE_MODES.md", "experiments/gv_phy_001_data_schema.json", "docs/GV_PHY_001_CONSTRUCTION_READINESS.md", "docs/GV_PHY_001_CHANNEL_MAP.md", "docs/GV_PHY_001_COMPONENT_REQUIREMENTS.md", "docs/GV_PHY_001_TIMING_PLAN.md", "docs/GV_PHY_001_SENSOR_CALIBRATION.md", "docs/GV_PHY_001_FIXTURE_LAYOUT.md", "docs/GV_PHY_001_POWER_AND_GROUNDING.md", "docs/GV_PHY_001_SENSITIVITY_PLAN.md", "experiments/GV_PHY_001_INSTRUMENTATION_PILOT.md", "experiments/GV_PHY_001_NULL_VALIDITY_CHECKLIST.md", "experiments/gv_phy_001_hardware_schema.json"],
       "code": ["src/gv_physical_program.py", "scripts/gv_phy_001.py", "src/gv_physical_acquisition.py"]
+    },
+    {
+      "experiment_id": "TOE-V1-01-60",
+      "program": "C",
+      "evidence_scope": "exploratory finite relational models",
+      "hypothesis": "The information-order asymmetry in Sandbox 59 alone excludes every static configuration.",
+      "protocol": [],
+      "dataset": {
+        "kind": "derived",
+        "description": "Finite enumeration of the four-role partition model and its undirected order graph. Sandboxes 01\u201359 document the exploratory path.",
+        "paths": [
+          "experiments/toe-v1/reproduction/GV60-Reproduction.zip"
+        ]
+      },
+      "baseline": "Static assignments on the same undirected graph. Requiring adjacent labels to differ is an additional control.",
+      "success_criterion": "A static counterexample rejects the necessity claim. This is a retrospective mathematical check.",
+      "result": "A static three-label assignment satisfies all 1,139 links on 331 nodes even under the additional neighbor constraint. A five-cycle excludes two labels under that constraint.",
+      "status": "NOT SUPPORTIVE",
+      "interpretation": "Asymmetry alone supplies no mechanism for motion. The earlier recovery boundary is conditional on the evidence rules.",
+      "limitations": [
+        "Exploratory models with no measured physical data.",
+        "No independent physical replication. The notebook version refers to this archive alone."
+      ],
+      "reproduction_command": "python experiments/toe-v1/verify.py",
+      "sources": [
+        "experiments/toe-v1/README.md",
+        "experiments/toe-v1/INDEX.md"
+      ],
+      "code": [
+        "experiments/toe-v1/verify.py"
+      ]
     }
   ]
 }

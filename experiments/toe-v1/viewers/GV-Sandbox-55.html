@@ -1,0 +1,54 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 55 · When is a relationship complete?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:42px 5% 80px;max-width:820px;background:#071523;color:#f3f7fc;font:17px/1.55 system-ui}small{color:#79ead4;font:bold 13px monospace;letter-spacing:2px}h1{font:normal clamp(36px,7vw,55px) Georgia;margin:14px 0}h2{font-size:21px}section{background:#102439;border:1px solid #344861;padding:5%;border-radius:18px;margin:22px 0}p{color:#c3d4e4}button,select{font:inherit;background:#132e47;border:1px solid #496782;color:white;padding:6px 12px;border-radius:9px;cursor:pointer}label{display:block;margin:10px 0}input{accent-color:#71e2ce;width:18px;height:18px;vertical-align:middle}b{color:#ffda9e}#list{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}span{background:#071523;border-radius:8px;padding:9px 13px;color:#89e8d7;font:16px monospace}.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}article{background:#081826;border-radius:12px;padding:10px;text-align:center}strong{display:block;font:30px Georgia;color:#7ee3d3;margin:10px 0}#test{border-left:3px solid #ffda9e;padding-left:12px}summary{cursor:pointer}svg{display:block;width:100%;max-width:500px;margin:auto}text{fill:#c4d5e5;font:16px system-ui}rect{stroke:#75dccc;fill:#091928;stroke-width:1.6}circle{fill:#ffda9e}
+</style>
+<small>GOD VARIABLE &nbsp; / &nbsp; SANDBOX 55</small>
+<h1>When is a relationship complete?</h1>
+<p>Each role describes one way to group the roles on the opposite side. Both sides obey the same rule. Is there enough room for every required grouping?</p>
+<section><small>01 &nbsp; / &nbsp; WHAT COUNTS?</small>
+<h2>Start with partial distinctions</h2>
+<p>At least one pair stays together and at least one pair is separated. Three roles have exactly these three partial groupings.</p>
+<svg id=diagram viewBox="0 0 320 105" role=img aria-label="A alone with BC together, B alone with AC together, C alone with AB together"></svg>
+<p>Change the assumptions on both sides at once.</p>
+<label><input type=checkbox id=flat> Include everyone together</label>
+<label><input type=checkbox id=sep> Include everyone separate</label>
+<label><input type=checkbox id=cover checked> Require every eligible grouping</label>
+<label><input type=checkbox id=unique> Forbid duplicate descriptions</label>
+<button id=reset>Reset rules</button>
+<h2>Allowed sizes per side</h2>
+<div id=list aria-live=polite></div><p id=note></p>
+<details><summary>How are empty inputs handled?</summary><p>Zero or one role has a single grouping. Together and separate coincide, so both boxes must be checked to include it. With zero eligible groupings, only zero describing roles are allowed.</p></details></section>
+<section><small>02 &nbsp; / &nbsp; TEST A PAIR</small>
+<div class=cards><article><label for=x>Left roles</label><select id=x></select><strong id=a></strong>groupings on left</article><article><label for=y>Right roles</label><select id=y></select><strong id=b></strong>groupings on right</article></div>
+<p id=test aria-live=polite></p><button id=three>Try 3 × 3</button> <button id=nine>Try 9 × 9</button>
+</section>
+<small>03 &nbsp; / &nbsp; WHY THE COUNT STOPS</small>
+<p>With full coverage, take the larger side of size n. For n ≥ 4 the groupings into just two parts already number 2ⁿ⁻¹ − 1, more than n. The other side cannot fit them. This bound holds beyond the viewer’s range.</p>
+<p>For partial distinctions alone, sizes one and two offer no descriptions. Three offers exactly three. The empty pair also satisfies the rules. Allowing a role to leave groupings unrepresented removes the upper bound.</p>
+<p>The two sides and the rule for descriptions are assumptions. Three per side means two sets of three roles. The model does not identify corresponding roles or generate physical objects.</p>
+<script>
+const $=id=>document.getElementById(id),B=[1,1,2,5,15,52,203,877,4140,21147]
+$('diagram').innerHTML=['ABC','BAC','CAB'].map((v,i)=>'<g transform="translate('+(i*107+5)+' 0)"><rect x="28" y="4" width="38" height="36" rx="12"/><rect x="5" y="49" width="84" height="40" rx="12"/>'+[0,1,2].map(j=>'<text text-anchor="middle" x="'+[47,27,67][j]+'" y="'+(j?75:28)+'">'+v[j]+'</text>').join('')+'</g>').join('')
+for(let id of ['x','y'])$(id).innerHTML=B.map((v,i)=>'<option>'+i+'</option>').join('')
+function count(n){let a=+$('flat').checked,b=+$('sep').checked;return n<2?a*b:B[n]-2+a+b}
+function check(m,k){
+ if(m>0&&!k)return 'no grouping to describe'
+ if($('cover').checked&&m<k)return 'too few roles to cover every grouping'
+ if($('unique').checked&&m>k)return 'a duplicate would be required'
+ return ''
+}
+function draw(){
+ let u=+$('x').value,v=+$('y').value,all=$('cover').checked
+ $('a').textContent=count(u).toLocaleString('en-US');$('b').textContent=count(v).toLocaleString('en-US')
+ let errors=[['Left',check(u,count(v))],['Right',check(v,count(u))]].filter(p=>p[1])
+ $('test').textContent=errors.length?errors.map(p=>p[0]+' side — '+p[1]+'.').join(' '):'Both sides satisfy the rules.'
+ let pairs=[]
+ for(let i=0;i<10;i++)for(let j=i;j<10;j++)if(!check(i,count(j))&&!check(j,count(i)))pairs.push(i+' × '+j)
+ $('list').innerHTML=all?pairs.map(p=>'<span>'+p+'</span>').join(''):'<span>Unbounded</span>'
+ $('note').textContent=all?'All finite sizes shown. Swapping the sides gives the same test.':'Every equal size from three onward works. Each role can describe a different singleton grouped apart from the rest. Test individual pairs below.'
+}
+function pick(n){$('x').value=$('y').value=n;draw()}
+function reset(){for(let id of ['flat','sep','unique','cover'])$(id).checked=id==='cover';pick(3)}
+for(let id of ['x','y','flat','sep','cover','unique'])$(id).onchange=draw
+$('reset').onclick=reset;$('three').onclick=()=>pick(3);$('nine').onclick=()=>pick(9);reset()
+</script></html>

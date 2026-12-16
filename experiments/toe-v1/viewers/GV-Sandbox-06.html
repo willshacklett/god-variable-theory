@@ -1,0 +1,290 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 06 · Where the ring comes from</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1040px;padding:28px 5% 60px;color:#e8f3fa;background:radial-gradient(ellipse at 70% 12%,#10263a,transparent 45%),#060e19;font:16px/1.52 system-ui}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header,small,h3{font:bold 12px/1.6 monospace;text-transform:uppercase;letter-spacing:1.5px;color:#79dfff}header{border-bottom:1px solid #334655;padding-bottom:15px}h1,h2{font:normal clamp(36px,6vw,64px)/1.08 Georgia;margin:30px 0 15px}h2{font-size:30px;margin-top:6px}p{color:#bccfdd;margin:10px 0 18px}b,strong{color:#ffd494}section,details{border-top:1px solid #314251;padding:24px 0;margin-top:20px}select,button{background:#12283b;color:#e8f3fa;font:inherit;border:1px solid #42607a;border-radius:8px;padding:10px 12px;cursor:pointer;max-width:100%}label{display:block;font-size:14px;color:#a6c6d8}select{display:block;width:100%;margin-top:6px}button:hover,select:hover{border-color:#76daf8}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:#0a1929;border:1px solid #284157;border-radius:15px;padding:18px;min-width:0}.yes{border-color:#56d3ec;background:#0c2838}.off{opacity:.58}svg{width:100%;display:block;margin:auto;max-width:560px}summary{cursor:pointer;color:#8be5ff}pre{font-size:13px;overflow:auto;background:#06101c;padding:14px}#out,#conclusion{border-left:2px solid #ffc172;padding:0 14px;margin:20px 0}#equation{font:18px monospace;color:#86e5fc;padding:18px 0}.card p{margin:4px 0}#cards{margin-top:18px}#cards small{color:#aac3d6}#cards .yes small{color:#7ce5ff}article{padding:22px 0}a{color:#94e1ff}@media(max-width:650px){.grid{grid-template-columns:1fr;gap:12px}.card{padding:14px}header{font-size:10px}body{padding-top:18px}h2{font-size:26px}}
+</style>
+<style>
+body{max-width:1120px;padding:26px 5% 60px}header,.row,.buttons{flex-wrap:wrap}h2{line-height:1.2}button{font-size:14px;padding:9px 12px}button[aria-pressed=true]{background:#8ae4ff;color:#061829}select{font-size:16px}.buttons{display:flex;gap:8px;margin:14px 0}.lab{background:radial-gradient(ellipse at 25% 40%,#11364a,#081624 75%);border:1px solid #28465b;border-radius:17px;padding:16px}.metric{font:36px Georgia;color:#ffcb86}#diagram{min-width:0}#diagram svg{max-width:395px}#demo{grid-template-columns:1.14fr 1fr;align-items:center}#strip{margin:8px 0}#mode{accent-color:#79defb;width:100%}.accent{color:#80defb}.scroll{overflow:auto}table{width:100%;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:14px}th,td{padding:9px;border-bottom:1px solid #294452}th{color:#88dff6}td:first-child,th:first-child{text-align:left}.active{background:#16364a}summary{padding:5px 0}.card h3{margin-top:0}.barrow{display:grid;grid-template-columns:70px 1fr 54px;align-items:center;gap:10px;margin:9px 0}.barrow div{border-radius:5px;background:#112b41}.barrow i{display:block;border-radius:5px;background:#76d9fc;height:10px}.barrow:first-child i{background:#ffce8a}#status{border-left:2px solid #ffcb86;padding:0 14px;margin:14px 0 0}.inline{font:15px monospace;color:#aff0fe}.key{font-size:14px}#values p{margin:8px 0}a{color:#92e5ff}@media(max-width:690px){body{padding:15px 4%}header{font-size:10px}#demo{grid-template-columns:1fr;gap:2px}.lab{padding:11px}h2{font-size:26px}.metric{font-size:30px}#diagram svg{max-width:315px}.barrow{font-size:14px}}
+</style>
+<header><span>GV &nbsp; / &nbsp; God Variable</span><span>Thought experiment 06</span></header>
+<h1>Where the ring comes from</h1>
+<p>What shape can survive a broken link at the lowest cost? Start with identical states. Give every link the same cost. Supply no coordinates, starting point, clock, target frequency or preferred shape.</p>
+<div class=lab><small>Result &nbsp; / &nbsp; Geometry</small><p>A ring is the cheapest connected network that survives any single broken link. In a separate search, 85 of 1,000 runs found one without a ring template. Its symmetry supports a dial. We found no mechanism that makes the dial tick.</p></div>
+<section><small>01 &nbsp; / &nbsp; Inspect a generated network</small>
+<h2>From links to a dial</h2>
+<p>The network from seed 9 was the first minimum-cost result among seeds 0–999. Start with the arbitrary node layout. Select <b>Mode coordinates</b> to place each state using the two lowest nonconstant patterns computed from the links.</p>
+<label>Network or comparison<select id=example></select></label>
+<div class=buttons><button id=raw>Arbitrary layout</button><button id=pair>Mode coordinates</button><button id=reset>Reset</button></div>
+<div class=lab>
+<div id=demo class=grid><div id=diagram></div><div id=values><small id=caption></small><div class=metric id=pass></div><p id=info></p><div id=strip></div><label for=mode id=modeLabel></label><input type=range min=1 max=11 value=1 id=mode><p class=key id=lambda></p></div></div>
+<p class=key>Letters are arbitrary labels. Color shows the sign and size of a selected static mode. Cyan is positive, gold is negative. Gray is near zero. Within a repeated eigenvalue, individual shapes depend on the chosen basis.</p>
+</div>
+<div id=status aria-live=polite></div>
+<p>To see a limit of the clock test, strengthen one link by 1%. The pattern still looks almost circular, but the identical pair of eigenvalues splits. Then add second-neighbor links. A more crowded network can also encode the twelve positions.</p>
+</section>
+<section><small>02 &nbsp; / &nbsp; Exhaustive test</small><h2>Which rule selects the ring?</h2>
+<p>We tested every labeled simple undirected network for each size. The same shape can appear under different labels. Select a size to compare counts. Each row states its own conditions.</p>
+<div class=buttons id=sizes></div><div class=scroll><table><thead><tr><th>Condition</th><th>Networks</th><th>Rings</th><th>Opposite signs</th><th>Paired mode</th><th>Even dial</th></tr></thead><tbody id=census></tbody></table></div>
+<p id=total></p>
+<div class=grid><div class=card><h3>Why a ring wins</h3><p>Any state with just one link can be cut off. Each needs at least two. Since each link serves two states, n states need at least n links. At that minimum, every state has exactly two neighbors. A connected finite network of this kind is a single cycle.</p></div><div class=card><h3>What the proof leaves open</h3><p>The rules determine a shape up to relabeling. They give no preferred first point, direction or number of points. They do not explain why nature should minimize link cost or require this kind of survival.</p></div></div>
+<details><summary>How the columns are scored</summary>
+<p>Survival means all states remain connected after removal of any one existing link. We checked deletions and independently counted links across every cut. A ring is connected with degree two everywhere.</p>
+<p>Opposite signs means every linked pair can have opposite signs simultaneously. This tests the complementary assumption from Sandbox 04. Odd rings fail it. The ring can still support a phase code, so binary alternation is unnecessary for that property.</p>
+<p>Paired mode means the smallest positive eigenvalue of the graph Laplacian has multiplicity exactly two. An even dial additionally requires that the two mode coordinates give equally spaced points on one circle, up to rotation and reflection. This is a diagnostic deliberately looking for a clock-like pattern. The selection algorithm never sees it.</p></details>
+</section>
+<section><small>03 &nbsp; / &nbsp; Search without a template</small><h2>What if we never tell it the minimum?</h2>
+<p>Start with every pair of twelve states connected. Try deleting each link once in a shuffled order. Keep the deletion only if the network could still withstand another single failure anywhere. This tests one deletion at a time using a network-wide survival check. Search order is computational, with no physical meaning.</p>
+<div class=lab><small>Final link counts &nbsp; / &nbsp; 1,000 runs</small><div id=hist></div></div>
+<p>All 1,000 results resisted any single failure. In 915 runs, no further single deletion was possible even though a cheaper network existed. Reaching the global minimum would have required different earlier choices or rewiring.</p>
+<div class=scroll><table><thead><tr><th>Generation rule</th><th>Survivors</th><th>Rings</th><th>Opposite signs</th><th>Paired mode</th><th>Even dial</th></tr></thead><tbody id=compare></tbody></table></div>
+<p>The earlier GitHub model grows from one edge with a degree limit of four. It ran with the same seed range, 12 nodes and no coordinates. These procedures sample different populations. The comparison illustrates sensitivity to the rule, without estimating a probability for the universe.</p>
+</section>
+<section><small>04 &nbsp; / &nbsp; Motion and memory</small><h2>Does the structure ever tick?</h2>
+<p>For comparison, each network supplies a static matrix L, the weighted degree matrix minus the adjacency matrix. Its eigenvectors give possible spatial patterns. The very same pattern can behave differently under different physical assumptions.</p>
+<div class=grid><div class=card><h3>Assume restoring forces</h3><p class=inline>d²x/dt² = −Lx</p><p>A positive eigenvalue λ gives a mode that can oscillate at angular frequency √λ in normalized units. This comparison introduces time, inertia and a restoring law.</p></div><div class=card><h3>Assume diffusion</h3><p class=inline>dx/dt = −Lx</p><p>Each positive mode decays exponentially. Same network, same shapes, no sustained oscillation. The geometry alone cannot decide which dynamics to use.</p></div></div>
+<p>With no evolution equation, the model describes correlations. Even a perfect dial cannot distinguish repeated laps, preserve an earlier state or establish a future direction. Reversing the orientation leaves the undirected links unchanged. No memory register or irreversible physical process was added.</p>
+<details><summary>Compare all five Sandbox 05 modes</summary><p>The old fixed-end chain has eigenvalues 2 − 2 cos(πm/6), m = 1 through 5. Each table entry counts matching independent components. This comparison happens after selection. Its 12-state size was inherited from Sandbox 05.</p><div class=scroll><table><thead><tr><th>Network</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody id=old></tbody></table></div><p>The unweighted 12-cycle has five paired positive eigenvalues plus one unpaired alternating mode at 4. The constant mode is zero. Adding second-neighbor links retains a dial while losing all five old exact matches. Exact resonance and a readable geometry are separate tests.</p></details>
+<details><summary>Numerical methods and reproducible Python</summary><p>Enumeration covers sizes 4, 5 and 6. The 12-state runs use pseudorandom seeds 0 through 999. The first example comes directly from the deletion search. Variations use its links as controls. Positive eigenvalue multiplicities and spectral matches use absolute tolerance 10⁻⁸. The dial check uses the projector of the two-dimensional eigenspace and verifies angular spacing independently. Near matches can fail this strict check.</p>
+<p>The embedded Python script contains the earlier <a href="https://github.com/willshacklett/god-variable-theory/blob/7819731ea5cb89f0888ca3e558fcc903a53cfa16/mathematics/spontaneous_dimension_audit.py">GitHub network generator</a>. Run with Python 3.10 or later and NumPy. The page uses saved results. Individual eigenvectors can rotate within a shared eigenspace on different systems.</p><button id=save>Download Python experiment</button> <button id=json>Download results</button><pre id=code>&quot;&quot;&quot;Sandbox 06. Python 3 + NumPy. Run with OPENBLAS_NUM_THREADS=1 python gv06.py.
+All graph tests static. Output JSON on stdout. No network access.
+&quot;&quot;&quot;
+import numpy as np
+from itertools import combinations
+from math import factorial
+from collections import Counter
+import json
+# Earlier generator from willshacklett/god-variable-theory at
+# 7819731ea5cb89f0888ca3e558fcc903a53cfa16, mathematics/spontaneous_dimension_audit.py
+from random import Random
+
+
+Graph = dict[int, set[int]]
+
+
+def add_edge(graph: Graph, first: int, second: int) -&gt; None:
+    if first == second:
+        return
+
+    graph.setdefault(first, set()).add(second)
+    graph.setdefault(second, set()).add(first)
+
+
+def generate_constraint_network(
+    node_count: int,
+    maximum_degree: int,
+    seed: int,
+) -&gt; Graph:
+    &quot;&quot;&quot;
+    Grow a graph using only a local capacity constraint.
+
+    Each new node:
+    - attaches to one or two existing nodes;
+    - cannot connect to nodes already at maximum degree;
+    - favors lower-degree nodes.
+
+    No spatial coordinates are used.
+    &quot;&quot;&quot;
+    if node_count &lt; 2:
+        raise ValueError(&quot;node_count must be at least 2&quot;)
+
+    if maximum_degree &lt; 2:
+        raise ValueError(&quot;maximum_degree must be at least 2&quot;)
+
+    rng = Random(seed)
+    graph: Graph = {0: set(), 1: set()}
+    add_edge(graph, 0, 1)
+
+    for new_node in range(2, node_count):
+        graph[new_node] = set()
+
+        eligible = [
+            node
+            for node in range(new_node)
+            if len(graph[node]) &lt; maximum_degree
+        ]
+
+        if not eligible:
+            raise RuntimeError(&quot;no eligible attachment nodes remain&quot;)
+
+        attachment_count = 1
+
+        if len(eligible) &gt; 1 and rng.random() &lt; 0.45:
+            attachment_count = 2
+
+        weighted_pool: list[int] = []
+
+        for node in eligible:
+            remaining_capacity = maximum_degree - len(graph[node])
+            weighted_pool.extend([node] * remaining_capacity)
+
+        chosen: set[int] = set()
+
+        while (
+            weighted_pool
+            and len(chosen) &lt; attachment_count
+        ):
+            chosen.add(rng.choice(weighted_pool))
+
+        for target in chosen:
+            add_edge(graph, new_node, target)
+
+    return graph
+
+
+
+T=1e-8
+def lap(n,edges):
+    a=np.zeros((n,n))
+    for i,j in edges:a[i,j]=a[j,i]=1
+    return np.diag(a.sum(1))-a
+def metrics(L):
+    n=len(L)
+    w,V=np.linalg.eigh(L)
+    assert w[1]&gt;T
+    double=int(np.sum(abs(w-w[1])&lt;T)==2)
+    U=V[:,1:3]
+    # Balanced phase code, independent of rotations and reflections within the doublet.
+    P=U@U.T
+    target=np.sort(np.cos(2*np.pi*np.arange(n)/n))
+    regular=int(double and np.max(abs(np.sort(P*n/2,axis=1)-target))&lt;T)
+    if regular:
+        ang=np.sort(np.arctan2(U[:,0],U[:,1]))
+        assert np.allclose(np.diff(np.r_[ang,ang[0]+2*np.pi]),2*np.pi/n,atol=T)
+    ring=int(np.all(np.diag(L)==2))
+    comp=int(np.linalg.eigvalsh(2*np.diag(np.diag(L))-L)[0]&lt;T)
+    return [ring,comp,double,regular]
+def census(n):
+    E=list(combinations(range(n),2))
+    total=1&lt;&lt;len(E)
+    # Independent cut criterion: fewer than one or two crossing edges.
+    cuts=[sum(1&lt;&lt;k for k,(i,j) in enumerate(E) if ((s&gt;&gt;i)^(s&gt;&gt;j))&amp;1) for s in range(1,1&lt;&lt;(n-1))]
+    connected={x for x in range(total) if all(x&amp;c for c in cuts)}
+    rows={}
+    for x in sorted(connected):
+        edges=[e for i,e in enumerate(E) if x&gt;&gt;i&amp;1]
+        survives=all(x^(1&lt;&lt;i) in connected for i in range(len(E)) if x&gt;&gt;i&amp;1)
+        assert survives==all((x&amp;c).bit_count()&gt;=2 for c in cuts)
+        v=metrics(lap(n,edges))
+        for name in [&#x27;connected&#x27;,&#x27;links&#x27;+str(len(edges))]+([&#x27;robust&#x27;,&#x27;robust&#x27;+str(len(edges))] if survives else []):
+            row=rows.setdefault(name,[0]*5)
+            for j,f in enumerate([1]+v):row[j]+=f
+    assert rows[&#x27;robust&#x27;+str(n)][0]==rows[&#x27;connected&#x27;][1]==factorial(n-1)//2
+    assert rows[&#x27;links&#x27;+str(n-1)][0]==n**(n-2)
+    assert rows[&#x27;robust&#x27;+str(n)][4]==rows[&#x27;connected&#x27;][1]
+    return rows
+def example(name,n,E,change=0):
+    L=lap(n,E)
+    if change:
+        i,j=E[0]
+        v=np.eye(n)[i]-np.eye(n)[j]
+        L+=change*np.outer(v,v)
+    w,V=np.linalg.eigh(L)
+    targets=2-2*np.cos(np.pi*np.arange(1,6)/6)
+    mult=[int(sum(abs(w-t)&lt;T)) for t in targets]
+    return dict(name=name,n=n,edges=E,w=w.round(9).tolist(),v=V.T.round(9).tolist(),pair=V[:,1:3].round(9).tolist(),mult=mult,flags=metrics(L))
+def examples(found):
+    # Controls built separately after census. Permute labels for drawing.
+    n=12
+    e=found[1]
+    r=list(e[0])
+    while len(r)&lt;12:
+        r.append(next(y for a,b in e for x,y in [(a,b),(b,a)] if x==r[-1] and y not in r))
+    assert set(tuple(sorted(p)) for p in zip(r,r[1:]+r[:1]))==set(e)
+    return [example(&#x27;Minimum resilient network&#x27;,n,e),example(&#x27;One link removed&#x27;,n,e[:-1]),
+            example(&#x27;One extra link&#x27;,n,e+[(r[0],r[6])]),example(&#x27;One link 1% stronger&#x27;,n,e,.01),
+            example(&#x27;Every pair linked&#x27;,n,list(combinations(range(n),2))),
+            example(&#x27;Extra links at every second neighbor&#x27;,n,e+list(zip(r,r[2:]+r[:2])))]
+def sample():
+    target=2-2*np.cos(np.pi*np.arange(1,6)/6)
+    counts=Counter()
+    stats=np.zeros(5,int)
+    for seed in range(1000):
+        g=generate_constraint_network(12,4,seed)
+        e=[(i,j) for i in g for j in g[i] if i&lt;j]
+        L=lap(12,e)
+        w=np.linalg.eigvalsh(L)
+        counts[sum(int(min(abs(w-x))&lt;T) for x in target)]+=1
+        survives=int(all(np.linalg.eigvalsh(lap(12,e[:i]+e[i+1:]))[1]&gt;T for i in range(len(e))))
+        stats+=np.array([survives]+metrics(L))
+    return [stats.tolist(),[counts[i] for i in range(6)]]
+def prune():
+    # Start fully connected. One randomly ordered pass of deletions. No coordinates.
+    # This search algorithm is not proposed as time evolution.
+    n=12
+    def survives(E):
+        adj=[[] for _ in range(n)]
+        for a,b in E:adj[a].append(b);adj[b].append(a)
+        if min(map(len,adj))&lt;2:return False
+        seen=[-1]*n
+        def visit(x,p,d):
+            seen[x]=low=d
+            for y in adj[x]:
+                if y==p:continue
+                if seen[y]&lt;0:
+                    s=visit(y,x,d+1)
+                    if s&gt;d:return 99
+                    low=min(low,s)
+                else:low=min(low,seen[y])
+            return low
+        return visit(0,-1,0)==0 and -1 not in seen
+    found=None
+    counts=Counter()
+    total=np.zeros(4,int)
+    for seed in range(1000):
+        E=list(combinations(range(n),2))
+        order=E.copy()
+        Random(seed).shuffle(order)
+        for e in order:
+            E.remove(e)
+            if not survives(E):E.append(e)
+        assert survives(E)
+        assert all(not survives(E[:i]+E[i+1:]) for i in range(len(E)))
+        # Independently verify resilience using the spectrum after every deletion.
+        assert all(np.linalg.eigvalsh(lap(n,E[:i]+E[i+1:]))[1]&gt;T for i in range(len(E)))
+        counts[len(E)]+=1
+        total+=metrics(lap(n,E))
+        if found is None and len(E)==n:found=(seed,E.copy())
+    return [dict(sorted(counts.items())),total.tolist(),found[0]],found
+
+if __name__==&#x27;__main__&#x27;:
+    pr,found=prune()
+    print(json.dumps(dict(census={n:census(n) for n in [4,5,6]},examples=examples(found),sample=sample(),prune=pr)))
+</pre></details></section>
+<article class=card><small>Working conclusion</small><h2>A dial without a hand</h2><p>Economy and resilience together explain a circular network in this model. An independent law is still needed to explain oscillation, and a record would be needed to count laps. A useful next test is whether approximate phase readings survive noisy, unequal links when the starting point is hidden.</p></article>
+<script>
+const d={"census": {"4": {"connected": [38, 3, 19, 7, 3], "links3": [16, 0, 16, 4, 0], "links4": [15, 3, 3, 3, 3], "robust": [10, 3, 3, 3, 3], "robust4": [3, 3, 3, 3, 3], "links5": [6, 0, 0, 0, 0], "robust5": [6, 0, 0, 0, 0], "links6": [1, 0, 0, 0, 0], "robust6": [1, 0, 0, 0, 0]}, "5": {"connected": [728, 12, 195, 77, 12], "links4": [125, 0, 125, 0, 0], "links5": [222, 12, 60, 42, 12], "links6": [205, 0, 10, 10, 0], "robust": [253, 12, 10, 47, 12], "robust6": [85, 0, 10, 10, 0], "links7": [120, 0, 0, 10, 0], "robust7": [100, 0, 0, 10, 0], "robust5": [12, 12, 0, 12, 12], "links8": [45, 0, 0, 15, 0], "robust8": [45, 0, 0, 15, 0], "links9": [10, 0, 0, 0, 0], "robust9": [10, 0, 0, 0, 0], "links10": [1, 0, 0, 0, 0], "robust10": [1, 0, 0, 0, 0]}, "6": {"connected": [26704, 60, 3031, 1097, 60], "links5": [1296, 0, 1296, 0, 0], "links6": [3660, 60, 1140, 180, 60], "links7": [5700, 0, 480, 270, 0], "links8": [6165, 0, 105, 60, 0], "robust": [11968, 60, 355, 647, 60], "robust8": [2805, 0, 105, 0, 0], "links9": [4945, 0, 10, 210, 0], "robust9": [3595, 0, 10, 210, 0], "robust7": [900, 0, 180, 0, 0], "links10": [2997, 0, 0, 162, 0], "robust10": [2697, 0, 0, 162, 0], "robust6": [60, 60, 60, 60, 60], "links11": [1365, 0, 0, 150, 0], "robust11": [1335, 0, 0, 150, 0], "links12": [455, 0, 0, 20, 0], "robust12": [455, 0, 0, 20, 0], "links13": [105, 0, 0, 45, 0], "robust13": [105, 0, 0, 45, 0], "links14": [15, 0, 0, 0, 0], "robust14": [15, 0, 0, 0, 0], "links15": [1, 0, 0, 0, 0], "robust15": [1, 0, 0, 0, 0]}}, "examples": [{"name": "Minimum resilient network", "n": 12, "edges": [[2, 10], [7, 9], [4, 5], [3, 6], [0, 1], [4, 10], [6, 11], [1, 2], [0, 9], [3, 8], [5, 8], [7, 11]], "w": [-0.0, 0.267949192, 0.267949192, 1.0, 1.0, 2.0, 2.0, 3.0, 3.0, 3.732050808, 3.732050808, 4.0], "v": [[0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135], [-0.133486759, -0.308507015, -0.400863064, 0.308507015, -0.267376305, -0.077301166, 0.400863064, 0.267376305, 0.133486759, 0.077301166, -0.38580818, 0.38580818], [-0.38580818, -0.267376305, -0.077301166, 0.267376305, 0.308507015, 0.400863064, 0.077301166, -0.308507015, 0.38580818, -0.400863064, 0.133486759, -0.133486759], [0.407393937, 0.226558185, -0.180835752, 0.226558185, -0.226558185, 0.180835752, -0.180835752, -0.226558185, 0.407393937, 0.180835752, -0.407393937, -0.407393937], [0.026397859, -0.339614569, -0.366012428, -0.339614569, 0.339614569, 0.366012428, -0.366012428, 0.339614569, 0.026397859, 0.366012428, -0.026397859, -0.026397859], [9.1077e-05, 0.40824828, -9.1077e-05, -0.40824828, 9.1077e-05, 0.40824828, 9.1077e-05, -9.1077e-05, -9.1077e-05, -0.40824828, -0.40824828, 0.40824828], [0.40824828, -9.1077e-05, -0.40824828, 9.1077e-05, 0.40824828, -9.1077e-05, 0.40824828, -0.40824828, -0.40824828, 9.1077e-05, 9.1077e-05, -9.1077e-05], [0.267026294, -0.400950464, 0.13392417, -0.400950464, -0.400950464, 0.13392417, 0.13392417, -0.400950464, 0.267026294, 0.13392417, 0.267026294, 0.267026294], [0.308810014, 0.076846547, -0.385656561, 0.076846547, 0.076846547, -0.385656561, -0.385656561, 0.076846547, 0.308810014, -0.385656561, 0.308810014, 0.308810014], [0.28350381, -0.39239922, 0.396151575, 0.39239922, 0.112647765, 0.098643784, -0.396151575, -0.112647765, -0.28350381, -0.098643784, -0.293755436, 0.293755436], [0.293755436, -0.112647765, -0.098643784, 0.112647765, -0.39239922, 0.396151575, 0.098643784, 0.39239922, -0.293755436, -0.396151575, 0.28350381, -0.28350381], [0.288675135, -0.288675135, 0.288675135, -0.288675135, 0.288675135, -0.288675135, 0.288675135, 0.288675135, 0.288675135, -0.288675135, -0.288675135, -0.288675135]], "pair": [[-0.133486759, -0.38580818], [-0.308507015, -0.267376305], [-0.400863064, -0.077301166], [0.308507015, 0.267376305], [-0.267376305, 0.308507015], [-0.077301166, 0.400863064], [0.400863064, 0.077301166], [0.267376305, -0.308507015], [0.133486759, 0.38580818], [0.077301166, -0.400863064], [-0.38580818, 0.133486759], [0.38580818, -0.133486759]], "mult": [2, 2, 2, 2, 2], "flags": [1, 1, 1, 1]}, {"name": "One link removed", "n": 12, "edges": [[2, 10], [7, 9], [4, 5], [3, 6], [0, 1], [4, 10], [6, 11], [1, 2], [0, 9], [3, 8], [5, 8]], "w": [0.0, 0.068148347, 0.267949192, 0.585786438, 1.0, 1.48236191, 2.0, 2.51763809, 3.0, 3.414213562, 3.732050808, 3.931851653], "v": [[0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135], [0.323885145, 0.248525813, 0.156229857, -0.323885145, -0.053287095, -0.156229857, -0.37717224, 0.40475567, -0.248525813, 0.37717224, 0.053287095, -0.40475567], [-0.105662433, 0.105662433, 0.288675135, -0.105662433, 0.394337567, 0.288675135, -0.288675135, -0.394337567, 0.105662433, -0.288675135, 0.394337567, -0.394337567], [-0.156229857, -0.37717224, -0.37717224, 0.156229857, 0.156229857, 0.37717224, -0.156229857, 0.37717224, 0.37717224, 0.156229857, -0.156229857, -0.37717224], [0.353553391, 0.353553391, -0.0, 0.353553391, -0.353553391, 0.0, -0.0, -0.353553391, 0.353553391, 0.0, -0.353553391, -0.353553391], [0.40475567, 0.053287095, -0.37717224, -0.40475567, 0.248525813, 0.37717224, -0.156229857, -0.323885145, -0.053287095, 0.156229857, -0.248525813, 0.323885145], [0.288675135, -0.288675135, -0.288675135, 0.288675135, 0.288675135, -0.288675135, 0.288675135, -0.288675135, -0.288675135, 0.288675135, 0.288675135, -0.288675135], [-0.053287095, 0.40475567, -0.156229857, 0.053287095, 0.323885145, 0.156229857, 0.37717224, 0.248525813, -0.40475567, -0.37717224, -0.323885145, -0.248525813], [0.204124145, 0.204124145, -0.40824829, 0.204124145, 0.204124145, -0.40824829, -0.40824829, 0.204124145, 0.204124145, -0.40824829, 0.204124145, 0.204124145], [0.37717224, -0.156229857, -0.156229857, -0.37717224, -0.37717224, 0.156229857, 0.37717224, 0.156229857, 0.156229857, -0.37717224, 0.37717224, -0.156229857], [0.394337567, -0.394337567, 0.288675135, 0.394337567, -0.105662433, 0.288675135, -0.288675135, 0.105662433, -0.394337567, -0.288675135, -0.105662433, 0.105662433], [-0.248525813, 0.323885145, -0.37717224, 0.248525813, -0.40475567, 0.37717224, -0.156229857, -0.053287095, -0.323885145, 0.156229857, 0.40475567, 0.053287095]], "pair": [[0.323885145, -0.105662433], [0.248525813, 0.105662433], [0.156229857, 0.288675135], [-0.323885145, -0.105662433], [-0.053287095, 0.394337567], [-0.156229857, 0.288675135], [-0.37717224, -0.288675135], [0.40475567, -0.394337567], [-0.248525813, 0.105662433], [0.37717224, -0.288675135], [0.053287095, 0.394337567], [-0.40475567, -0.394337567]], "mult": [1, 1, 1, 1, 1], "flags": [0, 1, 0, 0]}, {"name": "One extra link", "n": 12, "edges": [[2, 10], [7, 9], [4, 5], [3, 6], [0, 1], [4, 10], [6, 11], [1, 2], [0, 9], [3, 8], [5, 8], [7, 11], [2, 6]], "w": [-0.0, 0.267949192, 0.657076917, 1.0, 1.0, 2.0, 2.52931658, 3.0, 3.0, 3.732050808, 4.0, 4.813606503], "v": [[0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135], [0.353553391, 0.204124145, -0.0, -0.204124145, -0.353553391, -0.40824829, -0.0, 0.353553391, -0.353553391, 0.40824829, -0.204124145, 0.204124145], [-0.28278832, -0.379762963, -0.227204128, 0.379762963, -0.28278832, -0.0, 0.227204128, 0.28278832, 0.28278832, 0.0, -0.379762963, 0.379762963], [-0.006785111, -0.356897112, -0.350112001, -0.356897112, 0.356897112, 0.350112001, -0.350112001, 0.356897112, -0.006785111, 0.350112001, 0.006785111, 0.006785111], [-0.408191902, -0.198219872, 0.20997203, -0.198219872, 0.198219872, -0.20997203, 0.20997203, 0.198219872, -0.408191902, -0.20997203, 0.408191902, 0.408191902], [0.0, -0.40824829, -0.0, 0.40824829, 0.0, -0.40824829, -0.0, 0.0, -0.0, 0.40824829, 0.40824829, -0.40824829], [0.40300972, -0.213319727, -0.290096052, 0.213319727, 0.40300972, 0.0, 0.290096052, -0.40300972, -0.40300972, 0.0, -0.213319727, 0.213319727], [-0.401187669, 0.266063985, 0.135123684, 0.266063985, 0.266063985, 0.135123684, 0.135123684, 0.266063985, -0.401187669, 0.135123684, -0.401187669, -0.401187669], [-0.075598418, -0.309639504, 0.385237922, -0.309639504, -0.309639504, 0.385237922, 0.385237922, -0.309639504, -0.075598418, 0.385237922, -0.075598418, -0.075598418], [0.353553391, -0.204124145, 0.0, 0.204124145, -0.353553391, 0.40824829, -0.0, 0.353553391, -0.353553391, -0.40824829, 0.204124145, -0.204124145], [-0.288675135, 0.288675135, -0.288675135, 0.288675135, -0.288675135, 0.288675135, -0.288675135, -0.288675135, -0.288675135, 0.288675135, 0.288675135, 0.288675135], [-0.087257844, 0.245509239, -0.603508546, -0.245509239, -0.087257844, 0.0, 0.603508546, 0.087257844, 0.087257844, -0.0, 0.245509239, -0.245509239]], "pair": [[0.353553391, -0.28278832], [0.204124145, -0.379762963], [-0.0, -0.227204128], [-0.204124145, 0.379762963], [-0.353553391, -0.28278832], [-0.40824829, -0.0], [-0.0, 0.227204128], [0.353553391, 0.28278832], [-0.353553391, 0.28278832], [0.40824829, 0.0], [-0.204124145, -0.379762963], [0.204124145, 0.379762963]], "mult": [1, 2, 1, 2, 1], "flags": [0, 0, 0, 0]}, {"name": "One link 1% stronger", "n": 12, "edges": [[2, 10], [7, 9], [4, 5], [3, 6], [0, 1], [4, 10], [6, 11], [1, 2], [0, 9], [3, 8], [5, 8], [7, 11]], "w": [0.0, 0.267949192, 0.268391913, 1.0, 1.001652419, 2.0, 2.00330568, 3.0, 3.004962319, 3.732050808, 3.73825039, 4.003437279], "v": [[-0.288675135, -0.288675135, -0.288675135, -0.288675135, -0.288675135, -0.288675135, -0.288675135, -0.288675135, -0.288675135, -0.288675135, -0.288675135, -0.288675135], [0.105662433, 0.288675135, 0.394337567, -0.288675135, 0.288675135, 0.105662433, -0.394337567, -0.288675135, -0.105662433, -0.105662433, 0.394337567, -0.394337567], [0.394347854, 0.288227157, 0.104748623, -0.288994526, -0.288227157, -0.394347854, -0.105796482, 0.288994526, -0.394628776, 0.394628776, -0.104748623, 0.105796482], [-0.353553391, -0.0, 0.353553391, -0.0, 0.0, -0.353553391, 0.353553391, 0.0, -0.353553391, -0.353553391, 0.353553391, 0.353553391], [0.205416306, 0.408469389, 0.20237812, 0.408472734, -0.408469389, -0.205416306, 0.204405248, -0.408472734, 0.203392517, -0.203392517, -0.20237812, -0.204405248], [0.288675135, 0.288675135, -0.288675135, -0.288675135, 0.288675135, 0.288675135, 0.288675135, -0.288675135, -0.288675135, -0.288675135, -0.288675135, 0.288675135], [0.287237807, -0.29105485, -0.286275673, 0.288196802, 0.29105485, -0.287237807, 0.289152648, -0.288196802, -0.290105334, 0.290105334, 0.286275673, -0.289152648], [0.204124145, -0.40824829, 0.204124145, -0.40824829, -0.40824829, 0.204124145, 0.204124145, -0.40824829, 0.204124145, 0.204124145, 0.204124145, 0.204124145], [-0.356175097, 0.00527631, 0.350872604, -0.001758813, -0.00527631, 0.356175097, 0.354433782, 0.001758813, -0.352666241, 0.352666241, -0.350872604, -0.354433782], [0.394337567, -0.288675135, 0.105662433, 0.288675135, -0.288675135, 0.394337567, -0.105662433, 0.288675135, -0.394337567, -0.394337567, 0.105662433, -0.105662433], [-0.097651644, 0.28224792, -0.392965912, -0.29321335, -0.28224792, 0.097651644, 0.397173308, 0.29321335, 0.112504911, -0.112504911, 0.392965912, -0.397173308], [-0.288776402, 0.292699864, -0.297629417, 0.28389722, -0.292699864, 0.288776402, -0.282924729, -0.28389722, -0.285845546, 0.285845546, 0.297629417, 0.282924729]], "pair": [[0.105662433, 0.394347854], [0.288675135, 0.288227157], [0.394337567, 0.104748623], [-0.288675135, -0.288994526], [0.288675135, -0.288227157], [0.105662433, -0.394347854], [-0.394337567, -0.105796482], [-0.288675135, 0.288994526], [-0.105662433, -0.394628776], [-0.105662433, 0.394628776], [0.394337567, -0.104748623], [-0.394337567, 0.105796482]], "mult": [1, 1, 1, 1, 1], "flags": [0, 1, 0, 0]}, {"name": "Every pair linked", "n": 12, "edges": [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [0, 8], [0, 9], [0, 10], [0, 11], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], [1, 10], [1, 11], [2, 3], [2, 4], [2, 5], [2, 6], [2, 7], [2, 8], [2, 9], [2, 10], [2, 11], [3, 4], [3, 5], [3, 6], [3, 7], [3, 8], [3, 9], [3, 10], [3, 11], [4, 5], [4, 6], [4, 7], [4, 8], [4, 9], [4, 10], [4, 11], [5, 6], [5, 7], [5, 8], [5, 9], [5, 10], [5, 11], [6, 7], [6, 8], [6, 9], [6, 10], [6, 11], [7, 8], [7, 9], [7, 10], [7, 11], [8, 9], [8, 10], [8, 11], [9, 10], [9, 11], [10, 11]], "w": [-0.0, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0, 12.0], "v": [[0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135], [0.0, -0.068821241, 0.120856036, -0.665900153, -0.051699964, -0.132152723, 0.403275687, -0.370840251, 0.338516086, 0.225562582, 0.225562582, -0.024358641], [-0.549651571, 0.634752395, 0.444505354, -0.132026712, -0.059096039, 0.105206594, -0.223398673, -0.07182658, -0.07182658, -0.002405804, -0.002405804, -0.07182658], [0.734739731, 0.10318413, 0.445213714, -0.178704904, -0.125617378, 0.052189683, -0.303424439, -0.165231765, -0.165231765, -0.115942621, -0.115942621, -0.165231765], [0.0, -0.013057285, -0.031381648, -0.173267948, -0.03875657, 0.000714326, -0.353140698, 0.289984551, 0.773564187, -0.27485104, -0.27485104, 0.095043165], [0.0, -0.026182136, 0.029072207, -0.253490608, -0.026761981, -0.039428773, 0.043889722, 0.391929801, -0.176072467, 0.625884471, -0.59416454, 0.025324303], [0.0, -0.044665052, 0.049595329, -0.432438794, -0.045654232, -0.067262969, 0.074873064, 0.66860722, -0.300368388, -0.330533204, 0.384645382, 0.043201644], [0.0, 0.070216524, 0.055977182, -0.013906128, -0.357550173, 0.319539187, 0.498508278, -0.092407977, -0.092407977, -0.401974499, -0.401974499, 0.415980082], [-0.0, 0.079972088, 0.158594046, 0.181696906, 0.106611807, -0.154391277, 0.472090743, 0.17732706, 0.139590926, -0.215530971, -0.215530971, -0.730430355], [-0.273326444, -0.694209587, 0.607795092, 0.09000384, 0.086049068, 0.233611487, -0.061513351, 0.005160802, 0.005160802, -0.001946255, -0.001946255, 0.005160802], [0.0, -0.022281028, -0.318229415, -0.195723072, -0.015630264, 0.83452003, -0.067395158, 0.008374004, 0.008374004, 0.075761092, 0.075761092, -0.383531285], [0.0, -0.04210085, 0.054773864, 0.250956607, -0.862300515, -0.048895013, -0.010734087, 0.147875217, 0.147875217, 0.249063075, 0.249063075, -0.135576591]], "pair": [[0.0, -0.549651571], [-0.068821241, 0.634752395], [0.120856036, 0.444505354], [-0.665900153, -0.132026712], [-0.051699964, -0.059096039], [-0.132152723, 0.105206594], [0.403275687, -0.223398673], [-0.370840251, -0.07182658], [0.338516086, -0.07182658], [0.225562582, -0.002405804], [0.225562582, -0.002405804], [-0.024358641, -0.07182658]], "mult": [0, 0, 0, 0, 0], "flags": [0, 0, 0, 0]}, {"name": "Extra links at every second neighbor", "n": 12, "edges": [[2, 10], [7, 9], [4, 5], [3, 6], [0, 1], [4, 10], [6, 11], [1, 2], [0, 9], [3, 8], [5, 8], [7, 11], [2, 4], [10, 5], [4, 8], [5, 3], [8, 6], [3, 11], [6, 7], [11, 9], [7, 0], [9, 1], [0, 2], [1, 10]], "w": [-0.0, 1.267949192, 1.267949192, 4.0, 4.0, 4.0, 4.732050808, 4.732050808, 6.0, 6.0, 6.0, 6.0], "v": [[0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135, 0.288675135], [0.367230618, 0.407205508, 0.338070011, -0.407205508, -0.029160607, -0.22885658, -0.338070011, 0.029160607, -0.367230618, 0.22885658, 0.178348928, -0.178348928], [-0.178348928, 0.029160607, 0.22885658, -0.029160607, 0.407205508, 0.338070011, -0.22885658, -0.407205508, 0.178348928, -0.338070011, 0.367230618, -0.367230618], [0.008657005, -0.106165189, -0.488522271, -0.106165189, 0.106165189, 0.488522271, -0.488522271, 0.106165189, 0.008657005, 0.488522271, -0.008657005, -0.008657005], [-0.377651609, -0.321538528, 0.063184155, -0.321538528, 0.321538528, -0.063184155, 0.063184155, 0.321538528, -0.377651609, -0.063184155, 0.377651609, 0.377651609], [-0.327573379, 0.367888472, -0.08575403, 0.367888472, -0.367888472, 0.08575403, -0.08575403, -0.367888472, -0.327573379, 0.08575403, 0.327573379, 0.327573379], [-0.074129355, 0.26492876, -0.384740718, -0.26492876, -0.310611363, 0.136532951, 0.384740718, 0.310611363, 0.074129355, -0.136532951, 0.401461711, -0.401461711], [-0.401461711, 0.310611363, -0.136532951, -0.310611363, 0.26492876, -0.384740718, 0.136532951, -0.26492876, 0.401461711, 0.384740718, -0.074129355, 0.074129355], [0.088412655, -0.236373393, 0.257420457, -0.455292833, -0.50939249, 0.2033208, -0.069698297, -0.182273735, 0.41553141, -0.01559864, 0.142512313, 0.361431753], [0.567144213, -0.119296274, -0.458129292, -0.098733569, 0.227871539, -0.131524184, 0.215643628, -0.445901381, -0.106628707, -0.110961479, 0.240539106, 0.2199764], [-0.060134429, 0.046891409, 0.171437353, -0.269497256, 0.050811825, 0.491746434, 0.49566685, -0.273417672, -0.384363926, 0.175357769, -0.38044351, -0.064054845], [0.015742542, 0.510911487, -0.166717808, -0.208960955, 0.139087542, 0.18133069, -0.190493254, 0.162862989, 0.039517989, -0.538541752, -0.332305956, 0.387566486]], "pair": [[0.367230618, -0.178348928], [0.407205508, 0.029160607], [0.338070011, 0.22885658], [-0.407205508, -0.029160607], [-0.029160607, 0.407205508], [-0.22885658, 0.338070011], [-0.338070011, -0.22885658], [0.029160607, -0.407205508], [-0.367230618, 0.178348928], [0.22885658, -0.338070011], [0.178348928, 0.367230618], [-0.178348928, -0.367230618]], "mult": [0, 0, 0, 0, 0], "flags": [0, 0, 1, 1]}], "sample": [[131, 0, 54, 0, 0], [533, 367, 92, 7, 1, 0]], "prune": [{"12": 85, "13": 435, "14": 386, "15": 88, "16": 6}, [85, 218, 87, 85], 9]},$=id=>document.getElementById(id),fmt=x=>x.toLocaleString('en-US'),tr=(row,a=false)=>'<tr class="'+(a?'active':'')+'">'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+let layout=false,size=6;
+const notes=['The two lowest nonconstant modes provide twelve evenly spaced readings. Rotating or reflecting the basis changes the labels on the dial, never the spacings.','Breaking one link preserves connectivity but loses resilience to another failure. The five reference patterns each lose one independent component.','One chord breaks the lowest pair. A shortcut can preserve connectivity while changing the available patterns.','The adjacency is still a ring. We strengthened C-to-K, the first edge in the saved sample.','All eleven positive modes share an eigenvalue. Choosing just two would be arbitrary.','This example is a control, constructed after selection. A perfect phase code survives extra symmetric links even without the five old spectral matches.'];
+const raw=[[56,50],[190,40],[320,70],[105,122],[214,143],[330,198],[51,213],[166,238],[277,264],[49,326],[198,335],[333,339]];
+function draw(){
+ const k=+$('example').value,x=d.examples[k],m=+$('mode').value;
+ const scale=149/Math.max(...x.pair.map(([a,b])=>Math.hypot(a,b)));
+ const xy=layout?x.pair.map(([a,b])=>[190+a*scale,190-b*scale]):raw;
+ const high=Math.max(...x.v[m].map(Math.abs));
+ let s='<svg viewBox="0 0 380 380" role="img" aria-label="Twelve states and their links">';
+ for(const [i,j] of x.edges){const gold=(k===3&&i===2&&j===10)||(k===2&&i===3&&j===6);s+='<line x1="'+xy[i][0]+'" y1="'+xy[i][1]+'" x2="'+xy[j][0]+'" y2="'+xy[j][1]+'" stroke="'+(gold?'#ffc177':'#80c4e4')+'" opacity="'+(k===4?.25:.79)+'" stroke-width="'+(gold?4:2)+'"/>'}
+ xy.forEach(([a,b],i)=>{const v=x.v[m][i]/high,c=Math.abs(v)<1e-7?'#91a3b0':v>0?'#7de9ff':'#ffc87e';
+ s+='<g transform="translate('+a+' '+b+') scale('+(layout&&k===1?.74:1)+')"><circle r="17" fill="#081422" stroke="'+c+'" stroke-width="2"/><circle r="16" fill="'+c+'" opacity="'+Math.abs(v)*.44+'"/><text text-anchor="middle" y="6" font-size="17" fill="white">'+String.fromCharCode(65+i)+'</text></g>'});
+ $('diagram').innerHTML=s+'</svg>';
+ $('caption').textContent=x.edges.length+' links  /  12 states';$('pass').textContent=x.flags[3]?'Even dial':'No exact dial';
+ $('info').textContent=x.flags[2]?'The lowest positive eigenvalue has two independent patterns.':'The lowest positive eigenvalue has '+x.w.filter(w=>Math.abs(w-x.w[1])<1e-8).length+' independent pattern(s).';
+ $('strip').innerHTML='<svg viewBox="0 0 320 96" role="img" aria-label="Eigenvalue spectrum">'+x.w.map((v,i)=>'<rect x="'+(5+i*26)+'" width="19" y="'+(75-68*v/x.w[11])+'" height="'+Math.max(1,68*v/x.w[11])+'" rx="2" fill="'+(i===m?'#ffca87':i===1||i===2?'#79e6ff':'#3b637c')+'"/><text x="'+(14+i*26)+'" y="91" fill="#aec6d8" font-size="11" text-anchor="middle">'+i+'</text>').join('')+'</svg>';
+ $('modeLabel').textContent='Static mode '+m+' of 11';$('lambda').textContent='Eigenvalue λ = '+x.w[m].toFixed(6)+'   •   Lowest pair gap = '+(x.w[2]-x.w[1]).toFixed(6);
+ $('status').textContent=notes[k];$('pair').setAttribute('aria-pressed',layout);$('raw').setAttribute('aria-pressed',!layout);
+ $('old').innerHTML=d.examples.map((a,i)=>tr([a.name,...a.mult],i===k)).join('')
+}
+function census(){
+ const c=d.census[size],N=2**(size*(size-1)/2);
+ $('sizes').innerHTML=[4,5,6].map(n=>'<button data-size="'+n+'" aria-pressed="'+(size===n)+'">'+n+' states</button>').join('');
+ $('census').innerHTML=[['Connected','connected'],['Cheapest connected','links'+(size-1)],['Survive any one break','robust'],['Exactly '+size+' links','links'+size],['Cheapest survivors','robust'+size],['Survivors with one extra link','robust'+(size+1)]].map(([t,key])=>tr([t,...c[key].map(fmt)],key==='robust'+size)).join('');
+ $('total').textContent=fmt(N)+' networks tested. '+fmt(c.robust[1])+' of '+fmt(c.robust[0])+' survivors are rings ('+(100*c.robust[1]/c.robust[0]).toFixed(2)+'%). At minimum cost, all survivors are rings.'
+}
+$('example').innerHTML=d.examples.map((x,k)=>'<option value="'+k+'">'+x.name+'</option>').join('');
+$('example').onchange=()=>{if(+$('example').value===4)layout=false;draw()};
+$('raw').onclick=()=>{layout=false;draw()};$('pair').onclick=()=>{if(+$('example').value===4){layout=false;draw();$('status').textContent+=' The arbitrary layout stays in view.';return}layout=true;draw()};
+$('mode').oninput=draw;$('sizes').onclick=e=>{if(e.target.dataset.size){size=+e.target.dataset.size;census()}};
+$('hist').innerHTML=Object.entries(d.prune[0]).map(([k,v])=>'<div class=barrow><span>'+k+' links</span><div><i style="width:'+v/4.35+'%"></i></div><b>'+v+'</b></div>').join('');
+$('compare').innerHTML=tr(['Delete when safe',1000,...d.prune[1]])+tr(['Earlier growth model',...d.sample[0]]);
+$('reset').onclick=()=>{size=6;layout=false;$('example').value=0;$('mode').value=1;draw();census()};
+function download(name,body){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/plain'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('save').onclick=()=>download('gv06.py',$('code').textContent);$('json').onclick=()=>download('gv06.json',JSON.stringify(d,null,2));$('reset').onclick()
+</script></html>

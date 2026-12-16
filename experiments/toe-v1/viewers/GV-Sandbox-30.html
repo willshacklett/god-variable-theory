@@ -1,0 +1,73 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 30 · Seven almost fooled us</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:720px;padding:24px 15px 60px;background:#081522;color:#e6eff7;font:17px/1.52 system-ui}header,b,td:first-child{color:#68e6ce}header{letter-spacing:3px;font-size:13px}h1{font-size:clamp(34px,7vw,54px);line-height:1.04;margin:.5em 0}section{background:#12283b;padding:15px;border-radius:18px}button,input{background:#223e56;border:1px solid #54748a;color:white;font:inherit;padding:8px 11px;margin:3px;border-radius:9px}button{cursor:pointer}button[aria-pressed=true]{background:#68e6ce;color:#071524}input{width:105px}small{color:#c0d5e4}strong{color:#ffc374}svg{width:100%;max-width:355px;display:block;margin:auto}table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #36546b;padding:10px 5px}h2{line-height:1.2}summary{cursor:pointer}p{margin:13px 0}#grid{display:grid;grid-template-columns:repeat(4,1fr)}#grid button{font:15px monospace;padding:9px 0}#result{font-weight:bold;font-size:20px}details{margin-top:16px}
+</style>
+<header>THE GOD VARIABLE / SANDBOX 30</header>
+<h1>Seven almost fooled us.</h1>
+<p>Can self-consistency force identical objects into different roles? Sixteen rules seemed to do that when we checked up to seven objects. The same rules admit eight objects that are all interchangeable.</p>
+<section>
+<b>One rule, three possible structures</b>
+<p>Try six, seven and eight. A role is a set of objects a symmetry can carry into one another. Color and number show the roles. Loops mean self-links.</p>
+<div id="demo"></div>
+<svg id="plot" viewBox="0 0 360 360" role="img" aria-label="Example solution"></svg>
+<div aria-live="polite"><p id="result"></p><p id="story"></p></div>
+<small>The circle is a drawing convention. Each button shows a separate solution. There is no sequence of events.</small>
+<hr style="margin:20px 0;border:1px solid #34536a">
+<label>Rule number <input id="rule" type="number" min="0" max="65535" value="49198"></label><button onclick="enter()">Check</button>
+<div><button onclick="pick(0)">No links</button><button onclick="pick(32780)">Needs eight</button><button onclick="pick(255)">Contradiction</button></div>
+<details><summary>Build a rule from its 16 answers</summary>
+<p>For each pair, including a site with itself, read these four yes/no facts from left to right.</p>
+<ol><li>Is the pair linked?</li><li>Is there a site linked to both?</li><li>Is there a site linked to neither?</li><li>Is there a site linked to exactly one?</li></ol>
+<p>Teal means the rule requires a link for that input. Dark means it forbids one. Every pair must agree with the same rule simultaneously. The first bit lets the rule refer to the link it is testing.</p>
+<div id="grid"></div></details>
+</section>
+<h2>Every rule accounted for</h2>
+<table><tr><td>49,152</td><td>One object works.</td></tr><tr><td>11,264</td><td>Multiple objects are necessary, but one shared role is possible.</td></tr><tr><td>5,120</td><td>No nonempty solution at any size.</td></tr></table>
+<p>All 60,416 satisfiable rules have a solution in which every object has the same structural role. A shared role does not mean the objects are identical or all pairs have the same relationship.</p>
+<h2>Why one cannot become two here</h2>
+<p>In a singleton, either its self-link is absent or present. The only possible inputs are 0010 and 1100. A rule that rejects both has no singleton solution. It never describes a process that splits the object.</p>
+<p>Conversely, take any solution and replace one object by identical copies. Give each copy all the original relationships, including the original self-link status between copies. The four yes/no tests stay unchanged. These rules can set a lower bound, but they cannot select an exact positive size.</p>
+<details><summary>What is assumed?</summary><p>We require a nonempty domain and assume a symmetric yes/no relation is a possible way to describe it. No connections are supplied to the solver. If the domain may be empty, every pairwise test holds there vacuously. The symmetry result concerns this rule family only. The reproduction package contains the unrestricted-size proof and separate results from the initial scan through seven.</p></details>
+<script>
+const el=id=>document.getElementById(id);
+let rule=49198;
+function pattern(A,i,j){
+let a=A[i],b=A[j],c=a.some((v,k)=>v&&b[k]),d=a.some((v,k)=>!v&&!b[k]),m=a.some((v,k)=>v!==b[k]);
+return 8*a[j]+4*c+2*d+m}
+function graph(n,f){return Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>+f(i,j)))}
+function accepts(k,A){return A.every((a,i)=>a.every((v,j)=>v===(k>>pattern(A,i,j)&1)))}
+let options=[];
+for(let n=1;n<=8;n++)for(let m=0;m<2**(1+Math.floor(n/2));m++){
+let A=graph(n,(i,j)=>m>>Math.min(Math.abs(i-j),n-Math.abs(i-j))&1),on=0,off=0;
+A.forEach((a,i)=>a.forEach((v,j)=>{if(v)on|=1<<pattern(A,i,j);else off|=1<<pattern(A,i,j)}));
+options.push({A,on,off})}
+function find(k){return options.find(x=>(x.on&k)===x.on&&!(x.off&k))?.A}
+function special(n){let g=n===6?1967036:260050812,k=0,A=graph(n,()=>0);
+for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)A[j][i]=A[i][j]=g>>k++&1;
+for(let i=0;i<n;i++)A[i][i]=g>>k++&1;return A}
+function roles(A){
+let n=A.length,rep=A.map((_,i)=>i),p=[],used=new Set;
+function rec(i){if(i===n){p.forEach((v,j)=>rep[j]=Math.min(rep[j],v));return}
+for(let u=0;u<n;u++)if(!used.has(u)&&A[i][i]===A[u][u]&&p.every((v,j)=>A[u][v]===A[i][j])){
+used.add(u);p.push(u);rec(i+1);p.pop();used.delete(u)}}
+rec(0);return rep.map(x=>[...new Set(rep)].indexOf(x))}
+function enter(){let k=el('rule').valueAsNumber;if(Number.isInteger(k)&&k>=0&&k<=65535)pick(k);else el('rule').reportValidity()}
+function pick(k,size=8){
+rule=k;el('rule').value=k;
+let demo=k===49198,A=demo&&size<8?special(size):find(k),n=A?.length||0;
+el('demo').innerHTML=[6,7,8].map(s=>'<button aria-pressed="'+(demo&&size===s)+'" onclick="pick(49198,'+s+')">'+s+' objects</button>').join('');
+el('grid').innerHTML=Array.from({length:16},(_,j)=>'<button aria-pressed="'+!!(k>>j&1)+'" onclick="pick(rule^'+(1<<j)+')">'+j.toString(2).padStart(4,'0')+'</button>').join('');
+el('plot').style.display=n?'block':'none';
+if(!n){el('result').textContent='No nonempty solution';el('story').textContent='The rule falls under a contradiction proved in the accompanying notes.';return}
+if(!accepts(k,A))throw Error('Invalid example');
+let r=demo&&size<8?roles(A):A.map(()=>0),nr=new Set(r).size;
+let points=A.map((_,i)=>{let t=2*Math.PI*i/n,a=Math.sin(t),b=-Math.cos(t);return [180+(n>1?121:0)*a,180+(n>1?121:0)*b,a,b]});
+let h='';points.forEach(([x,y,a,b],i)=>{
+for(let j=0;j<i;j++)if(A[i][j])h+='<path d="M'+x+' '+y+'L'+points[j][0]+' '+points[j][1]+'" stroke="#87a5be" stroke-width="2.7"/>';
+if(A[i][i])h+='<circle cx="'+(x+26*a)+'" cy="'+(y+26*b)+'" r="16" stroke="#87a5be" stroke-width="3" fill="none"/>'});
+points.forEach(([x,y],i)=>h+='<g transform="translate('+x+','+y+')"><circle r="20" fill="'+['#69e5cf','#ffc574','#c4b0ff'][r[i]]+'"/><text text-anchor="middle" y="6" font-size="18" font-weight="bold" fill="#071522">'+(1+r[i])+'</text></g>');
+el('plot').innerHTML=h;el('result').textContent=n+' object'+(n===1?'':'s')+' · '+nr+' role'+(nr===1?'':'s')+' · all pairs pass';
+el('story').textContent=demo?(size===8?'Every object links to its two nearest neighbors on each side in this drawing. A rotation takes any object to any other.':'Some objects have self-links and others do not. They cannot all be interchanged.'):(n===1?'One object already satisfies the rule.':'A symmetric witness exists. The displayed size need not be the smallest possible.');
+el('plot').setAttribute('aria-label',el('result').textContent)}
+pick(49198,7)
+</script></html>

@@ -1,0 +1,53 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 36 · A relationship without a clock</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:740px;background:#091623;color:#e8f0f7;font:17px/1.52 system-ui;padding:24px 14px 55px}header,b,td:first-child{color:#69e6cf}header{letter-spacing:3px;font-size:13px}h1{font-size:clamp(34px,7vw,52px);line-height:1.06;margin:.5em 0}section{background:#11283b;padding:15px;border-radius:18px;margin:18px 0}button{background:#203b51;color:white;border:1px solid #57768a;border-radius:10px;font:inherit;padding:8px 10px;margin:3px;cursor:pointer}button[aria-pressed=true]{background:#69e6cf;color:#081522}small,summary{color:#c2d5e4}strong{color:#ffc575}h2{line-height:1.17}table{width:100%;border-collapse:collapse}td{padding:10px 5px;border-bottom:1px solid #355269}p{margin:12px 0}summary{cursor:pointer}details{margin:18px 0}hr{border:0;border-top:1px solid #355269;margin:17px 0}.pair{display:grid;grid-template-columns:1fr 1fr;text-align:center;margin:16px 0}.ring{position:relative;aspect-ratio:1;max-width:250px;width:100%;margin:auto}.ring:before{content:'';position:absolute;inset:13%;border:2px solid #62869e;border-radius:50%}.ring button{position:absolute;transform:translate(-50%,-50%);margin:0;width:clamp(30px,8vw,44px);height:clamp(30px,8vw,44px);padding:0;background:#204658;border:2px solid #6de5d1;font-weight:bold}.ring button[aria-pressed=true]{background:#ffc575;border-color:#ffc575}.ring span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(21px,6vw,36px);font-weight:650}#result{font-size:20px;font-weight:650}button:focus-visible{outline:3px solid white}
+</style>
+<header>THE GOD VARIABLE / SANDBOX 36</header>
+<h1>What survives reversal?</h1>
+<p>Two static rings can encode a relationship. To test whether that relationship is recoverable, hide a reading and see if every legal replacement gives the same answer.</p>
+<section>
+<div id="modes"></div>
+<div class="pair"><div><b>Ring A</b><div class="ring" id="a"></div></div><div><b>Ring B</b><div class="ring" id="b"></div></div></div>
+<small id="units"></small>
+<p id="result" aria-live="polite"></p><p id="note"></p>
+<button onclick="rev=-rev;draw()">Reverse both readings</button><button onclick="other=-other;draw()">Reverse B only</button>
+<hr>
+<b>Erase one reading</b>
+<p>Tap any phase number above. Each missing value is tested against the same shorter-arc rule. Exactly opposite adjacent phases are excluded because both arcs tie.</p>
+<button onclick="hide(1,0)">Hide B’s top site</button><button onclick="hidden=null;draw()">Restore</button>
+<p id="decode"></p>
+</section>
+<h2>The relation that survives</h2>
+<p>Complementary means the winding numbers are equal in magnitude, opposite in sign and nonzero. Their sum is zero. Their product is negative. A shared reversal changes both signs and preserves that product. Comparing the rings requires a common convention. Reversing just one ring changes that convention for one side.</p>
+<p>Choose <strong>Hidden agreement</strong>. No corresponding sites have equal labels, yet the two phases must agree at least twice between sites under continuous shorter-arc interpolation. The relative winding is two. These are positions, not events.</p>
+<h2>All 42 grids from Sandbox 35</h2>
+<table><tr><td>68,168,643,217,362</td><td>Eligible ordered pairs</td></tr><tr><td>6,941,458,715,940</td><td>Exact nonzero complements</td></tr><tr><td>2,114,712,646,036</td><td>Complements with no matching site</td></tr><tr><td>1,538,405,407,910</td><td>Complements still certain after hiding one specified reading</td></tr><tr><td>128</td><td>Complements still certain after any one reading is hidden</td></tr></table>
+<small>Counts include labeled phase assignments, offsets and choices of ring order. Subsets overlap. Counts were computed by exact integer counting. They are not probabilities.</small>
+<details><summary>What the decoder knows</summary><p>It knows both rings, their connections, the phase alphabet, the common reading convention, the location of the missing label and the ban on antipodal steps. It is never told whether the original pair canceled. It can recover the relation even when the missing digit is ambiguous. This is an inference from other labels. No site stores earlier readings.</p></details>
+<details><summary>Why this cannot identify a past</summary><p>A static pair has no variable saying which pattern existed earlier. The same pair can be described without any prior motion. Adding a past in which a phase made one complete rotation and returned would leave exactly the same snapshot. No calculation on that snapshot could tell those stories apart without a law connecting the past to a persistent trace.</p></details>
+<script>
+const el=id=>document.getElementById(id),cases=[['Protected pair',4,'00112233','00332211'],['Fragile pair',3,'012','021'],['Hidden agreement',5,'013','320'],['Zero control',3,'000','000']];
+let mode=0,rev=1,other=1,hidden=null;
+function winding(a,q){let s=0;for(let i=0;i<a.length;i++){let d=(a[(i+1)%a.length]-a[i]+q)%q;if(2*d===q)return null;s+=2*d>q?d-q:d}return s/q}
+function solve(A,q,miss,r,o){
+let list=[];
+for(let t=0;t<(miss?q:1);t++){
+let X=A.map(v=>v.slice());if(miss)X[miss[0]][miss[1]]=t;
+let [u,v]=X.map(a=>winding(a,q));if(u===null||v===null)continue;
+u*=r;v*=r*o;list.push({t,u,v,yes:!!u&&u===-v})}
+return list}
+function choose(i){mode=i;hidden=null;rev=other=1;draw()}
+function hide(j,i){hidden=hidden&&hidden[0]===j&&hidden[1]===i?null:[j,i];draw()}
+function draw(){
+let [name,q,...raw]=cases[mode],A=raw.map(s=>Array.from(s,Number));
+if(hidden)A[hidden[0]][hidden[1]]=null;
+let L=solve(A,q,hidden,rev,other),u=L[0].u,v=L[0].v,clear=L.every(t=>t.yes===L[0].yes),unique=L.every(t=>t.u===u&&t.v===v);
+el('modes').innerHTML=cases.map((c,i)=>'<button aria-pressed="'+(mode===i)+'" onclick="choose('+i+')">'+c[0]+'</button>').join('');
+let fmt=x=>x>0?'+'+x:String(x);
+A.forEach((a,j)=>{let values=[...new Set(L.map(t=>j?t.v:t.u))];el(j?'b':'a').innerHTML='<span>'+(values.length===1?fmt(values[0]):'?')+'</span>'+a.map((x,i)=>{let t=2*Math.PI*i/a.length;return '<button aria-label="Ring '+(j?'B':'A')+' site '+(i+1)+' phase '+(x??'hidden')+'" aria-pressed="'+(x===null)+'" style="left:'+(50+37*Math.sin(t))+'%;top:'+(50-37*Math.cos(t))+'%" onclick="hide('+j+','+i+')">'+(x??'?')+'</button>'}).join('')});
+el('units').textContent='Outside = phase in units of '+360/q+'°. Center = winding. Read A '+(rev===1?'clockwise':'counterclockwise')+' and B '+(rev*other===1?'clockwise':'counterclockwise')+'.';
+el('result').textContent=!clear?'Complementarity is undecidable':L[0].yes?'Exact complements':unique&&u===0&&v===0?'Both windings are zero':'No exact complement';
+el('note').textContent=unique?'Sum = '+(u+v)+' · Product = '+u*v+' · Absolute difference = '+Math.abs(u-v)+(other<0?'. B uses the opposite convention.':'.'):'More than one winding fits the visible labels.';
+el('decode').textContent=hidden?'Allowed replacements: '+L.map(t=>t.t+' ('+(t.yes?'complement':'not complementary')+')').join(', ')+'.':'All labels are visible.'}
+choose(0)
+</script></html>

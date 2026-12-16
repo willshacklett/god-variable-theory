@@ -1,0 +1,53 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>GV 44 · Does the empty structure survive?</title>
+<style>
+*{box-sizing:border-box}body{max-width:850px;margin:auto;background:#071521;color:#edf6ff;font:16px/1.52 system-ui;padding:4vw}h1{font-size:clamp(34px,6vw,55px);letter-spacing:-.04em;line-height:1.08;margin:.35em 0}h2{font-size:22px}p{color:#c2d6e6}b,small,summary{color:#74ebd2}small{letter-spacing:.13em;font-weight:bold}section{background:#102639;border:1px solid #2b4962;border-radius:16px;padding:clamp(12px,3vw,23px);margin:24px 0}button{border:1px solid #55718b;border-radius:8px;color:inherit;background:#19374d;font:inherit;padding:8px;margin:3px 2px;cursor:pointer}button[aria-pressed=true]{background:#73ead3;color:#091727}button:hover{border-color:white}table{width:100%;border-collapse:collapse}td,th{padding:9px 0;text-align:right;border-bottom:1px solid #345067}td:first-child,th:first-child{text-align:left}.gold{color:#ffcb83}#grid{display:grid;gap:4px;max-width:300px;align-items:center;text-align:center;margin:18px auto;font-weight:600}#grid button{margin:0}#nil{border:1px dashed #63849a;padding:19px;border-radius:10px;color:#ffcb83}summary{cursor:pointer}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}.stats div{padding:12px 5px;background:#081623;border-radius:10px;font-size:14px}strong{display:block;color:#ffcb83;font-size:26px}code{color:#ffcb83}
+</style>
+<small>THE GOD VARIABLE &nbsp; / &nbsp; SANDBOX 44</small>
+<h1>Does the empty structure survive?</h1>
+<p>Start with zero positions. Add a position, then give it a relationship. These are three different assumptions. Watch which tests can tell them apart.</p>
+<section><small>01 &nbsp; / &nbsp; RELATION LAB</small><h2>How many positions exist?</h2>
+<div id="buttons"></div><div id="grid"></div><div id="nil">No positions. There are no possible links to toggle.</div>
+<p id="guide"></p><table id="rules" aria-live="polite"></table><p id="note"></p>
+<details><summary>What the tests mean</summary><p>Each row lists the links leaving a position. Distinct rows let us distinguish positions by their targets. Rigidity means only the identity permutation preserves the links. On an empty domain there is exactly one permutation, the empty identity. No position violates a universal condition, even if that condition demands a link for each position.</p></details>
+</section>
+<small>02 &nbsp; / &nbsp; RECURSION</small>
+<h2>Try the strongest reversal</h2>
+<p>Ask for a relation R that equals its own complement among all possible directed links. The rule demands that every possible link be both present and absent. With zero positions there is no link on which a conflict can arise.</p>
+<div class="stats"><div><strong id="possible"></strong>Possible links</div><div><strong id="fixed"></strong>Fixed points of reversal</div></div>
+<p>More generally, at zero positions, any rule that takes relations on that domain and returns relations on the same domain has only one possible input and output. The empty structure has to be a fixed point.</p>
+<section><small>03 &nbsp; / &nbsp; CHECK SANDBOX 43</small>
+<h2>No positions, one empty assignment</h2>
+<p>With no balance groups supplied, start with all assignments using −1, 0 and +1. Rebuild every nonempty subset whose sum vanishes in every assignment.</p>
+<div class="stats"><div><strong id="states"></strong>Allowed assignments</div><div><strong>0</strong>Groups recovered</div></div>
+<p id="round"></p><p>Whenever zero is allowed, assigning zero to every existing position solves all homogeneous balance equations. Counting a single empty assignment does not introduce an object into the domain.</p></section>
+<small>04 &nbsp; / &nbsp; THE CENSUS</small>
+<h2>All 66,067 directed relations through four positions</h2>
+<table><thead><tr><th>Sites</th><th>All</th><th>Distinct rows</th><th>Rigid</th><th>Both</th></tr></thead><tbody id="counts"></tbody></table>
+<p>Counts include loops and labeled positions. This finite check illustrates the general fixed-point proof. The proof concerns classical relations of one or more arguments on a given domain. It does not apply to a rule that creates positions or introduces an independent truth flag.</p>
+<script>
+const data=[{"n": 0, "relations": 1, "empty_edges": 1, "distinct_rows": 1, "distinct_profiles": 1, "rigid": 1, "every_site_incident": 1, "all_rows_nonempty": 1, "all_rows_zero": 1, "all_rows_distinct_rigid": 1, "all_subsets_represented": 0, "empty_row_present": 0, "complement_changes": 0, "some_edge": 0}, {"n": 1, "relations": 2, "empty_edges": 1, "distinct_rows": 2, "distinct_profiles": 2, "rigid": 2, "every_site_incident": 1, "all_rows_nonempty": 1, "all_rows_zero": 1, "all_rows_distinct_rigid": 2, "all_subsets_represented": 0, "empty_row_present": 1, "complement_changes": 2, "some_edge": 1}, {"n": 2, "relations": 16, "empty_edges": 1, "distinct_rows": 12, "distinct_profiles": 14, "rigid": 12, "every_site_incident": 13, "all_rows_nonempty": 9, "all_rows_zero": 1, "all_rows_distinct_rigid": 10, "all_subsets_represented": 0, "empty_row_present": 7, "complement_changes": 16, "some_edge": 15}, {"n": 3, "relations": 512, "empty_edges": 1, "distinct_rows": 336, "distinct_profiles": 468, "rigid": 420, "every_site_incident": 469, "all_rows_nonempty": 343, "all_rows_zero": 1, "all_rows_distinct_rigid": 288, "all_subsets_represented": 0, "empty_row_present": 169, "complement_changes": 512, "some_edge": 511}, {"n": 4, "relations": 65536, "empty_edges": 1, "distinct_rows": 43680, "distinct_profiles": 62628, "rigid": 59136, "every_site_incident": 63577, "all_rows_nonempty": 50625, "all_rows_zero": 1, "all_rows_distinct_rigid": 40728, "all_subsets_represented": 0, "empty_row_present": 14911, "complement_changes": 65536, "some_edge": 65535}],$=id=>document.getElementById(id)
+let n=0,m=0
+function perms(a){return !a.length?[[]]:a.flatMap(v=>perms(a.filter(x=>x!==v)).map(q=>[v,...q]))}
+function examine(n,m){
+ const I=Array.from({length:n},(_,i)=>i),has=(i,j)=>m>>(n*i+j)&1
+ const rows=I.map(i=>I.map(j=>has(i,j)).join(''))
+ let a=perms(I).filter(p=>I.every(i=>I.every(j=>has(i,j)===has(p[i],p[j])))).length
+ return [new Set(rows).size===n,a===1,I.every(i=>I.some(j=>has(i,j))),I.some(i=>I.some(j=>has(i,j))),I.some(i=>!I.some(j=>has(i,j))),n>0]
+}
+function start(k){n=k;m=0;draw()}
+function draw(){
+ let I=Array.from({length:n},(_,i)=>i)
+ $('buttons').innerHTML=data.map(x=>'<button aria-pressed="'+(x.n===n)+'" onclick="start('+x.n+')">'+x.n+'</button>').join('')
+ $('nil').hidden=n>0
+ $('grid').style.gridTemplateColumns='25px repeat('+Math.max(1,n)+',1fr)'
+ $('grid').innerHTML=n?'<span>↘</span>'+I.map(j=>'<span>'+(j+1)+'</span>').join('')+I.map(i=>'<span>'+(i+1)+'</span>'+I.map(j=>{let t=n*i+j,b=m>>t&1;return '<button aria-label="Link '+(i+1)+' to '+(j+1)+'" aria-pressed="'+!!b+'" onclick="m^='+(1<<t)+';draw()">'+b+'</button>'}).join('')).join(''):''
+ $('guide').textContent=n?'Toggle links from row to column. A diagonal 1 is a self-link. Choosing a size resets all links.':'Try one position next. It can exist without any link.'
+ let names=['No two positions have identical rows','Only the identity relabeling works','Every position links to something','Some position links to something','Some position has no outgoing links','There is at least one position']
+ $('rules').innerHTML=examine(n,m).map((v,i)=>'<tr><td>'+names[i]+'</td><td>'+(v?'<b>True</b>':'<span class="gold">False</span>')+'</td></tr>').join('')
+ $('note').textContent=n?'The last condition explicitly requires an object. The third only tests each object already present.':'“Every position links to something” is true because there is no counterexample. “Some position links to something” is false because there is no witness.'
+ $('possible').textContent=n*n;$('fixed').textContent=+(n===0);$('states').textContent=3**n
+ $('round').textContent=n?'The all-positive assignment prevents any nonempty subset from balancing in every state.':'There is exactly one way to fill zero slots. It assigns no value to anything.'
+}
+$('counts').innerHTML=data.map(x=>'<tr>'+[x.n,x.relations,x.distinct_rows,x.rigid,x.all_rows_distinct_rigid].map(k=>'<td>'+k.toLocaleString('en-US')+'</td>').join('')+'</tr>').join('')
+draw()
+</script></html>

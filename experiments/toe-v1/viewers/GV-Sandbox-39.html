@@ -1,0 +1,51 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 39 · The missing partner</title>
+<style>
+*{box-sizing:border-box}body{background:#071521;color:#ecf7ff;margin:auto;max-width:870px;padding:4vw;font:16px/1.55 system-ui}h1{font-size:clamp(36px,6vw,56px);letter-spacing:-.04em;line-height:1.1;margin:.4em 0}p,summary{color:#c0d5e4}section{padding:clamp(12px,3vw,24px);background:#102639;border:1px solid #264762;border-radius:18px;margin:22px 0}small,b{color:#77ead3}small{font-weight:700;letter-spacing:.13em}h2{font-size:22px;line-height:1.3}button{padding:10px;margin:3px 3px 3px 0;background:#1d3951;color:#eaf6ff;font:inherit;cursor:pointer;border:1px solid #54738b;border-radius:9px}button[aria-pressed=true]{background:#77ead3;color:#071521}button:hover{border-color:white}input{accent-color:#77ead3;width:18px;height:18px;vertical-align:middle}label{display:block;margin:12px 0}#counts{display:grid;grid-template-columns:1fr 1fr;gap:10px}#counts div{padding:10px;background:#071521;border-radius:12px;text-align:center}strong{display:block;color:#ffcb80;font-size:32px}#words{font:16px/1.8 monospace;letter-spacing:2px;display:flex;flex-wrap:wrap;gap:5px;max-height:205px;overflow:auto}#words span{background:#071521;padding:3px 7px;border-radius:6px}table{border-collapse:collapse;width:100%;font-size:clamp(12px,2.2vw,16px)}td,th{text-align:right;border-bottom:1px solid #335068;padding:7px 2px}td:first-child,th:first-child{text-align:left}summary{cursor:pointer}#ring{max-width:225px;margin:auto}#tag{text-align:center;font:18px monospace;color:#77ead3}
+</style>
+<small>THE GOD VARIABLE &nbsp; / &nbsp; SANDBOX 39</small>
+<h1>The missing partner</h1>
+<p>Read one complete ring. How many other rings could balance its winding? The original model treats both directions equally. A separate rule about corresponding sites can make one partner uniquely recoverable.</p>
+<section><small>01 &nbsp; / &nbsp; RECONSTRUCTION LAB</small>
+<h2>Choose an example and the ring you know</h2>
+<div id="modes"></div>
+<label><input type=checkbox checked id="distinct" onchange="draw()"> Require different digits at every corresponding site</label>
+<div id="sides"></div>
+<div id="ring"></div><div id="tag"></div>
+<p id="note"></p><div id="counts" aria-live=polite></div>
+<p id="headline"></p><div id="words"></div>
+<p id="safe"></p>
+<details><summary>How the viewer checks every partner</summary><p>Each label is a third of a turn. Read around the ring in either common direction and take the shorter arc. The total signed step count divided by three is the winding. The viewer enumerates every ternary word of the same length and keeps those with opposite winding. The checkbox adds a single site-by-site inequality. The highlighted word is the example’s actual partner.</p>
+<p>Each complete pattern keeps its labels and positions. Shapes ignore the starting site, reading direction, uniform phase shift and phase inversion. Every candidate is counted before this grouping. No test of recovery or nesting enters the partner filter.</p>
+<p>The recovery comparison is a separate diagnostic. A missing digit is safe for winding if its two neighbors agree. Adjacent losses are never safe here. All safe patterns consist of nonadjacent safe sites, including the empty set. This test uses no promise about the other ring.</p></details></section>
+<small>02 &nbsp; / &nbsp; THE CONTROL</small>
+<h2>What happens when we lift the extra rule?</h2>
+<p>Turn the checkbox off and switch sides. Every ring of opposite winding becomes a possible partner. Negating all digits modulo three pairs the two candidate lists one to one and preserves recovery. This argument works for every alphabet size.</p>
+<section><small>03 &nbsp; / &nbsp; FAMILY CHECK</small><h2>What one extra site changes</h2>
+<p>Each two-row comparison holds the winding magnitude k fixed. Both rows require different digits at every corresponding site. Counts include both ring orders and all labels.</p>
+<table><thead><tr><th>Sites</th><th>k</th><th>Pairs</th><th>Strictly<br>nested</th><th>One-way<br>exact</th></tr></thead><tbody id="rows"></tbody></table>
+<p>At 4k sites the relative phase must alternate between 1 and 2. At 4k + 1 sites it has one edge where the difference stays fixed. That edge forces strict nesting. In some pairs it also makes a unique partner identifiable.</p>
+<details><summary>Why nine appears</summary><p>At the exceptional edge both rings take the same step. When the positive-winding ring has a negative step there, that step identifies the edge. For k at least two, a zero step elsewhere resolves the remaining choice of relative phase. The partner is fixed. Reversing the inference leaves alternatives. The first such size in this family is 4 × 2 + 1 = 9.</p></details></section>
+<small>04 &nbsp; / &nbsp; SCOPE</small><p>The extra rule is symmetric but requires shared site positions and a common phase convention. It permits coincidences between sites. These are static constraints on possible partners. No observation establishes a past event, a process that wrote a record or an arrow of time.</p>
+<script>
+const $=x=>document.getElementById(x),examples=[['00012','21100'],['001012012','210221100'],['000120012','211002100']]
+let mode=1,side=0
+function wind(a){let z=0;for(let i=0;i<a.length;i++)z+=(+a[(i+1)%a.length]-a[i]+4)%3-1;return z/3}
+function shape(a){let p=[],n=a.length;for(let i=0;i<n;i++)for(let s of [1,-1])for(let d of [1,-1])p.push(Array.from({length:n},(_,j)=>(3+s*(a[(i+n+d*j)%n]-a[i]))%3).join(''));return p.sort()[0]}
+function solve(a,rule){let out=[],n=a.length,w=wind(a);for(let i=0;i<3**n;i++){let b=i.toString(3).padStart(n,'0');if(wind(b)===-w&&(!rule||[...a].every((x,j)=>x!==b[j])))out.push(b)}return out}
+function safe(a){return [...a].flatMap((x,i)=>a[(i+a.length-1)%a.length]===a[(i+1)%a.length]?[i+1]:[]).join(', ')||'none'}
+function draw(){
+ let a=examples[mode][side],b=examples[mode][1-side],n=a.length,u=solve(a,$('distinct').checked)
+ $('modes').innerHTML=['5 sites','9 sites','9 sites · ambiguous'].map((x,i)=>'<button aria-pressed="'+(mode===i)+'" onclick="mode='+i+';side=0;draw()">'+x+'</button>').join('')
+ $('sides').innerHTML=['Read A','Read B'].map((x,i)=>'<button aria-pressed="'+(side===i)+'" onclick="side='+i+';draw()">'+x+'</button>').join('')
+ let svg='<svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="81" fill="none" stroke="#6385a0" stroke-width="2"/>'
+ for(let i=0;i<n;i++){let t=2*Math.PI*i/n,x=110+81*Math.sin(t),y=110-81*Math.cos(t);svg+='<circle cx="'+x+'" cy="'+y+'" r="17" fill="#77ead3"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" fill="#071521" font-size="18">'+a[i]+'</text>'}
+ $('ring').innerHTML=svg+'</svg>';$('tag').textContent=a+' · winding '+wind(a)
+ $('note').textContent='All '+(3**n).toLocaleString('en-US')+' possible partner words checked. No nesting requirement.'
+ $('counts').innerHTML='<div><strong>'+u.length+'</strong>Exact patterns</div><div><strong>'+new Set(u.map(shape)).size+'</strong>Shapes</div>'
+ $('headline').textContent=u.length===1?'Only one complete partner fits.':'Every pattern below fits. The example partner is highlighted.'
+ $('words').innerHTML=[b,...u.filter(x=>x!==b)].map(x=>'<span>'+(x===b?'<b>'+x+'</b>':x)+'</span>').join('');$('words').scrollTop=0
+ $('safe').textContent='Safe single-site losses for this example pair, numbered from 1. A — '+safe(examples[mode][0])+'. B — '+safe(examples[mode][1])+'.'
+}
+$('rows').innerHTML=[[4,1,24,0,0],[5,1,240,240,0],[8,2,72,0,0],[9,2,1512,1512,864],[12,3,240,0,0],[13,3,7800,7800,4680],[16,4,840,0,0],[17,4,37128,37128,22848],[20,5,3024,0,0],[21,5,169344,169344,105840]].map(row=>'<tr>'+row.map(v=>'<td>'+v.toLocaleString('en-US')+'</td>').join('')+'</tr>').join('')
+draw()
+</script></html>

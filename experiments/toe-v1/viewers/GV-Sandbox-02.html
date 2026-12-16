@@ -1,0 +1,116 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 02 · The arrow of time</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1040px;padding:28px 5% 60px;color:#e8f3fa;background:radial-gradient(ellipse at 70% 12%,#10263a,transparent 45%),#060e19;font:16px/1.52 system-ui}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header,small,h3{font:bold 12px/1.6 monospace;text-transform:uppercase;letter-spacing:1.5px;color:#79dfff}header{border-bottom:1px solid #334655;padding-bottom:15px}h1,h2{font:normal clamp(36px,6vw,64px)/1.08 Georgia;margin:30px 0 15px}h2{font-size:30px;margin-top:6px}p{color:#bccfdd;margin:10px 0 18px}b,strong{color:#ffd494}section,details{border-top:1px solid #314251;padding:24px 0;margin-top:20px}select,button{background:#12283b;color:#e8f3fa;font:inherit;border:1px solid #42607a;border-radius:8px;padding:10px 12px;cursor:pointer;max-width:100%}label{display:block;font-size:14px;color:#a6c6d8}select{display:block;width:100%;margin-top:6px}button:hover,select:hover{border-color:#76daf8}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:#0a1929;border:1px solid #284157;border-radius:15px;padding:18px;min-width:0}.yes{border-color:#56d3ec;background:#0c2838}.off{opacity:.58}svg{width:100%;display:block;margin:auto;max-width:560px}summary{cursor:pointer;color:#8be5ff}pre{font-size:13px;overflow:auto;background:#06101c;padding:14px}#out,#conclusion{border-left:2px solid #ffc172;padding:0 14px;margin:20px 0}#equation{font:18px monospace;color:#86e5fc;padding:18px 0}.card p{margin:4px 0}#cards{margin-top:18px}#cards small{color:#aac3d6}#cards .yes small{color:#7ce5ff}article{padding:22px 0}a{color:#94e1ff}@media(max-width:650px){.grid{grid-template-columns:1fr;gap:12px}.card{padding:14px}header{font-size:10px}body{padding-top:18px}h2{font-size:26px}}
+</style>
+<style>
+body{max-width:1120px}header{flex-wrap:wrap}h1{font-size:clamp(37px,6vw,60px)}.controls{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:14px}button{font-size:15px}button:disabled{opacity:.45;cursor:default}.row{flex-wrap:wrap}svg{max-width:760px}#verdict{border-left:3px solid #ffca76;padding-left:14px;margin:16px 0}#verdict p{margin:5px 0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}td,th{padding:9px;border-bottom:1px solid #2c4052}th{color:#85e2ff;font-size:14px}tfoot{color:#ffd08c}summary{padding:6px 0}#fig{background:radial-gradient(ellipse,#112a41,transparent 73%)}@media(max-width:710px){.controls{grid-template-columns:1fr 1fr}.controls label:last-child{grid-column:1/-1}select{font-size:16px;padding:8px}body{padding:18px 4%}#fig{margin:0 -10px}h2{font-size:26px}}
+</style>
+<header><span>GV &nbsp; / &nbsp; God Variable</span><span>Thought experiment 02</span></header>
+<h1>Which way does time run?</h1>
+<p>Imagine GV relates to itself without a clock. Can that connection arrange states into a sequence? Can the constraint distinguish the future from the past?</p>
+<div class=card>
+<div class=controls>
+<label>Connections<select id=shape><option value=path>Chain</option><option value=ring>Ring</option><option value=fork>Branch</option><option value=dense>All linked</option><option value=none>No links</option><option value=self>GV alone</option></select></label>
+<label>Marked state<select id=root><option value="-1">None</option><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option><option value="4">E</option></select></label>
+<label>Constraint<select id=rule><option value=neutral>Allow either direction</option><option value=out>Require increasing distance</option><option value=in>Require decreasing distance</option></select></label></div>
+<div id=fig></div>
+<div class=row><button id=reverse>Reverse arrows</button><button id=reset>Reset</button></div>
+<div id=verdict aria-live=polite></div>
+<small>Read the diagram</small><p>Letters identify states. Gold marks the chosen boundary. Numbers count the fewest links to that boundary. A dashed line joins equal distances. Arrows show a proposed reading of the links. Nothing here measures seconds.</p>
+</div>
+<section><small>Try four tests</small><h2>Where does the arrow enter?</h2>
+<div class=grid><div><button id=a>1 · Reverse the chain</button><p>All four links stay the same. Each reading has one beginning and one end. The connection pattern cannot tell us which end comes first.</p></div>
+<div><button id=b>2 · Mark A and require increase</button><p>Now reverse the arrows. The same links remain, but the reversed reading fails because we explicitly required distance to increase.</p></div>
+<div><button id=c>3 · Move the boundary to C</button><p>The rule gives two arrows pointing away from C. B and D have the same rank, as do A and E. A direction can exist without a single sequence.</p></div>
+<div><button id=d>4 · Remove the extra states</button><p>One self-related source supplies no distinct pair to order. Giving the model five states and links between them is an additional assumption.</p></div></div></section>
+<section><small>Exhaustive finite test</small><h2>What survived the reversal test?</h2>
+<p>Of <b>33,866</b> labeled networks, 27,475 were connected. Exactly <b>436</b> were single chains when every link had to represent immediate succession. All 436 allowed exactly two readings, each the reverse of the other.</p>
+<div class=scroll><table><thead><tr><th>States</th><th>Networks</th><th>Connected</th><th>Chains</th><th>Boundary choices¹</th><th>All links ranked²</th><th>All ranks distinct</th></tr></thead><tbody id=rows></tbody><tfoot id=tot></tfoot></table></div>
+<p>¹ Each connected network is counted once per possible marked state. ² Every link joins different distances. Equal distances may still occur between unlinked states.</p>
+<p>For all <b>164,030</b> boundary choices, reversing the arrows preserved the distance differences in absolute value. Requiring increase rejected every reversal on unequal ranks. Only 872 choices assigned a distinct distance to every state. These counts reflect labeled possibilities, with no probability assigned.</p>
+<details><summary>What exactly did we test?</summary><p>We enumerated all simple undirected graphs on two through six labeled vertices, allowing each pair one link or none. We independently checked every permutation of each label set against exact chain adjacency. A ring or branch may contain a path through every state, but that reading would ignore some links or revisit states.</p><p>For every connected graph and every choice of boundary r, let d(x) be the shortest number of links from r to x. On each link with unequal ranks the two conventions are d(y) &gt; d(x) and d(y) &lt; d(x). Reversal swaps the two by definition. Equal ranks leave a link unresolved. Strict increase cannot make a directed cycle, since returning to the start would require a rank greater than itself.</p><p>The interactive examples use five states except for GV alone, a separate conceptual control. Unmarked arrows are illustrative choices. The neutral rule permits both readings and does not force a consistent global order.</p></details>
+<details><summary>Inspect or download the Python experiment</summary><p>Run with Python 3. No packages or internet connection required.</p><button id=save>Download Python</button><pre id=code>&quot;&quot;&quot;GV 02. Exhaustive finite graph experiment, Python 3. No external packages.&quot;&quot;&quot;
+from itertools import combinations, permutations
+from math import factorial
+def check(n):
+    pairs=list(combinations(range(n),2))
+    out=dict(all=2**len(pairs),connected=0,paths=0,roots=0,full=0,linear=0)
+    path_set=set()
+    for mask in range(out[&#x27;all&#x27;]):
+        edges=[e for j,e in enumerate(pairs) if mask&gt;&gt;j&amp;1]
+        if len(edges)&lt;n-1:continue
+        near=[[] for _ in range(n)]
+        for i,j in edges: near[i].append(j);near[j].append(i)
+        for root in range(n):
+            d=[-1]*n;d[root]=0;queue=[root]
+            for i in queue:
+                for j in near[i]:
+                    if d[j]&lt;0:d[j]=d[i]+1;queue.append(j)
+            if -1 in d:break
+            path=len(edges)==n-1 and max(map(len,near))&lt;=2
+            if root==0:
+                out[&#x27;connected&#x27;]+=1
+                if path:
+                    out[&#x27;paths&#x27;]+=1
+                    path_set.add(frozenset(edges))
+            out[&#x27;roots&#x27;]+=1
+            arcs=[(i,j) if d[i]&lt;d[j] else (j,i) for i,j in edges if d[i]!=d[j]]
+            assert all(d[j]==d[i]+1 for i,j in arcs)
+            assert {j for i,j in arcs}==set(range(n))-{root}
+            # Reversal preserves absolute distance differences but violates strict increase.
+            rev=[(b,a) for a,b in arcs]
+            assert rev and all(abs(d[i]-d[j])==1 and d[i]&gt;d[j] for i,j in rev)
+            out[&#x27;full&#x27;]+=len(arcs)==len(edges)
+            distinct=len(set(d))==n
+            assert distinct==(path and len(near[root])==1)
+            out[&#x27;linear&#x27;]+=distinct
+    # Independent check: every possible sequence, requiring EXACT adjacency.
+    from collections import Counter
+    orders=Counter(frozenset(tuple(sorted(e)) for e in zip(p,p[1:])) for p in permutations(range(n)))
+    assert set(orders)==path_set and set(orders.values())=={2}
+    assert out[&#x27;paths&#x27;]==factorial(n)//2 and out[&#x27;linear&#x27;]==factorial(n)
+    assert out[&#x27;roots&#x27;]==n*out[&#x27;connected&#x27;]
+    return out
+if __name__==&#x27;__main__&#x27;:
+    rows=[check(n) for n in range(2,7)]
+    for n,row in enumerate(rows,2):print(n,row)
+    print(&#x27;Totals&#x27;,{k:sum(r[k] for r in rows) for k in rows[0]})
+</pre></details></section>
+<div class=card><small>Interpretation</small><h2>What still needs explaining?</h2><p>The model assumes distinct states and links. It can recover order from a chain without a clock. It cannot explain how a timeless self-relation produces those states, why a particular state is special, or why increasing distance should be experienced as the future.</p><p><b>Next test</b> &nbsp; Give each state a record of other states. Can we infer the same direction from those records after hiding the boundary and all arrows? We would need to check whether the record rule already assumes a direction.</p></div>
+<script>
+const $=id=>document.getElementById(id),data=[{"all": 2, "connected": 1, "paths": 1, "roots": 2, "full": 2, "linear": 2}, {"all": 8, "connected": 4, "paths": 3, "roots": 12, "full": 9, "linear": 6}, {"all": 64, "connected": 38, "paths": 12, "roots": 152, "full": 76, "linear": 24}, {"all": 1024, "connected": 728, "paths": 60, "roots": 3640, "full": 975, "linear": 120}, {"all": 32768, "connected": 26704, "paths": 360, "roots": 160224, "full": 18186, "linear": 720}]
+const tr=a=>'<tr>'+a.map(x=>'<td>'+x.toLocaleString('en-US')+'</td>').join('')+'</tr>';
+$('rows').innerHTML=data.map((r,i)=>tr([i+2,...Object.values(r)])).join('');
+$('tot').innerHTML=tr(['Total',...Object.keys(data[0]).map(k=>data.reduce((a,r)=>a+r[k],0))]);
+let flip=false;
+function draw(){
+ const kind=$('shape').value,alone=kind==='self',blank=kind==='none',r=+$('root').value,rule=$('rule').value;
+ $('root').disabled=alone||blank;$('rule').disabled=alone||blank;$('reverse').disabled=alone||blank;
+ const p=kind==='ring'||kind==='dense'?Array.from({length:5},(_,i)=>[300+190*Math.sin(i*2*Math.PI/5),155-120*Math.cos(i*2*Math.PI/5)]):kind==='fork'?[[47,146],[168,146],[300,146],[487,53],[487,240]]:Array.from({length:5},(_,i)=>[48+126*i,104]);
+ const links=alone||blank?[]:kind==='dense'?p.flatMap((_,i)=>p.slice(i+1).map((_,j)=>[i,i+j+1])):kind==='fork'?[[0,1],[1,2],[2,3],[2,4]]:[[0,1],[1,2],[2,3],[3,4],...(kind==='ring'?[[4,0]]:[])];
+ let d=Array(5).fill(Infinity),mark=r>=0&&links.length>0;
+ if(mark){d[r]=0;for(let z=0;z<5;z++)for(const [i,j] of links){d[j]=Math.min(d[j],d[i]+1);d[i]=Math.min(d[i],d[j]+1)}}
+ let h='<svg role="img" aria-label="State connections and candidate directions" viewBox="0 0 600 '+(kind==='ring'||kind==='dense'||kind==='fork'?335:212)+'">';
+ let ties=0;
+ for(let [i,j] of links){
+ let tie=mark&&d[i]===d[j];ties+=Number(tie);
+ if((mark&&d[i]>d[j])!==flip)[i,j]=[j,i];
+ let [x,y]=p[i],[u,v]=p[j],a=Math.atan2(v-y,u-x)*180/Math.PI,L=Math.hypot(v-y,u-x);
+ h+='<g transform="translate('+x+' '+y+') rotate('+a+')"><path fill="none" stroke="'+(tie?'#9aacc6':'#64dfff')+'" stroke-width="3" '+(tie?'stroke-dasharray="6 7"':'')+' d="M31 0 H'+(L-31)+'"/>'+(tie?'':'<path fill="#83edff" d="M'+(L-31)+' 0 l-17 -9 v18 Z"/>')+'</g>'}
+ if(alone)h+='<path d="M271 96 C170 -6 430 -6 329 96" stroke-width="3" stroke="#70e2ff" fill="none"/><circle cx="300" cy="125" r="44" stroke="#70e2ff" fill="#102e44"/><text x="300" y="136" font-size="32" fill="white" text-anchor="middle">GV</text>';
+ else p.forEach(([x,y],i)=>{let col=mark&&r===i?'#ffcb79':'#81e2ff';h+='<g transform="translate('+x+' '+y+')" text-anchor="middle"><circle r="29" fill="#0b1c2d" stroke="'+col+'" stroke-width="2.5"/><text fill="'+col+'" font-size="28" y="10">'+String.fromCharCode(i+65)+'</text>'+(mark?'<text y="57" font-size="24" fill="#e2eef7">'+d[i]+'</text>':'')+'</g>'});
+ $('fig').innerHTML=h+'</svg>';
+ let title='',desc='';
+ if(alone||blank){title=alone?'No pair to order':'No shared sequence';desc=alone?'GV relates only to itself. This gives no earlier and later states.':'Five distinct states alone supply no relation between them.'}
+ else if(!mark){title=rule==='neutral'?'Either reading passes':'Choose a marked state';desc=rule!=='neutral'?'There is no reference for distance yet.':kind==='path'?'Both '+(flip?'E → A':'A → E')+' and its reverse fit the same chain.':kind==='ring'?'This reading goes in a circle. Neither direction gives a first point.':'These arrows are one possible assignment. The links alone do not select it.'}
+ else{let pass=rule==='neutral'||(rule==='in')===flip;
+ title=rule==='neutral'?'Both directions pass':!pass?'Reversal fails the selected rule':ties?'Some links remain unresolved':'All arrows satisfy the rule';
+ desc='Arrows point '+(flip?'toward ':'away from ')+String.fromCharCode(65+r)+'. '+(ties?ties+' equal-rank link'+(ties===1?' has':'s have')+' no distance-based direction. ':'')+(new Set(d).size===5?'Each state has a distinct rank.':'Some states share a rank. ')+(rule==='neutral'?' The marked point defines distance without choosing its sign.':' The constraint supplies the sign.')}
+ $('verdict').innerHTML='<b>'+title+'</b><p>'+desc+'</p>';
+}
+function preset(kind,r,rule,f=false){$('shape').value=kind;$('root').value=String(r);$('rule').value=rule;flip=f;draw()}
+for(let id of ['shape','root','rule'])$(id).onchange=()=>{flip=$('rule').value==='in';draw()};
+$('reverse').onclick=()=>{flip=!flip;draw()};$('reset').onclick=()=>preset('path',-1,'neutral');
+for(let [id,...args] of [['a','path',-1,'neutral',true],['b','path',0,'out'],['c','path',2,'out'],['d','self',-1,'neutral']])$(id).onclick=()=>{preset(...args);$('shape').scrollIntoView({block:'center'})};
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('code').textContent],{type:'text/plain'}));a.download='GV-arrow.py';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};draw()
+</script></html>

@@ -1,0 +1,75 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 33 · Exactly four</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:720px;padding:25px 15px 55px;background:#091624;color:#e5f0f7;font:17px/1.53 system-ui}header,b,td:first-child{color:#68e6cf}header{letter-spacing:3px;font-size:13px}h1{font-size:clamp(36px,8vw,56px);line-height:1.04;margin:.45em 0}section{background:#11283b;border-radius:17px;padding:15px;margin:18px 0}button,select,input{font:inherit;background:#1f3c52;border:1px solid #53768d;color:white;padding:8px 9px;border-radius:9px;margin:3px;cursor:pointer;max-width:100%}button[aria-pressed=true]{background:#69e6ce;color:#071727}small,summary{color:#bed3e1}strong{color:#ffc575}table{width:100%;border-collapse:collapse}td{padding:10px 5px;border-bottom:1px solid #35516a}h2{line-height:1.18}p{margin:13px 0}svg{width:100%;display:block;max-width:410px;margin:auto}#result{font-size:20px;font-weight:650}summary{cursor:pointer}#sizes{display:grid;grid-template-columns:repeat(8,1fr)}#sizes button{padding:8px 0;margin:2px}details{margin:18px 0}input{width:96px}label{display:inline-block}
+</style>
+<header>THE GOD VARIABLE / SANDBOX 33</header>
+<h1>Exactly four.</h1>
+<p>We asked whether the equations could pin down a size without being given a number of objects. One set of conditions admits only a chain of four. Each middle site has one outer neighbor and one middle neighbor.</p>
+<section>
+<div id="modes"></div>
+<p id="law"></p>
+<div id="sizes"></div>
+<svg id="plot" viewBox="0 0 380 225" role="img" aria-label="Candidate network"></svg>
+<div id="result" aria-live="polite"></div>
+<p id="detail"></p>
+<small>Teal sites pass every local check. Pink sites are involved in a failed check. Each size shows one candidate. The proof below covers all possible shapes.</small>
+<details><summary>Inspect any pair</summary><select id="pair" onchange="inspect()"></select><p id="read"></p><small>Exclusive means linked to one of the pair but not the other. Self-pairs are included.</small></details>
+</section>
+<h2>Why no other size works</h2>
+<p>Take table 25 at setting 3. Require one simple route between every pair of distinct sites. The same link equation applies everywhere, even when comparing a site to itself.</p>
+<ol><li>A singleton fails its self-check. Two linked sites each have exactly one exclusive neighbor, so the equation forbids their link.</li><li>A path four links long creates two pairs with identical inputs but opposite required answers. No such path can occur.</li><li>A hub with only outer neighbors fails. Pick any spoke. There is no site linked to neither endpoint, but the rule requires exactly one.</li><li>That leaves two adjacent centers with outer neighbors. For a spoke on the left, the sites linked to neither endpoint are precisely the outer sites on the right. There must be exactly one. The same argument applies on the other side.</li></ol>
+<p><b>One outer site + two centers + one outer site = four.</b> All ten pair checks pass. The end sites can be exchanged by reflection, as can the middle sites.</p>
+<h2>Explore every rule</h2>
+<section>
+<label>Family <select id="family" onchange="calc()"><option value="3">Split</option><option value="2">Base</option></select></label>
+<label>Setting <select id="setting" onchange="calc()"></select></label>
+<label>Table <input id="num" type="number" value="25" min="0" max="4095"></label><button onclick="calc()">Solve</button>
+<p id="answer" aria-live="polite"></p>
+<small>This calculator uses the unique-route condition. It checks six complete shape classes. The examples above are separate controls.</small>
+</section>
+<details><summary>How to read a rule</summary>
+<p>C tests the number of shared neighbors. D tests sites linked to neither endpoint. M tests exclusive neighbors. The base family tests the combined exclusive count. The split family tests each side separately and adds the two yes/no answers.</p>
+<p>Setting bits 4, 2 and 1 switch C, D and M respectively from “at least one” to “exactly one.” The required link is the bit at position b(2C+D)+M in the table number, counted from zero, with b=3 for split and b=2 for base.</p>
+<p>For split 3/25 a link requires no common neighbor, plus either zero sides with exactly one exclusive neighbor, or one such side and exactly one site linked to neither endpoint.</p></details>
+<table><tr><td>11,584</td><td>Only one object</td></tr><tr><td>3,072</td><td>Only two objects</td></tr><tr><td>32</td><td>Only four objects</td></tr><tr><td>1,824</td><td>Several allowed sizes with a finite upper bound</td></tr><tr><td>5,760</td><td>Arbitrarily large sizes</td></tr><tr><td>12,544</td><td>No nonempty solution</td></tr></table>
+<p>These are rule encodings, not independent physical observations. All 32 four-site entries accept the same shape. None predicts a physical quantity. The model assumes existence, a relation and a unique route. No equation here creates sites or describes a change in time.</p>
+<script>
+const el=id=>document.getElementById(id),abc='ABCDEFGH';
+let mode=0,n=4,rows=[];
+function build(s,cycle=false){
+let E=[],P=[],a=Math.floor((s-2)/2);
+if(cycle){for(let i=0;i<s;i++){P.push([i<2?65:315,i<2?60+105*i:27+171*(i-2)/(s-3)]);if(i>=2)E.push([0,i],[1,i])}}
+else if(s===1)P=[[190,113]];
+else{P=[[128,113],[252,113]];E.push([0,1]);for(let j=0;j<2;j++){let t=j?s-2-a:a;for(let i=0;i<t;i++){E.push([j,P.length]);P.push([j?345:35,113+(i-(t-1)/2)*78])}}}
+let A=P.map(()=>new Set);for(let [i,j] of E){A[i].add(j);A[j].add(i)}
+return {E,P,A}}
+function evaluate(A,b,h,k){
+let out=[],hit=(q,f)=>+(h&f?q===1:q>0);
+for(let i=0;i<A.length;i++)for(let j=i;j<A.length;j++){
+let x=A[i],y=A[j],c=[...x].filter(v=>y.has(v)).length,d=A.length-x.size-y.size+c,u=x.size-c,v=y.size-c;
+let m=b===2?hit(u+v,1):hit(u,1)+hit(v,1),idx=b*(2*hit(c,4)+hit(d,2))+m;
+out.push({i,j,c,d,u,v,idx,want:k>>idx&1,link:+x.has(j)})}
+return out}
+function inspect(){let r=rows[el('pair').selectedIndex];if(!r)return;el('read').textContent='Shared neighbors '+r.c+' · linked to neither '+r.d+' · exclusive counts '+r.u+' and '+r.v+'. Bit '+r.idx+' requires '+(r.want?'a link':'no link')+'. This pair '+(r.want===r.link?'passes.':'fails.')}
+function show(m,s){
+mode=m;n=m===3?Math.max(4,s):s;
+let h=m===1?1:3,k=m===1||m===2?1049:25;
+el('modes').innerHTML=['Exact four','GV32 original','1049 · setting 3','Allow cycles'].map((v,i)=>'<button aria-pressed="'+(m===i)+'" onclick="show('+i+','+[4,6,4,6][i]+')">'+v+'</button>').join('');
+el('law').textContent=['Split 3/25 · One route. Only four sites work.','Split 1/1049 · One route. Every size from six up works.','Split 3/1049 · One route. Changing the shared nonneighbor test to exactly one leaves only four.','Split 3/25 · No route restriction. Each site on the left connects to every site on the right. Every size from four up works.'][m];
+el('sizes').innerHTML=Array.from({length:8},(_,i)=>'<button '+(m===3&&i<3?'disabled':'')+' aria-pressed="'+(n===i+1)+'" onclick="show(mode,'+(i+1)+')">'+(i+1)+'</button>').join('');
+let {P,E,A}=build(n,m===3);rows=evaluate(A,3,h,k);let fail=rows.filter(r=>r.want!==r.link),bad=new Set(fail.flatMap(r=>[r.i,r.j]));
+let html=E.map(([i,j])=>'<path d="M'+P[i].join(' ')+'L'+P[j].join(' ')+'" stroke="#8aa8bd" stroke-width="3"/>').join('');
+P.forEach(([x,y],i)=>html+='<g transform="translate('+x+','+y+')"><circle r="20" fill="'+(bad.has(i)?'#ff91ab':'#69e6ce')+'"/><text y="6" font-size="17" text-anchor="middle" fill="#081623">'+abc[i]+'</text></g>');
+el('plot').innerHTML=html;el('result').textContent=n+' sites · '+(fail.length?'Rejected':'Consistent');
+el('detail').textContent=(rows.length-fail.length)+' of '+rows.length+' pair checks passed.'+(fail.length?' First failed pair: '+abc[fail[0].i]+abc[fail[0].j]+'.':'');
+el('plot').setAttribute('aria-label',el('result').textContent+'. '+el('detail').textContent);
+el('pair').innerHTML=rows.map(r=>'<option>'+abc[r.i]+abc[r.j]+(r.want===r.link?' · pass':' · fail')+'</option>').join('');el('pair').selectedIndex=Math.max(0,rows.indexOf(fail[0]));inspect()}
+function allowed(b,h,k){return [1,2,3,4,5,6].map(s=>evaluate(build(s).A,b,h,k).every(r=>r.link===r.want))}
+function calc(){
+let b=+el('family').value,h=+el('setting').value,k=el('num').valueAsNumber;el('num').max=2**(4*b)-1;
+if(!Number.isInteger(k)||k<0||k>+el('num').max){el('answer').textContent='Enter a whole number from 0 to '+el('num').max;return}
+let v=allowed(b,h,k),t=v[2]?3:v[4]?5:v[5]?6:0,a=[1,2,4].filter(s=>v[s-1]&&(!t||s<t));
+if(t)a.push('every size from '+t+' up');
+el('answer').textContent=a.length?'Allowed sizes · '+a.join(', '):'No nonempty solution'}
+el('setting').innerHTML=Array.from({length:8},(_,i)=>'<option>'+i+'</option>').join('');el('setting').value=3;show(0,4);calc()
+</script></html>

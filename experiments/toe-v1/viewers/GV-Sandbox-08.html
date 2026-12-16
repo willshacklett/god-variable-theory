@@ -1,0 +1,421 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 08 · What makes a loop tick?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1040px;padding:28px 5% 60px;color:#e8f3fa;background:radial-gradient(ellipse at 70% 12%,#10263a,transparent 45%),#060e19;font:16px/1.52 system-ui}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header,small,h3{font:bold 12px/1.6 monospace;text-transform:uppercase;letter-spacing:1.5px;color:#79dfff}header{border-bottom:1px solid #334655;padding-bottom:15px}h1,h2{font:normal clamp(36px,6vw,64px)/1.08 Georgia;margin:30px 0 15px}h2{font-size:30px;margin-top:6px}p{color:#bccfdd;margin:10px 0 18px}b,strong{color:#ffd494}section,details{border-top:1px solid #314251;padding:24px 0;margin-top:20px}select,button{background:#12283b;color:#e8f3fa;font:inherit;border:1px solid #42607a;border-radius:8px;padding:10px 12px;cursor:pointer;max-width:100%}label{display:block;font-size:14px;color:#a6c6d8}select{display:block;width:100%;margin-top:6px}button:hover,select:hover{border-color:#76daf8}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:#0a1929;border:1px solid #284157;border-radius:15px;padding:18px;min-width:0}.yes{border-color:#56d3ec;background:#0c2838}.off{opacity:.58}svg{width:100%;display:block;margin:auto;max-width:560px}summary{cursor:pointer;color:#8be5ff}pre{font-size:13px;overflow:auto;background:#06101c;padding:14px}#out,#conclusion{border-left:2px solid #ffc172;padding:0 14px;margin:20px 0}#equation{font:18px monospace;color:#86e5fc;padding:18px 0}.card p{margin:4px 0}#cards{margin-top:18px}#cards small{color:#aac3d6}#cards .yes small{color:#7ce5ff}article{padding:22px 0}a{color:#94e1ff}@media(max-width:650px){.grid{grid-template-columns:1fr;gap:12px}.card{padding:14px}header{font-size:10px}body{padding-top:18px}h2{font-size:26px}}
+</style>
+<style>
+body{max-width:1130px;padding:26px 5% 55px}header,.row,.buttons{flex-wrap:wrap}h2{line-height:1.19}.buttons{display:flex;gap:7px;margin:14px 0}button{font-size:15px;padding:9px 12px}button[aria-pressed=true]{background:#83dffb;color:#071623;font-weight:600}input[type=range]{width:100%;accent-color:#82dffc;margin:14px 0}label{font-size:15px}.panel{background:radial-gradient(ellipse at 25% 30%,#12394d,#091828 72%);border:1px solid #27485f;border-radius:16px;padding:19px}.metric{font:32px Georgia;color:#ffcf91}.caption{font:14px/1.5 system-ui;color:#b3cedd}.grid{align-items:center}.scroll{overflow:auto}td,th{font-size:14px;text-align:right;padding:10px;border-bottom:1px solid #2a4358;font-variant-numeric:tabular-nums}th{color:#82deff}table{width:100%;border-collapse:collapse;white-space:nowrap}.active{background:#14374a}summary{padding:6px 0}.mono{font:16px/1.65 monospace;overflow-wrap:anywhere;color:#a1e6ff}#hash{font-size:12px}#message,#transfer{border-left:2px solid #ffbf6e;padding-left:14px}.card h3{margin:0}.card p{margin:8px 0}#diagram svg{max-width:510px}#particles svg{max-width:340px}#chart svg{max-width:430px}.gold{color:#ffcd83}.cyan{color:#78ddff}#sweep{display:grid;grid-template-columns:1fr 1fr;gap:16px}.big{font:24px Georgia}#results{padding-bottom:0}.tight{margin:8px 0}.legend{text-align:center;font-size:14px;color:#bed2dd}#ticks{margin-top:18px}#counter{font-size:16px}@media(max-width:670px){body{padding:14px 4%}header{font-size:10px}h2{font-size:26px}.panel{padding:12px}.buttons{gap:5px}button{font-size:14px;padding:9px}.grid,#sweep{grid-template-columns:1fr;gap:6px}#particles svg{max-height:230px}.metric{font-size:28px}}
+</style>
+<header><span>GV &nbsp; / &nbsp; God Variable</span><span>Thought experiment 08</span></header>
+<h1>What makes a loop tick?</h1>
+<p>Can a closed system sustain a repeating change from conservation and continuity alone? We separate three questions. Must flow return? Must it change? Must it repeat?</p>
+<div class=panel><small>Result &nbsp; / &nbsp; Closure is conditional</small>
+<p><b>Flow must close</b> on a finite network if it is nonzero, no node stores anything, and inflow equals outflow at every node. The current can stay constant forever. Even adding a conserved magnitude cannot make it oscillate by itself.</p>
+<p class=tight>Allow local storage, as in the capacitor analogy, and two connected states can exchange a conserved amount without a closed network path.</p></div>
+<section><small>01 &nbsp; / &nbsp; Balance with no storage</small>
+<h2>Follow one active link.</h2>
+<p>Start with possible links between pairs of states. A link can be idle, or carry a net current in either direction. No destination, return path or total budget is specified. The local rule requires a zero net balance everywhere.</p>
+<div class=panel>
+<div class=buttons id=cases><button data-i=0>Open path</button><button data-i=1>Close the path</button><button data-i=2>Two loops</button><button data-i=3>Idle network</button></div>
+<div class=grid><div id=diagram></div><div><div class=metric id=caseTitle></div><p id=caseText></p><p class=caption id=caseCount></p><button id=flip>Reverse currents</button></div></div>
+<p class=legend>Arrows represent fixed currents. The number beneath each state is incoming minus outgoing flow. Gold marks an imbalance.</p>
+</div>
+<details open><summary>Why every active link needs a way back</summary>
+<p>Take any link carrying current from A to B. Collect every state reachable from B by following positive currents. If A is outside that set, current enters it from A. No current can leave it, because any destination would already be reachable. That contradicts balance. So B has a path back to A.</p>
+<p>This argument holds for every finite size and any real net currents. Zero flow always works. Unused links may extend outside the loops. The argument says nothing about how the network forms or what sets a current in motion.</p></details>
+</section>
+<section><small>02 &nbsp; / &nbsp; The connection to Sandbox 07</small>
+<h2>Two different tests select the same networks.</h2>
+<div class=grid><div class=card><h3>Resilience</h3><p>Break any single link. All states must remain connected.</p></div><div class=card><h3>Balanced circulation</h3><p>Require a connected network with nonzero real net current on every link and no accumulation at any state.</p></div></div>
+<p>For connected networks with at least one link, these are equivalent. A bridge is a link whose loss disconnects the graph. It cannot carry balanced net current because it is the only crossing between the two sides. Conversely, without bridges every link sits on a cycle. Add one circulation per cycle, choosing each new amount to avoid cancelling any currents already present. Only finitely many choices are forbidden at each step.</p>
+<div class=scroll><table><thead><tr><th>States</th><th>All graphs</th><th>Any flow*</th><th>Connected, all active</th><th>07 survivors</th><th>Single spanning ring</th></tr></thead><tbody id=top></tbody></table></div>
+<p class=caption>* Admits some nonzero balanced real current. Isolated states and idle links are allowed in this column. Sandbox 07 covered sizes 3–6. The agreement follows from the proof, so it is a cross-check of implementation rather than independent evidence for GV.</p>
+<details><summary>Every signed pattern and flow dimension</summary>
+<p>Each potential pair receives −1, 0 or +1. Zero means inactive, with no extra copies for different idle networks. The code joins partial assignments at exactly opposite imbalances and independently checks counts by adding the possible changes in balance one edge at a time. The totals cover <b>14,408,716</b> candidate patterns, including unbalanced ones.</p>
+<div class=scroll><table><thead><tr><th>States</th><th>Candidates</th><th>Balanced, nonzero</th><th>Single loop*</th><th>Active links tested</th><th>No return</th></tr></thead><tbody id=signed></tbody></table></div>
+<p class=caption>* Single loop allows unused states. Signed unit currents are more restrictive than arbitrary real flows. A graph can carry unit currents on every edge exactly when all degrees are even, by orienting a decomposition into cycles. This is different from merely having no bridge.</p>
+<div id=dim class=buttons></div><div class=scroll><table><tbody id=dims></tbody></table></div>
+<p>Dimension d counts independent real circulation patterns. With m links, n states and c connected components including isolated vertices, d = m − n + c. Each connected component has one redundant balance equation. A spanning forest accounts for the remaining independent equations.</p></details>
+</section>
+<section><small>03 &nbsp; / &nbsp; The oscillation test</small><h2>Does a conserved current have to change?</h2>
+<p>Give the hypothesis an extra advantage. Require the current to vary continuously if it changes, and fix the sum of its squared link values at a positive constant. This is an additional mathematical condition. No physical energy law was derived.</p>
+<div class=panel>
+<div class=buttons id=laws><button data-l=0>One loop</button><button data-l=1>Two, steady</button><button data-l=2>Two, rotating</button><button data-l=3>Local storage</button></div>
+<div class=grid><div><div id=chart></div><div class=legend id=legend></div></div><div><div id=lawTitle class=big></div><p id=lawText></p><div id=sample class=mono></div></div></div>
+<div class=row><label for=t>Comparison parameter θ</label><b id=degree></b></div><input type=range id=t min=0 max=360 step=1 value=45>
+<p class=caption>Moving the slider samples an assumed trajectory. The horizontal axis is supplied for comparison. The primary balance test has no clock.</p></div>
+<p id=message></p>
+<details><summary>The general obstruction</summary>
+<p>When d = 0 only zero flow exists. When d = 1 the fixed positive magnitude leaves just two opposite points. A continuous path cannot move between them. This holds on any network with only one independent cycle, regardless of the number of states.</p>
+<p>When d ≥ 2 choose two mutually perpendicular unit flow patterns u and v. Both f = u and f(θ) = u cos θ + v sin θ preserve local balance and unit magnitude. Setting θ to advance uniformly supplies periodic motion. Choosing θ constant supplies none. Other continuous choices need never repeat. Balance does not pick the parameter, speed or direction.</p>
+<p>The two triangles shown in section 01 have no shared edges. The comparison uses unit loop amplitudes, so the sum over all six squared edge values is three. The axes in the plot are loop amplitudes, not individual state positions.</p></details></section>
+<section><small>04 &nbsp; / &nbsp; Transfer with storage</small><h2>Conserved total, different outcomes</h2>
+<p>On a prescribed ring at each step, every state sends a fraction p of its contents to its next neighbor and keeps the rest. The direction, the ring and the update step are supplied here. The total stays at one.</p>
+<div class=panel><div id=sizes class=buttons></div>
+<div id=sweep><div id=particles></div><div><div class=buttons><button id=localized>Localized unit</button><button id=uniform>Uniform start</button></div>
+<div class=row><label for=p>Fraction forwarded</label><strong id=pVal></strong></div><input id=p type=range min=0 max=100 value=50>
+<div class=buttons><button id=no>Keep all</button><button id=half>Half</button><button id=all>Send all</button></div>
+<div class=row><label for=step>Update step</label><strong id=stepVal></strong></div><input id=step type=range min=0 max=36 value=4>
+<button id=next>Next step</button> <button id=rewind>Start over</button></div></div>
+<div id=transfer></div><div id=counter class=mono></div>
+<p class=caption>Colors show stored amounts. The bars beneath the network trace state A for 36 steps plus its initial value. Gold marks the selected step.</p></div>
+<p><b>Try Send all.</b> A localized unit returns to A once per lap. Change the transfer to 99% and the contrast steadily fades, even though the total stays constant. A uniform start is stationary for every choice.</p>
+<details><summary>Why this covers every transfer fraction</summary>
+<p>For amounts x, let y be the next state. The index wraps around the ring. Write E for the sum of squared amounts.</p>
+<p class=mono>yᵢ = (1 − p)xᵢ + p xᵢ₋₁<br>E(x) − E(y) = p(1 − p) Σᵢ (xᵢ − xᵢ₋₁)²</p>
+<p>For 0 &lt; p &lt; 1, E decreases strictly unless all values are equal. A nonconstant periodic orbit would have to restore E, which is impossible. Repeated averaging converges to the uniform state because E is bounded below and the neighbor differences approach zero. At p = 0 nothing changes. At p = 1 the update is a cyclic permutation. E is a measure of concentration here, not the conserved total.</p></details></section>
+<section><small>05 &nbsp; / &nbsp; Audit</small><h2>What the test leaves open</h2>
+<p>Conservation plus strict balance restricts which paths can carry current. It cannot force a nonzero current, make a whole network into one ring or produce a clock. An oscillating exchange between two stores can also occur without a ring if a specific exchange law is supplied.</p>
+<p><b>Next question</b> &nbsp; Is there an independently motivated interaction that forces a nonzero rate of exchange and excludes stationary solutions without prescribing a sine wave?</p>
+<details><summary>Plan recorded locally before calculation</summary><p>This is a self-recorded protocol. Its SHA-256 fingerprint is shown below.</p><div class=mono id=hash>0017bdd581c2f5fd106d649f20b1dc5f70aa3ded29ec59a8a1570ba35238f226</div><pre id=plan>GV 08 | Local protocol before computation
+Question: Do conservation and continuity alone force closed structure and
+persistent oscillation? This is a mathematical test, not an independent
+preregistration. No fitted constants, selected seeds, ring objective, time
+step or success threshold in the primary test. Report every size and failures.
+
+A. Static test. Use every simple undirected labeled graph on n=1 through 6
+vertices, allowing disconnected graphs and isolated vertices. Each edge has
+one signed net current. Strict local balance Bf=0 means neither external
+sources nor local storage. Analyze real currents by incidence rank.
+Keep the all-zero solution. Count graphs admitting any nonzero flow, those
+permitting every edge active simultaneously (at least one edge), those whose
+non-isolated part is just one simple cycle and connected spanning rings.
+Compare with deletion resilience in Sandbox 07. Separately enumerate all
+assignments on potential edges in {-1,0,+1}, where zero means inactive, once
+per distinct signed pattern without counting idle-edge supergraphs. Test every
+active edge for a directed return path. Compare with counts from balanced
+degree constraints and reversal. Treat a single counterexample as defeating
+necessity. Give general arguments beyond the finite search.
+
+B. Oscillation = nonconstant periodic change of an observable at a fixed
+place, with no decay. A steady circulating current fails. For all flow-space
+dimensions test whether continuous flow and even a fixed positive sum of
+squared currents force oscillation. Show what is possible for zero, one,
+and two or more independent cycles. Compare stationary and rotating solutions
+in the same space. Any evolution law is a separate assumption.
+
+C. Relax the no-storage assumption. Check global conservation and local
+continuity with stored quantities. Compare steady and periodic exchange
+on a single link. On cycles of each size 3 to 6 compare forwarding a fraction
+p of material to the next site, for the full analytic range 0 &lt;= p &lt;= 1.
+Use one localized unit and a uniform distribution as controls. Report all
+endpoints and interior behavior, no choice of an optimal p. This comparison
+assumes a direction, update step and ring, never evidence that they emerge.
+
+Do not infer a physical clock, new force, unique dynamics or cosmology
+from graph identities or examples. Provide code, data and limitations.
+</pre></details>
+<details><summary>Reproduce the checks</summary><p>Python 3.10 or later, standard library only. Graph and balance counts use integers. The discrete transfer checks use exact fractions at 101 settings per size with both initial states. The all-fractions result follows from the identity. The continuous examples are evaluated at 361 angles as a numerical cross-check.</p><div class=buttons><button id=py>Python</button><button id=js>Results</button><button id=txt>Protocol</button></div><pre id=code>&quot;&quot;&quot;Sandbox 08 | Python 3.10+ | python GV08.py &gt; GV08.json
+Standard library. All topology and signed enumeration checks use integers.
+Floating point is used only for checks of explicit comparison trajectories.
+&quot;&quot;&quot;
+from collections import Counter,defaultdict
+from itertools import combinations,product
+from math import comb,factorial,sin,cos,pi
+from fractions import Fraction as F
+import json
+
+def signed(n,edges):
+    # Meet in the middle. Pair every partial assignment with all opposite imbalances.
+    m=len(edges); mid=m//2
+    def half(lo,hi):
+        for a in product((-1,0,1),repeat=hi-lo):
+            v=[0]*n
+            for (i,j),f in zip(edges[lo:hi],a):v[i]-=f;v[j]+=f
+            yield tuple(v),a
+    left=defaultdict(list)
+    for v,a in half(0,mid):left[v].append(a)
+    patterns=set()
+    for v,b in half(mid,m):
+        for a in left.get(tuple(-x for x in v),()):patterns.add(a+b)
+    assert (0,)*m in patterns
+    supports=Counter();arcs=0
+    for a in patterns:
+        assert tuple(-f for f in a) in patterns
+        reach=[1&lt;&lt;i for i in range(n)]
+        active=[];mask=0;balance=[0]*n
+        for k,((i,j),f) in enumerate(zip(edges,a)):
+            if not f:continue
+            if f&lt;0:i,j=j,i
+            active.append((i,j));reach[i]|=1&lt;&lt;j;mask|=1&lt;&lt;k
+            balance[i]-=1;balance[j]+=1
+        assert not any(balance)
+        for k in range(n):
+            for i in range(n):
+                if reach[i]&gt;&gt;k&amp;1:reach[i]|=reach[k]
+        assert all(reach[j]&gt;&gt;i&amp;1 for i,j in active)
+        arcs+=len(active);supports[mask]+=1
+    # Independently count zero imbalance by polynomial coefficient DP.
+    dp=Counter({(0,)*n:1})
+    for i,j in edges:
+        nxt=Counter()
+        for key,count in dp.items():
+            for f in (-1,0,1):
+                v=list(key);v[i]-=f;v[j]+=f;nxt[tuple(v)]+=count
+        dp=nxt
+    assert sum(dp.values())==3**m and dp[(0,)*n]==len(patterns)
+    return supports,arcs
+
+def study(n):
+    edges=list(combinations(range(n),2));m=len(edges)
+    supports,arcs=signed(n,edges)
+    def comps(mask):
+        ids=list(range(n))
+        for k,(i,j) in enumerate(edges):
+            if mask&gt;&gt;k&amp;1 and ids[i]!=ids[j]:
+                a,b=ids[i],ids[j];ids=[a if x==b else x for x in ids]
+        return len(set(ids))
+    cc=[comps(x) for x in range(1&lt;&lt;m)]
+    dims=Counter();full=connected_full=one=span=singleflows=connected=0
+    for x,c in enumerate(cc):
+        degree=[0]*n;active=[]
+        for k,(i,j) in enumerate(edges):
+            if x&gt;&gt;k&amp;1:
+                degree[i]+=1;degree[j]+=1;active.append(k)
+        rank=len(active)-n+c
+        dims[rank]+=1
+        cyc=sum(cc[x^(1&lt;&lt;k)]==c for k in active)
+        assert (rank&gt;0)==(cyc&gt;0)
+        assert (x in supports)==all(d%2==0 for d in degree)
+        allflow=bool(x) and cyc==len(active)
+        full+=allflow;connected_full+=allflow and c==1;connected+=c==1
+        single=bool(x) and c==1+degree.count(0) and max(degree)==2 and all(d in (0,2) for d in degree)
+        one+=single;span+=single and c==1
+        if single:
+            assert supports[x]==2
+            singleflows+=supports[x]
+    assert one==sum(comb(n,k)*factorial(k-1)//2 for k in range(3,n+1))
+    assert len(supports)==2**(m-n+1)
+    return dict(n=n,graphs=2**m,connected=connected,nonzero=2**m-dims[0],
+        all_active=full,connected_all_active=connected_full,
+        cycle_plus_isolates=one,spanning_rings=span,dimension=dict(sorted(dims.items())),
+        signed_candidates=3**m,signed_nonzero=sum(supports.values())-1,
+        single_loop_patterns=singleflows,active_edges_checked=arcs,return_failures=0)
+
+def checks():
+    # Two edge-disjoint triangles meeting at a point. Unit squared norm per 3 edges.
+    for j in range(361):
+        t=2*pi*j/360
+        for a,b in [(1,0),(cos(t),sin(t))]:
+            flows=[(0,1,a),(1,2,a),(2,0,a),(0,3,b),(3,4,b),(4,0,b)]
+            assert abs(sum(q*q for i,k,q in flows)-3)&lt;1e-12
+            for i in range(5):
+                assert abs(sum(f for u,v,f in flows if v==i)-sum(f for u,v,f in flows if u==i))&lt;1e-12
+        # A single link, unit total storage. Derivatives are -j and +j.
+        for q,dq in [(.5,0.),((1+cos(t))/2,-sin(t)/2)]:
+            current=-dq
+            assert 0&lt;=q&lt;=1 and q+(1-q)==1 and dq+current==0
+    for n in range(3,7):
+        for i in range(101): # numerical cross-check; proof for all p in report
+            p=F(i,100)
+            for uniform in (True,False):
+                x=[F(1,n)]*n if uniform else [F(1)]+[F(0)]*(n-1)
+                start=x[:]
+                for step in range(1,2*n+1):
+                    y=[(1-p)*x[j]+p*x[j-1] for j in range(n)]
+                    assert sum(y)==1 and min(y)&gt;=0
+                    assert sum(a*a-b*b for a,b in zip(x,y))==p*(1-p)*sum((x[j]-x[j-1])**2 for j in range(n))
+                    assert (y==start)==(uniform or p==0 or (p==1 and step%n==0))
+                    x=y
+    return &#x27;Passed. Explicit comparisons only.&#x27;
+if __name__==&#x27;__main__&#x27;:
+    print(json.dumps(dict(rows=[study(n) for n in range(1,7)],comparisons=checks()),indent=2))
+</pre></details></section>
+<script>
+const data={
+  "rows": [
+    {
+      "n": 1,
+      "graphs": 1,
+      "connected": 1,
+      "nonzero": 0,
+      "all_active": 0,
+      "connected_all_active": 0,
+      "cycle_plus_isolates": 0,
+      "spanning_rings": 0,
+      "dimension": {
+        "0": 1
+      },
+      "signed_candidates": 1,
+      "signed_nonzero": 0,
+      "single_loop_patterns": 0,
+      "active_edges_checked": 0,
+      "return_failures": 0
+    },
+    {
+      "n": 2,
+      "graphs": 2,
+      "connected": 1,
+      "nonzero": 0,
+      "all_active": 0,
+      "connected_all_active": 0,
+      "cycle_plus_isolates": 0,
+      "spanning_rings": 0,
+      "dimension": {
+        "0": 2
+      },
+      "signed_candidates": 3,
+      "signed_nonzero": 0,
+      "single_loop_patterns": 0,
+      "active_edges_checked": 0,
+      "return_failures": 0
+    },
+    {
+      "n": 3,
+      "graphs": 8,
+      "connected": 4,
+      "nonzero": 1,
+      "all_active": 1,
+      "connected_all_active": 1,
+      "cycle_plus_isolates": 1,
+      "spanning_rings": 1,
+      "dimension": {
+        "0": 7,
+        "1": 1
+      },
+      "signed_candidates": 27,
+      "signed_nonzero": 2,
+      "single_loop_patterns": 2,
+      "active_edges_checked": 6,
+      "return_failures": 0
+    },
+    {
+      "n": 4,
+      "graphs": 64,
+      "connected": 38,
+      "nonzero": 26,
+      "all_active": 14,
+      "connected_all_active": 10,
+      "cycle_plus_isolates": 7,
+      "spanning_rings": 3,
+      "dimension": {
+        "0": 38,
+        "1": 19,
+        "2": 6,
+        "3": 1
+      },
+      "signed_candidates": 729,
+      "signed_nonzero": 14,
+      "single_loop_patterns": 14,
+      "active_edges_checked": 48,
+      "return_failures": 0
+    },
+    {
+      "n": 5,
+      "graphs": 1024,
+      "connected": 728,
+      "nonzero": 733,
+      "all_active": 313,
+      "connected_all_active": 253,
+      "cycle_plus_isolates": 37,
+      "spanning_rings": 12,
+      "dimension": {
+        "0": 291,
+        "1": 317,
+        "2": 235,
+        "3": 125,
+        "4": 45,
+        "5": 10,
+        "6": 1
+      },
+      "signed_candidates": 59049,
+      "signed_nonzero": 218,
+      "single_loop_patterns": 74,
+      "active_edges_checked": 1320,
+      "return_failures": 0
+    },
+    {
+      "n": 6,
+      "graphs": 32768,
+      "connected": 26704,
+      "nonzero": 29836,
+      "all_active": 13666,
+      "connected_all_active": 11968,
+      "cycle_plus_isolates": 197,
+      "spanning_rings": 60,
+      "dimension": {
+        "0": 2932,
+        "1": 5582,
+        "2": 7120,
+        "3": 6915,
+        "4": 5215,
+        "5": 3057,
+        "6": 1371,
+        "7": 455,
+        "8": 105,
+        "9": 15,
+        "10": 1
+      },
+      "signed_candidates": 14348907,
+      "signed_nonzero": 7838,
+      "single_loop_patterns": 394,
+      "active_edges_checked": 70560,
+      "return_failures": 0
+    }
+  ],
+  "comparisons": "Passed. Explicit comparisons only."
+},prev={"3": 1, "4": 10, "5": 253, "6": 11968},$=id=>document.getElementById(id),fmt=x=>x.toLocaleString('en-US'),arr=n=>Array.from({length:n},(_,i)=>i),tr=r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+const pi=Math.PI,cyan='#78ddff',gold='#ffcb81',white='#e6f6ff';
+const svg=(w,h,desc)=>'<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+desc+'">';
+const label=(x,y,t,c=white,s=16)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+s+'" fill="'+c+'">'+t+'</text>';
+const line=(x,y,a,b,c,w=2)=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+const circle=(x,y,r,c,stroke=cyan)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="2"/>';
+function buttons(id,attr,v){for(let b of $(id).querySelectorAll('button'))b.setAttribute('aria-pressed',+b.dataset[attr]===v)}
+let eg=1,reverse=false,law=1,n=6,uniform=false;
+function cases(){
+let two=eg===2,pt=two?[[225,128],[44,40],[44,205],[406,40],[406,205]]:[[225,36],[78,199],[372,199]],ed=two?[[0,1],[1,2],[2,0],[0,3],[3,4],[4,0]]:[[0,1],[1,2],[2,0]],bal=pt.map(()=>0);
+let s=svg(450,260,'Balanced and unbalanced link currents');
+ed.forEach(([i,j],k)=>{
+ if(reverse)[i,j]=[j,i];let [x,y]=pt[i],[a,b]=pt[j],on=eg!==3&&(eg!==0||k!==2);
+ if(eg===0&&k===2)return;
+ s+=line(x,y,a,b,on?cyan:'#466076',3);
+ if(on){bal[i]--;bal[j]++;s+='<path d="M12 0 L-10 -8 L-10 8 Z" fill="'+cyan+'" transform="translate('+(x+a)/2+' '+(y+b)/2+') rotate('+Math.atan2(b-y,a-x)*180/pi+')"/>'}
+});
+pt.forEach(([x,y],i)=>{let c=bal[i]?gold:cyan;s+=circle(x,y,21,'#0b1929',c)+label(x,y+6,'ABCDE'[i],c,19)+label(x,y+43,bal[i]>0?'+'+bal[i]:bal[i],c)});
+$('diagram').innerHTML=s+'</svg>';
+$('caseTitle').textContent=['Balance fails','One closed flow','Two independent loops','Zero also works'][eg];
+$('caseText').textContent=['One state loses a unit and another gains one. This requires storage or external exchange.','At every state one unit enters and one leaves. Each arrow can keep exactly the same value.','The shared state receives two units and sends two. Closure does not require a single ring.','Every state balances with no current. The network itself provides no reason to start.'][eg];
+$('caseCount').textContent='Imbalanced states: '+bal.filter(Boolean).length+' of '+bal.length;
+$('flip').disabled=eg===3;buttons('cases','i',eg)}
+$('cases').onclick=e=>{if(e.target.dataset.i!==undefined){eg=+e.target.dataset.i;reverse=false;cases()}};$('flip').onclick=()=>{reverse=!reverse;cases()};
+$('top').innerHTML=data.rows.map(x=>tr([x.n,fmt(x.graphs),fmt(x.nonzero),fmt(x.connected_all_active),prev[x.n]===undefined?'—':fmt(prev[x.n]),x.spanning_rings])).join('');
+$('signed').innerHTML=data.rows.map(x=>tr([x.n,fmt(x.signed_candidates),fmt(x.signed_nonzero),x.single_loop_patterns,fmt(x.active_edges_checked),x.return_failures])).join('');
+function dim(k){$('dim').innerHTML=arr(6).map(i=>'<button data-k="'+i+'" aria-pressed="'+(i===k)+'">'+(i+1)+'</button>').join('');let d=data.rows[k].dimension;$('dims').innerHTML=tr(['Dimension d',...Object.keys(d)])+tr(['Networks',...Object.values(d).map(fmt)])}
+$('dim').onclick=e=>{if(e.target.dataset.k!==undefined)dim(+e.target.dataset.k)};
+function signals(u){return [[1],[1,0],[Math.cos(u),Math.sin(u)],[(1+Math.cos(u))/2,(1-Math.cos(u))/2]][law]}
+function curve(){
+ let t=+$('t').value,f=signals(t*pi/180),x=i=>30+i,y=v=>121-83*v;
+ let s=svg(420,248,'Comparison of fixed and changing amplitudes');
+ for(let v of [-1,0,1])s+=line(30,y(v),390,y(v),'#375065',1)+label(13,y(v)+5,v,'#afc9dc',12);
+ for(let i of [0,90,180,270,360])s+=label(x(i),232,i+'°','#afc9dc',13);
+ s+=line(x(t),18,x(t),211,'#c9e5ee',1);
+ f.forEach((v,j)=>{let c=j?gold:cyan;s+='<polyline fill="none" stroke="'+c+'" stroke-width="3" points="'+arr(361).map(i=>x(i)+','+y(signals(i*pi/180)[j])).join(' ')+'"/>'+circle(x(t),y(v),5,c,c)});
+ $('chart').innerHTML=s+'</svg>';$('degree').textContent=t+'°';
+ $('legend').innerHTML='<span class=cyan>'+(law===3?'Store A':'Loop A')+'</span>'+(law?'<span class=gold> &nbsp; '+(law===3?'Store B':'Loop B')+'</span>':'');
+ $('lawTitle').textContent=['One possible sign at a time','A stationary solution','An imposed rotation','A single link, two stores'][law];
+ $('lawText').textContent=['With fixed positive magnitude, the one loop can carry +1 or −1. There is no continuous way to change signs while keeping that magnitude.','The first triangle carries unit current. The second is idle. Balance holds at every state.','Give the loops cosine and sine amplitudes. Both balance and the same squared magnitude survive. The change comes from the rotation we chose.','The two stores have amounts (1 + cos θ)/2 and (1 − cos θ)/2. Current from A to B is (sin θ)/2 per unit θ. This example assumes an exchange law.'][law];
+ $('sample').textContent=f.map((v,i)=>'AB'[i]+' = '+v.toFixed(2)).join('   ·   ')+(law===3?'   |   Total = 1':'   |   Σ f² = 3');
+ $('message').textContent=law===3?'Keeping both stores at one half with zero current also works. Global conservation permits both examples.':'The steady and rotating two-loop examples obey exactly the same balance and magnitude constraints. The constraints alone cannot choose between them.';
+ buttons('laws','l',law)}
+$('laws').onclick=e=>{if(e.target.dataset.l!==undefined){law=+e.target.dataset.l;curve()}};$('t').oninput=curve;
+function transfer(){
+ const p=+$('p').value/100,k=+$('step').value;
+ let hist=[arr(n).map(i=>uniform?1/n:+(i===0))];
+ for(let i=0;i<36;i++){let x=hist[i];hist.push(x.map((v,j)=>(1-p)*v+p*x[(j+n-1)%n]))}
+ const a=hist[k];let s=svg(340,327,'Stored amounts and trace at state A');
+ const pts=arr(n).map(i=>[170+94*Math.sin(i*2*pi/n),124-94*Math.cos(i*2*pi/n)]);
+ pts.forEach(([x,y],i)=>s+=line(x,y,...pts[(i+1)%n],'#497793',3));
+ pts.forEach(([x,y],i)=>{s+=circle(x,y,26,'#0a1e32',i?cyan:gold)+'<circle cx="'+x+'" cy="'+y+'" r="'+24*Math.sqrt(a[i])+'" fill="'+(i?cyan:gold)+'" opacity=".48"/>'+label(x,y-3,'ABCDEF'[i],white,13)+label(x,y+14,a[i].toFixed(2),white,13)});
+ hist.forEach((v,i)=>{let h=54*v[0];s+='<rect x="'+(5+i*9)+'" y="'+(312-h)+'" width="7" height="'+Math.max(1,h)+'" fill="'+(i===k?gold:cyan)+'"/>'});
+ $('particles').innerHTML=s+'</svg>';$('pVal').textContent=Math.round(p*100)+'%';$('stepVal').textContent=k;
+ $('transfer').textContent=uniform?'Every state stays equally full. No oscillation.':p===0?'No transfer. The initial distribution stays fixed.':p===1?'Persistent return every '+n+' steps under the imposed shift.':'Contrast decays. A perfect return is impossible after the first step.';
+ $('counter').textContent='Total = '+a.reduce((u,v)=>u+v,0).toFixed(4)+'   ·   E = '+a.reduce((u,v)=>u+v*v,0).toFixed(4);
+ $('localized').setAttribute('aria-pressed',!uniform);$('uniform').setAttribute('aria-pressed',uniform);$('next').disabled=k===36;buttons('sizes','n',n)
+}
+$('sizes').innerHTML=[3,4,5,6].map(i=>'<button data-n="'+i+'">'+i+' states</button>').join('');
+$('sizes').onclick=e=>{if(e.target.dataset.n){n=+e.target.dataset.n;transfer()}};
+$('uniform').onclick=()=>{uniform=true;transfer()};$('localized').onclick=()=>{uniform=false;transfer()};
+for(let [id,p] of [['no',0],['half',50],['all',100]])$(id).onclick=()=>{$('p').value=p;transfer()};
+$('step').oninput=$('p').oninput=transfer;$('next').onclick=()=>{$('step').value=Math.min(36,+$('step').value+1);transfer()};$('rewind').onclick=()=>{$('step').value=0;transfer()};
+function dl(name,s){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/plain'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('py').onclick=()=>dl('GV08.py',$('code').textContent);$('txt').onclick=()=>dl('GV08-plan.txt',$('plan').textContent);$('js').onclick=()=>dl('GV08.json',JSON.stringify(data,null,2));cases();dim(5);curve();transfer()
+</script></html>

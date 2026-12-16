@@ -1,0 +1,68 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 38 · The one-way test</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vw;max-width:860px;color:#eaf4ff;background:#081521;font:16px/1.55 system-ui}h1{letter-spacing:-.045em;line-height:1.05;font-size:clamp(36px,6vw,56px);margin:.4em 0}h2{font-size:23px;line-height:1.25}p,summary{color:#c0d3e2}b,strong,small{color:#79edd3}small{letter-spacing:.14em;font-weight:700}section{padding:clamp(13px,3vw,26px);background:#102637;border-radius:18px;margin:25px 0;border:1px solid #28495e}button{color:inherit;background:#19364b;border:1px solid #54748c;border-radius:9px;padding:9px;margin:3px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#79edd3;color:#091923}button:hover{border-color:white}label{display:block;margin:12px 0}input{accent-color:#79edd3;width:18px;height:18px;vertical-align:middle}.show{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}.ring{width:clamp(105px,19vw,146px);text-align:center;font:15px monospace}.ring svg{display:block;width:100%}#answer{color:#ffc575;font-size:20px;font-weight:700;text-align:center}#partners{border-top:1px solid #345062;padding:14px 0}#chain button{width:100%;margin:2px 0;display:grid;grid-template-columns:10% 40% 1fr 12%;align-items:center;font:15px monospace}i{display:block;height:9px;border-radius:6px;background:#6ca9ee}summary{cursor:pointer}code{color:#ffcf8d}#matrix{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}#matrix div{background:#081521;padding:8px 0;border-radius:10px}#matrix b{display:block;font-size:27px}
+</style>
+<small>THE GOD VARIABLE &nbsp; / &nbsp; SANDBOX 38</small>
+<h1>Can you reconstruct<br>the other ring?</h1>
+<p>With opposite winding alone, the answer is symmetric. Add one fact about how the two rings withstand missing readings, and a particular pair gives different answers in opposite directions.</p>
+<section><small>01 &nbsp; / &nbsp; SIX SITES · FOUR PHASES</small>
+<h2>Choose the ring you can see</h2>
+<div id="select" class="show"></div>
+<label><input id="nested" type="checkbox" checked onchange="draw()"> Require strictly nested recovery sets in either direction</label>
+<label><input id="shape" type="checkbox" checked onchange="draw()"> Count equivalent patterns as one shape</label>
+<div id="answer" aria-live="polite"></div><p id="detail"></p>
+<div id="partners" class="show"></div>
+<p>Switch rings to reverse the question. Turn off nesting to test complementarity alone. A unique shape means all compatible completions agree on the same geometry. Each diagram shows one representative, with the last site joined to the first.</p>
+<details><summary>What does the decoder know?</summary><p>Each digit labels a phase on a four-position circle. Take the shorter step between neighbors. Half turns are excluded. Signed steps around the ring sum to four times its winding. The decoder knows the two windings are opposite and nonzero.</p><p>For each ring, a set of erased sites is safe if every legal completion of its visible sites has the same winding. Strict nesting means one ring survives every erasure the other survives plus at least one more. The decoder receives no hint about which ring wins.</p><p>Shape ignores the initial site, reading direction, phase offset and phase sign. All site placements are considered. The raw pattern view keeps every digit and placement. This page checks all 4,096 labeled words, using all legal words including zero winding for recovery.</p></details></section>
+<section><small>02 &nbsp; / &nbsp; BREAKING SEVEN</small><h2>Nine levels at nine sites</h2>
+<p>Each row shows a different configuration with six phase labels and winding magnitude one. The bar counts safe erasure patterns out of 512. Select a row to see what it adds.</p>
+<div id="chain"></div><p id="gain"></p>
+<details><summary>Why there is no finite ceiling</summary><p>Use three phase labels. A single missing site is safe exactly when its neighboring steps sum to zero. Adjacent losses always prevent recovery. A set of losses is safe exactly when every loss is individually safe and no two are adjacent.</p>
+<p>Write a cyclic step list starting with <code>+ + +</code> and any number k of five-step blocks. Each block has two options, <code>0 + 0 − 0</code> and <code>0 + − 0 0</code>. Both contribute zero net winding and have the same end steps. The second adds two safe single losses inside the block without removing any. The signs denote unit phase steps, and 0 denotes an unchanged phase.</p>
+<p>Compare configurations with the second option in the first j blocks, for j from 0 through k. The profiles nest strictly at fixed size 3 + 5k. Negate all steps in alternate rows to give neighbors opposite windings. This proves existence at arbitrary depth. The construction supplies examples, with no claim that nature selects them.</p></details></section>
+<small>03 &nbsp; / &nbsp; THE LIMIT</small><h2>What the asymmetry needs</h2>
+<p>Out of 363,587,386,494,024 labeled complementary ordered pairs across the 49 grids, 384 have one-way shape recovery under the undirected strict nesting condition. The count weights labeled pairs, not distinct shapes. Negating one ring leaves all recovery sets intact, so the same effect is possible with equal winding.</p>
+<p>The nesting condition supplies information about the relationship. It cannot be inferred from the visible ring alone. This test establishes neither a stored history nor an earlier and later event.</p>
+<script>
+const $=id=>document.getElementById(id), C=[{"n": 9, "q": 6, "w": 1, "word": "022400220", "basis": 0, "count": 1}, {"n": 9, "q": 6, "w": -1, "word": "053200220", "basis": 1, "count": 2}, {"n": 9, "q": 6, "w": 1, "word": "000240220", "basis": 3, "count": 3}, {"n": 9, "q": 6, "w": -1, "word": "000044220", "basis": 7, "count": 5}, {"n": 9, "q": 6, "w": 1, "word": "010200240", "basis": 15, "count": 8}, {"n": 9, "q": 6, "w": -1, "word": "050404220", "basis": 31, "count": 13}, {"n": 9, "q": 6, "w": 1, "word": "000010240", "basis": 63, "count": 21}, {"n": 9, "q": 6, "w": -1, "word": "055443320", "basis": 127, "count": 34}, {"n": 9, "q": 6, "w": 1, "word": "051021324", "basis": 255, "count": 55}]
+function wind(x){
+ let v=0
+ for(let i=0;i<6;i++){let d=(+x[(i+1)%6]-x[i]+4)%4;if(d===2)return null;v+=d===3?-1:d}
+ return v/4
+}
+function canon(x){
+ let a=[]
+ for(let i=0;i<6;i++)for(let d of [-1,1])for(let s of [-1,1])a.push(Array.from({length:6},(_,j)=>(4+s*(x[(i+j*d+6)%6]-x[i]))%4).join(''))
+ return a.sort()[0]
+}
+const all=[]
+for(let i=0;i<4096;i++){let x=i.toString(4).padStart(6,'0'),w=wind(x);if(w!==null)all.push({x,w,f:0n})}
+for(let m=0;m<64;m++){
+ let bins=new Map()
+ for(let r of all){let key=r.x.split('').filter((_,i)=>!(m>>i&1)).join('');r.key=key;if(!bins.has(key))bins.set(key,r.w);else if(bins.get(key)!==r.w)bins.set(key,null)}
+ for(let r of all)if(bins.get(r.key)===r.w)r.f|=1n<<BigInt(m)
+}
+let obs='001223'
+function partners(word,nested){
+ let a=all.find(r=>r.x===word)
+ return all.filter(b=>a.w===-b.w&&(!nested||(a.f!==b.f&&[a.f,b.f].includes(a.f&b.f))))
+}
+function ring(x,color){
+ let svg='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="42" stroke="#739bb4" stroke-width="2" fill="none"/>'
+ for(let i=0;i<6;i++){let t=i*Math.PI/3,u=60+42*Math.sin(t),v=60-42*Math.cos(t)
+ svg+='<circle cx="'+u+'" cy="'+v+'" r="13" fill="'+color+'"/><text text-anchor="middle" x="'+u+'" y="'+(v+5)+'" fill="#0a1b26">'+x[i]+'</text>'}
+ return '<span style="display:block" class="ring">'+svg+'</svg>'+x+'</span>'
+}
+function draw(){
+ $('select').innerHTML=['001223','010321'].map((x,i)=>'<button aria-pressed="'+(x===obs)+'" onclick="obs=\''+x+'\';draw()">'+(i?'B · −1':'A · +1')+ring(x,'#91bef7')+'</button>').join('')
+ let p=partners(obs,$('nested').checked),u=[...new Map(p.map(t=>[canon(t.x),t.x])).values()],sh=$('shape').checked
+ $('answer').textContent=sh?(u.length===1?'One possible shape':u.length+' possible shapes'):p.length+' possible labeled rings'
+ $('detail').textContent=p.length+' labeled partners reduce to '+u.length+(u.length===1?' shape.':' shapes.')
+ $('partners').innerHTML=sh?u.map(x=>ring(x,'#ffc575')).join(''):p.map(r=>'<code>'+r.x+'</code>').join(' ')
+}
+function levels(j){
+ $('chain').innerHTML=C.map((r,i)=>'<button aria-pressed="'+(i===j)+'" onclick="levels('+i+')"><span>'+(i+1)+'</span><span>'+r.word+'</span><i style="width:'+100*r.count/C.at(-1).count+'%"></i><span>'+r.count+'</span></button>').join('')
+ $('gain').textContent=j?'Level '+(j+1)+' adds '+(C[j].count-C[j-1].count)+' safe patterns. All '+C[j-1].count+' from the previous level remain safe.':'Only an intact ring is recoverable here.'
+}
+draw();levels(8)
+</script></html>

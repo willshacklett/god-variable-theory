@@ -1,0 +1,69 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Sandbox 43 · Can balance build its own network?</title>
+<style>
+*{box-sizing:border-box}body{background:#071521;color:#edf6fe;margin:auto;max-width:950px;padding:4vw;font:16px/1.55 system-ui}h1{font-size:clamp(34px,6vw,57px);letter-spacing:-.048em;line-height:1.05;margin:.4em 0}h2{font-size:23px;line-height:1.18}small,b,summary{color:#75ead0}small{letter-spacing:.12em;font-weight:750}p,li{color:#c5d7e4}section{background:#102638;border:1px solid #2a465e;padding:clamp(12px,3vw,24px);margin:20px 0;border-radius:17px}button,select{font:inherit;font-size:14px;color:inherit;background:#183449;border:1px solid #4d6a80;border-radius:8px;padding:8px;cursor:pointer;margin:3px 2px}button[aria-pressed=true]{background:#77ead2;color:#071521}.fig{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin:15px 0;font-size:clamp(12px,2.3vw,15px)}.fig div{padding:9px 4px;background:#081724;border-radius:10px}strong{display:block;font-size:clamp(23px,5vw,32px);color:#ffcb82}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #345066;text-align:right;padding:9px 0;font-size:clamp(13px,2.5vw,16px)}th:first-child,td:first-child{text-align:left}.gold{color:#ffcb82}summary{cursor:pointer}.matrix{display:grid;grid-template-columns:repeat(21,1fr);gap:2px;max-width:510px;aspect-ratio:1;margin:auto}.matrix button{border-radius:2px;border:none;padding:0;margin:0;min-width:0}.matrix button:focus,.matrix button:hover{outline:2px solid white;z-index:1}.off{opacity:.32}.sel{outline:2px solid white;z-index:1}.two{display:grid;grid-template-columns:1.32fr 1fr;gap:18px;align-items:center}#result{font-size:17px}#out{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;font:14px monospace;text-align:center}#out div{padding:5px;background:#081724;border-radius:4px}#out .same{border:1px solid #ffcb82}#out .diff{border:1px solid #72e8ce}details{margin:15px 0}code{color:#ffcb82}
+@media(max-width:710px){.two{grid-template-columns:1fr}.matrix{width:100%;gap:1px}}
+</style>
+<small>THE GOD VARIABLE &nbsp; / &nbsp; SANDBOX 43</small>
+<h1>Can balance build<br>its own network?</h1>
+<p>A network can be consistent enough for its allowed states to reconstruct every group, yet leave no way to choose it over another consistent network. Try the two examples below.</p>
+<section><small>01 &nbsp; / &nbsp; ROUND TRIP</small><h2>Start with the twelve positions from Sandbox 42</h2>
+<p>Keep every nonempty subset that sums to zero in every allowed state. Then keep every sign assignment that balances those subsets. Repeat. A fixed point is a collection that survives this round trip unchanged.</p>
+<div id="modes"></div><div class="fig" id="stats"></div><p id="note"></p>
+<details><summary>Why the role count changes</summary><p>The original twelve groups singled out a particular pattern of overlaps. The four allowed states repeat two pluses and two minuses with different offsets. They imply 18 opposite pairs, enough to recover all four states. Permuting equivalent positions inside these relationships makes all twelve interchangeable, even with signs present if one global flip is allowed.</p></details></section>
+<section><small>02 &nbsp; / &nbsp; A STRUCTURE THAT SURVIVES</small>
+<h2>Inspect a balanced state on 210 positions</h2>
+<p>I used 21 labels and took every unordered pair as a position. Each row of this symmetric table shows the 20 positions touching one label. The two halves display the same 210 positions. The diagonal is unused.</p>
+<div class="two"><div id="grid" class="matrix"></div><div>
+<b>■ Plus</b> &nbsp; <span class="gold">■ Minus</span>
+<p>Tap any colored square or choose two different labels.</p>
+<label>First <select id="a" onchange="pick(0)"></select></label>
+<label>Second <select id="b" onchange="pick(1)"></select></label><br>
+<button onclick="flip=-flip;draw()">Reverse all signs</button><button onclick="swap=!swap;draw()">Switch example</button>
+<div id="result"></div></div></div>
+<p>Compare the two selected rows at the other 19 labels. A match contributes +1 and a difference contributes −1. Reversing every sign preserves the score.</p>
+<div id="out"></div><p id="spread"></p>
+<details><summary>Why these differences cannot all disappear</summary>
+<p>All rows must sum to zero. If every position were interchangeable, every pair of distinct rows would have the same comparison score. Row balance forces that common score to be −1. A modular arithmetic proof rules this out for 21 labels. The proof and its assumptions are in the reproduction notes. The number of distinct scores in an example is only a lower bound on its number of roles.</p></details>
+<details><summary>What the recursion recovers</summary>
+<table><tr><th>Balanced subset type</th><th>Size</th><th>Count</th></tr><tr><td>One row</td><td>20</td><td>21</td></tr><tr><td>Everything outside one row</td><td>190</td><td>21</td></tr><tr><td>All positions</td><td>210</td><td>1</td></tr></table>
+<p>These 43 groups are exactly the nonempty subsets balanced across every allowed state. Each position lies in exactly two of the small groups. This recovers the pair structure without names. To exhibit this example we supplied the pair construction. The round trip checks it and cannot select it from a blank start.</p></details></section>
+<small>03 &nbsp; / &nbsp; THE SEARCH</small><h2>What the smaller cases tell us</h2>
+<table><tr><th>Positions</th><th>Fixed families</th><th>Initially equivalent*</th><th>Forced split</th></tr>
+<tr><td>1–3</td><td>13</td><td>1</td><td>0</td></tr><tr><td>4</td><td>31</td><td>7</td><td>0</td></tr><tr><td>5</td><td>172</td><td>0</td><td>0</td></tr><tr><td>6</td><td>1,539</td><td>26</td><td>0</td></tr><tr><td>7</td><td>23,298</td><td>0</td><td>0</td></tr><tr><td>8</td><td>632,069</td><td>2,591</td><td>0</td></tr></table>
+<p>*The middle count requires at least one allowed state, at least one group and interchangeability of all positions before assigning signs. Counts are labeled families. The 210-position construction is an example. Its size has not been shown minimal.</p>
+<p>These are static consistency tests. A global sign flip and any relabeling that preserves all relationships are allowed throughout. The results establish no hierarchy, unique state or direction of time.</p>
+<script>
+const W=[[0, 1, 1, 1, 1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1], [1, 0, 1, 1, 1, 1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1], [1, 1, 0, 1, 1, 1, 1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1], [1, 1, 1, 0, 1, 1, 1, 1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 1], [1, 1, 1, 1, 0, 1, 1, 1, 1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1], [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, -1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, -1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, -1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, -1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, -1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, -1], [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1], [1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1], [1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 0, 1, 1, 1], [1, 1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 0, 1, 1], [1, 1, 1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 0, 1], [1, 1, 1, 1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 0]],$=id=>document.getElementById(id)
+function stage(i){
+ $('modes').innerHTML=['No supplied groups','Original overlaps','Rebuild from states','Repeat'].map((v,j)=>'<button aria-pressed="'+(i===j)+'" onclick="stage('+j+')">'+v+'</button>').join('')
+ let c=[[0,4096,1],[12,4,2],[399,4,1],[399,4,1]][i]
+ $('stats').innerHTML=['Groups','Allowed states','Roles per state'].map((v,j)=>'<div><strong>'+(i===0&&j===2?'—':c[j].toLocaleString('en-US'))+'</strong>'+v+'</div>').join('')
+ $('note').textContent=['With no groups assumed, all signs are allowed. No nonempty subset balances in every assignment. Repeating the test preserves the blank structure.','These are the twelve supplied groups for the first successful pattern from Sandbox 42. Each of its four assignments has two roles.','All 399 implied groups now have equal standing. They allow exactly the same four assignments. Each now has a single role.','No further change. Rebuilding all the groups and all the states again returns the same result.'][i]
+}
+let a=0,b=1,flip=1,swap=false
+const labels=Array.from({length:21},(_,i)=>i)
+for(let k of ['a','b'])$(k).innerHTML=labels.map(i=>'<option value="'+i+'">'+(i+1)+'</option>').join('')
+function pick(j){a=+$('a').value;b=+$('b').value;if(a===b){if(j)a=(a+1)%21;else b=(b+1)%21}draw()}
+function sign(i,j){
+ let x=W[i][j],p=Math.min(i,j),q=Math.max(i,j)
+ if(swap&&((p===0&&[1,10].includes(q))||(p===1&&q===11)||(p===10&&q===11)))x=-x
+ return flip*x
+}
+function score(i,j){return labels.reduce((s,k)=>s+sign(i,k)*sign(j,k),0)}
+function draw(){
+ $('a').value=a;$('b').value=b
+ let grid='',values=new Set()
+ for(let i of labels)for(let j of labels){
+ if(i===j){grid+='<span></span>';continue}
+ if(j>i)values.add(score(i,j))
+ let v=sign(i,j),s=i===a||i===b,t=j===a||j===b
+ grid+='<button class="'+(s&&t?'sel':s||t?'':'off')+'" style="background:'+(v>0?'#75ead0':'#ffcb82')+'" aria-label="'+(i+1)+', '+(j+1)+', '+(v>0?'plus':'minus')+'" onclick="a='+i+';b='+j+';draw()"></button>'
+ }
+ $('grid').innerHTML=grid
+ let z=score(a,b)
+ $('result').innerHTML='<p>Rows '+(a+1)+' and '+(b+1)+'<strong>'+(z>0?'+':'')+z+'</strong>'+((19+z)/2)+' agreements · '+((19-z)/2)+' differences</p>'
+ $('out').innerHTML=labels.filter(i=>i!==a&&i!==b).map(i=>'<div class="'+(sign(a,i)===sign(b,i)?'same':'diff')+'">'+(i+1)+' &nbsp;'+(sign(a,i)>0?'+':'−')+(sign(b,i)>0?'+':'−')+'</div>').join('')
+ $('spread').textContent='This assignment has '+values.size+' distinct scores across all 210 positions. Each row contains ten pluses and ten minuses.'
+}
+stage(1);draw()
+</script></html>

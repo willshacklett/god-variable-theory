@@ -1,0 +1,52 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 48 · Is nothing possible?</title>
+<style>
+*{box-sizing:border-box}body{background:#081522;color:#eff6ff;font:16px/1.55 system-ui;max-width:820px;margin:auto;padding:4vw}h1{font-size:clamp(35px,6vw,55px);line-height:1.05;letter-spacing:-.045em;margin:.4em 0}p{color:#c2d6e5}small,b,summary{color:#76ead2}small{font-weight:750;letter-spacing:.13em}section{background:#10263a;border:1px solid #2c4c65;border-radius:18px;padding:clamp(12px,3vw,23px);margin:22px 0}button{font:inherit;font-size:14px;background:#18354d;color:inherit;border:1px solid #56738a;border-radius:8px;padding:9px;margin:3px;cursor:pointer}button[aria-pressed=true]{background:#76ead2;color:#081522}button:hover{border-color:white}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #38526c;padding:8px 0;text-align:right}td:first-child,th:first-child{text-align:left}#grid{display:grid;gap:4px;max-width:320px;align-items:center;text-align:center;margin:14px auto}#grid button{margin:0;font:17px monospace}#box{background:#071622;padding:14px;border-radius:10px;margin:15px 0}.gold,code{color:#ffcc84}h2{font-size:22px;line-height:1.15}summary{cursor:pointer}#empty{padding:20px;text-align:center}
+</style>
+<small>THE GOD VARIABLE &nbsp; / &nbsp; SANDBOX 48</small>
+<h1>Is “nothing is possible” possible?</h1>
+<p>One statement denies alternatives from a given point. The other denies that any case at all can satisfy a truth. The difference appears with just one point and zero links.</p>
+<section><small>01 &nbsp; / &nbsp; LOCAL POSSIBILITY</small>
+<h2>Which cases count as possible from each point?</h2>
+<div id="presets"></div>
+<p>The letters label evaluation points. No objects, observers or written claims occupy them. A 1 means the column is accessible from the row. A link never denotes elapsed time. Tap a cell to change the relation.</p>
+<div id="grid"></div>
+<div id="box" aria-live="polite"></div>
+<p id="lesson"></p>
+<details><summary>Read the symbols</summary><p>⊤ is true at every point. ◇ means there is an accessible point satisfying the following statement. D = ¬◇⊤ says nothing is possible from this point. ◇D asks whether any accessible point has that property. The same definition applies at every point.</p></details>
+</section>
+<small>02 &nbsp; / &nbsp; GLOBAL POSSIBILITY</small>
+<h2>Let every evaluation point count</h2>
+<p>Now a statement is possible if it holds anywhere in the displayed collection, including the point evaluating it. The individual links no longer enter this test.</p>
+<p id="global" class="gold"></p>
+<p>Any point at which a universal denial could be true would itself be a case satisfying a truth. With zero points there is no witness. An empty collection cannot supply a true instance of the denial.</p>
+<section><small>03 &nbsp; / &nbsp; SELF-REFERENCE CONTROL</small>
+<h2>“This claim is impossible from here”</h2>
+<p>For this separate test, assign truth values to L at each point and require L ↔ ¬◇L everywhere. The assignments are external bookkeeping. This condition is weaker than denying every possibility.</p>
+<div id="self" class="gold"></div>
+<p>Compare the isolated point with the self-link. The first gives L a consistent true value. The second requires L to equal its own negation. A two-point loop permits two opposite assignments.</p></section>
+<small>04 &nbsp; / &nbsp; EXACT ENUMERATION</small>
+<h2>All relations on one to four evaluation points</h2>
+<table><tr><th>At the selected point</th><th>Count</th></tr><tr><td>D true and ◇D false</td><td>16,585</td></tr><tr><td>D false and ◇D true</td><td>24,006</td></tr><tr><td>Both false</td><td>223,123</td></tr><tr><td>Both true</td><td>0</td></tr></table>
+<p>Every point of every relation was evaluated. These counts describe labeled mathematical cases. They imply no probabilities for physical reality. The logic used to state the question is supplied throughout.</p>
+<script>
+const $=x=>document.getElementById(x),P=[['No points',0,0],['Isolated point',1,0],['Self-link',1,1],['A sees B',2,2],['Two-point loop',2,6],['Three points',3,0],['Four points',4,0]]
+let n=1,m=0
+function choose(i){[,n,m]=P[i];draw()}
+function assess(n,m){
+ const all=(1<<n)-1,I=Array.from({length:n},(_,i)=>i),R=I.map(i=>m>>(n*i)&all)
+ let D=R.map(x=>!x),Q=R.map(x=>I.some(j=>!!(x>>j&1)&&D[j])),solutions=[]
+ for(let l=0;l<=all;l++)if(R.every((x,i)=>!!(l>>i&1)===!(x&l)))solutions.push(l)
+ return {I,R,D,Q,solutions}
+}
+function draw(){
+ const {I,R,D,Q,solutions}=assess(n,m),name=i=>'ABCD'[i],yn=x=>x?'<b>True</b>':'False'
+ $('presets').innerHTML=P.map(([s,k,v],i)=>'<button aria-pressed="'+(k===n&&v===m)+'" onclick="choose('+i+')">'+s+'</button>').join('')
+ $('grid').style.gridTemplateColumns='26px repeat('+Math.max(1,n)+',1fr)'
+ $('grid').innerHTML=n?'<span>↘</span>'+I.map(i=>'<span>'+name(i)+'</span>').join('')+I.map(i=>'<span>'+name(i)+'</span>'+I.map(j=>'<button aria-label="'+name(i)+' accesses '+name(j)+'" aria-pressed="'+!!(R[i]>>j&1)+'" onclick="m^='+(1<<(n*i+j))+';draw()">'+(R[i]>>j&1)+'</button>').join('')).join(''):''
+ $('box').innerHTML=n?'<table><tr><th>Point</th><th>◇⊤</th><th>D</th><th>◇D</th></tr>'+I.map(i=>'<tr><td>'+name(i)+'</td><td>'+yn(!D[i])+'</td><td>'+yn(D[i])+'</td><td>'+yn(Q[i])+'</td></tr>').join('')+'</table>':'<div id="empty">No point at which to evaluate D</div>'
+ $('lesson').textContent=!n?'There is one empty relation and no pointed case.':D.some(Boolean)?'At every point with an empty row, D is true and ◇D is false.':'Every point admits at least one possibility, so D is false throughout.'
+ $('global').textContent=n?'Global denial is false at all '+n+' evaluation point'+(n===1?'':'s')+'.':'No point evaluates global denial. The collection has no satisfying case.'
+ $('self').textContent=!n?'One empty assignment and no instance of L.':solutions.length?solutions.map(v=>I.map(i=>name(i)+' '+(v>>i&1?'true':'false')).join(', ')).join(' · '):'No consistent assignment.'
+}
+draw()
+</script></html>

@@ -1,0 +1,49 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 58 · The recoverability switch</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:830px;padding:40px 5% 80px;background:#071420;color:#edf6fc;font:16px/1.55 system-ui;--mint:#79e3ce;--gold:#ffd08d}small{color:var(--mint);font:bold 13px monospace;letter-spacing:2px}h1{font:normal clamp(36px,7vw,56px) Georgia;margin:14px 0}h2{font-size:20px}p{color:#c5d4e4}section{background:#0e2336;border:1px solid #31485a;border-radius:18px;padding:5%;margin:22px 0}button{border:1px solid #49627c;background:#152e46;color:#edf6fc;border-radius:9px;cursor:pointer;font:inherit;padding:9px;margin:3px}button[aria-pressed=true]{background:var(--mint);color:#071420}#tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));margin:12px 0}#tiles button{font:16px monospace}#tiles button[aria-pressed=false]{background:#081724;color:#b5c4d3;border-style:dashed}#result{background:#071522;border-radius:15px;padding:15px}#lamp{display:inline-block;vertical-align:middle;height:18px;width:18px;border-radius:100%;margin-right:12px;background:currentColor;box-shadow:0 0 15px currentColor}#state{font-size:21px;font-weight:bold}#detail{margin:6px 0 0}summary{cursor:pointer}#bars button{display:grid;width:100%;grid-template-columns:27px 1fr 97px;gap:9px;align-items:center;text-align:right;border-color:transparent;font:14px monospace;padding:6px;margin:2px 0;background:none;color:#dce8f7}#bars button[aria-pressed=true]{border-color:#91a6bd}i{display:block;height:13px;border-radius:4px;overflow:hidden;background:var(--gold)}em{display:block;background:var(--mint);height:100%}b{color:var(--mint)}strong{color:var(--gold)}#bars button:hover{background:#223c55}
+</style>
+<small>THE GOD VARIABLE &nbsp; / &nbsp; 58</small>
+<h1>The recoverability switch</h1>
+<p>Which groupings of four roles must still be known to identify the entire family? The switch reads the number of consistent answers. No loss percentage sets it.</p>
+<section><small>01 &nbsp; / &nbsp; TEST THE SWITCH</small>
+<h2>Choose the surviving evidence</h2>
+<div id=presets></div>
+<p>Solid green tiles are known. Dashed tiles are unknown and may still belong. AB|C|D puts A and B together, with C and D separate.</p>
+<div id=tiles></div>
+<div id=result aria-live=polite><div id=state></div><p id=detail></p></div>
+<p id=tip></p>
+<details><summary>Inspect the compatible families</summary><p>Each line lists the additional descriptions in one possible answer. Combine it with the green tiles.</p><ol id=answers></ol></details>
+</section>
+<section><small>02 &nbsp; / &nbsp; ALL 8,192 FRAGMENTS</small>
+<h2>Omissions and unique answers</h2>
+<p>Each row shows the number omitted and the fraction of fragments that determine one family. <b>Green is unique.</b> <strong>Gold is ambiguous.</strong> Select a row to load an example.</p>
+<div id=bars></div>
+<p>At five omissions only 12 of 1,287 patterns are ambiguous. At nine omissions 50 of 715 still work. With ten or more omitted, none work.</p></section>
+<small>03 &nbsp; / &nbsp; WHAT THE RULES SUPPLY</small>
+<p>A valid family separates every pair of roles somewhere. When two descriptions are present, their common refinement and common coarsening must be present whenever the result is a partial grouping. Partial groupings keep at least one pair together and separate at least one pair.</p>
+<p>Common refinement keeps pairs joined in both descriptions. Common coarsening joins pairs connected by either description, including through shared members. The two extreme groupings are excluded.</p>
+<p>Only positive evidence is supplied. There is no hint about the original size. The family of all 13 always fits. Every unique answer therefore recovers that full family. A smaller original cannot be identified uniquely here even if all its members are shown.</p>
+<script>
+const [names,models,cuts,cores]=[["ABC|D", "ABD|C", "ACD|B", "BCD|A", "AB|CD", "AC|BD", "AD|BC", "AB|C|D", "AC|B|D", "AD|B|C", "BC|A|D", "BD|A|C", "CD|A|B"], [48, 80, 96, 112, 132, 136, 160, 176, 192, 208, 224, 240, 258, 264, 272, 304, 320, 336, 352, 368, 385, 387, 389, 401, 403, 417, 421, 433, 513, 520, 528, 544, 560, 592, 608, 624, 642, 643, 646, 658, 659, 706, 710, 722, 772, 773, 774, 804, 805, 836, 838, 868, 903, 1026, 1028, 1040, 1056, 1072, 1104, 1120, 1136, 1153, 1155, 1161, 1169, 1171, 1217, 1225, 1233, 1281, 1285, 1289, 1313, 1317, 1345, 1353, 1377, 1409, 1411, 1413, 1417, 1425, 1427, 1441, 1445, 1457, 1473, 1481, 1489, 1505, 1521, 1600, 1601, 1602, 1604, 1606, 1608, 1609, 1616, 1632, 1648, 1731, 1747, 1861, 1893, 1991, 2049, 2052, 2064, 2096, 2112, 2128, 2144, 2160, 2178, 2179, 2186, 2194, 2195, 2210, 2218, 2226, 2336, 2337, 2338, 2340, 2341, 2344, 2346, 2352, 2400, 2416, 2467, 2483, 2562, 2566, 2570, 2594, 2602, 2626, 2630, 2658, 2690, 2691, 2694, 2698, 2706, 2707, 2722, 2730, 2738, 2754, 2758, 2770, 2786, 2802, 2854, 2918, 2983, 3080, 3081, 3082, 3112, 3114, 3144, 3145, 3176, 3211, 3369, 3433, 3499, 3658, 3690, 3787, 4097, 4098, 4128, 4144, 4160, 4176, 4192, 4208, 4240, 4241, 4242, 4243, 4244, 4248, 4252, 4272, 4304, 4336, 4356, 4357, 4364, 4372, 4380, 4388, 4389, 4404, 4501, 4533, 4612, 4614, 4620, 4628, 4636, 4676, 4678, 4692, 4758, 4822, 4868, 4869, 4870, 4876, 4884, 4892, 4900, 4901, 4916, 4932, 4934, 4948, 4964, 4980, 5015, 5128, 5129, 5132, 5144, 5148, 5192, 5193, 5208, 5273, 5337, 5389, 5533, 5708, 5724, 5965, 6152, 6154, 6156, 6168, 6172, 6184, 6186, 6200, 6298, 6330, 6444, 6460, 6670, 6814, 6958, 7176, 7177, 7178, 7180, 7192, 7196, 7208, 7210, 7224, 7240, 7241, 7256, 7272, 7288, 7323, 7469, 7758, 8191], [6764, 6746, 6710, 6670, 6543, 6444, 6298, 6200, 5775, 5708, 5484, 5461, 5433, 5389, 5273, 5208, 4758, 4692, 4501, 4404, 3855, 3658, 3369, 3299, 3290, 3257, 3211, 3176, 2854, 2658, 2467, 2226, 1861, 1731, 1377, 1233, 995, 981, 950, 903, 868, 722, 433], [15, 54, 57, 85, 90, 99, 108, 172, 204, 228, 232, 282, 330, 338, 344, 398, 440, 468, 482, 537, 553, 561, 568, 653, 692, 728, 737, 779, 818, 849, 872, 904, 944, 976, 992, 1046, 1062, 1074, 1076, 1166, 1208, 1236, 1250, 1294, 1336, 1364, 1378, 1557, 1562, 1571, 1580, 1676, 1684, 1688, 1696, 1802, 1808, 1826, 1832, 2069, 2117, 2129, 2132, 2189, 2228, 2264, 2273, 2326, 2329, 2371, 2380, 2444, 2452, 2456, 2496, 2573, 2612, 2648, 2657, 2825, 2832, 2881, 2888, 3079, 3121, 3154, 3172, 3204, 3248, 3280, 3296, 3334, 3344, 3394, 3396, 3589, 3600, 3617, 3620, 3840, 4131, 4163, 4193, 4194, 4262, 4265, 4293, 4298, 4363, 4402, 4433, 4456, 4490, 4514, 4520, 4544, 4619, 4658, 4689, 4712, 4745, 4768, 4801, 4808, 5127, 5169, 5202, 5220, 5254, 5280, 5314, 5316, 5378, 5424, 5456, 5472, 5635, 5649, 5650, 5664, 5760, 6151, 6193, 6226, 6244, 6277, 6305, 6308, 6336, 6403, 6417, 6418, 6464, 6528, 6657, 6704, 6736, 6752]],$=id=>document.getElementById(id),U=8191
+const bits=g=>names.map((_,i)=>i).filter(i=>g>>i&1),list=g=>bits(g).map(i=>names[i]).join(', ')||'None'
+const samples=[[15,'Four suffice'],[23,'Swap one'],[7,'Remove one'],[7758,'Eight fall short'],[8191,'All'],[0,'None']]
+const rows=Array.from({length:14},()=>[0,0,-1])
+for(let i=0;i<=U;i++){
+ const a=rows[13-bits(i).length],ok=cores.some(s=>(s&i)===s)
+ a[0]+=+ok;a[1]++;if(a[2]<0||(!ok&&a[0]===a[1]-1))a[2]=i
+}
+function inspect(g){return models.filter(m=>(m&g)===g)}
+function draw(g){
+ const f=inspect(g),unique=f.length===1,k=13-bits(g).length
+ $('presets').innerHTML=samples.map(([x,t])=>'<button aria-pressed="'+(x===g)+'" onclick="draw('+x+')">'+t+'</button>').join('')
+ $('tiles').innerHTML=names.map((t,i)=>'<button aria-pressed="'+!!(g>>i&1)+'" onclick="draw('+(g^(1<<i))+')">'+t+'</button>').join('')
+ $('state').style.color=unique?'var(--mint)':'var(--gold)'
+ $('state').innerHTML='<span id=lamp></span>'+(unique?'Unique reconstruction':'Ambiguous')
+ $('detail').textContent=(13-k)+' known · '+k+' omitted · '+f.length+(unique?' compatible family':' compatible families')
+ const x=unique?bits(g).filter(i=>inspect(g^(1<<i)).length>1):bits(U^g).filter(i=>inspect(g|(1<<i)).length===1)
+ $('tip').textContent=x.length?(unique?'Removing any one of these flips the switch — ':'Restoring any one of these flips the switch — ')+x.map(i=>names[i]).join(', '):unique?'Every single additional omission still leaves a unique answer.':'No single addition can restore uniqueness.'
+ $('answers').innerHTML=f.map(m=>'<li>'+list(m^g)+'</li>').join('')
+ $('bars').innerHTML=rows.map(([a,b,v],j)=>'<button aria-pressed="'+(j===k)+'" onclick="draw('+v+')">'+j+'<i><em style="width:'+100*a/b+'%"></em></i>'+a+' / '+b+'</button>').join('')
+}
+draw(15)
+</script></html>

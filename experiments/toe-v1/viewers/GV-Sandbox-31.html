@@ -1,0 +1,54 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 31 · When symmetry becomes impossible</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:735px;background:#091522;color:#e6eff7;font:17px/1.53 system-ui;padding:24px 15px 56px}header,b,td:first-child{color:#6ce6ce}header{letter-spacing:3px;font-size:13px}h1{font-size:clamp(32px,7vw,53px);line-height:1.06;margin:.5em 0}section{background:#11283a;padding:16px;border-radius:18px}button{background:#203a50;color:white;border:1px solid #59758c;font:inherit;padding:8px 10px;border-radius:9px;margin:3px;cursor:pointer}button[aria-pressed=true]{background:#68e6ce;color:#081522}small,summary{color:#c1d3df}strong{color:#ffc573}svg{width:100%;max-width:335px;display:block;margin:auto}p{margin:12px 0}table{width:100%;border-collapse:collapse}td{padding:10px 2px;border-bottom:1px solid #385069}h2{line-height:1.16}#result{font-weight:650;font-size:20px}details{margin:18px 0}summary{cursor:pointer}#sizes{display:grid;grid-template-columns:repeat(8,1fr)}#sizes button{padding:8px 0;margin:2px;font-size:16px}#sizes button[aria-pressed=false]{background:transparent}#sizes button[aria-pressed=true]{outline:2px solid white;background:#203a50}#rule{min-height:3em}
+</style>
+<header>GOD VARIABLE / SANDBOX 31</header>
+<h1>When does symmetry become impossible?</h1>
+<p>Two sites share a role if the network can be relabeled to take one to the other while preserving every connection. Perfect symmetry here means all sites share one role.</p>
+<section>
+<div id="modes"></div><p id="rule"></p>
+<div id="sizes"></div>
+<small>Choose a size. <b>Teal</b> allows one role. <strong>Amber</strong> forces different roles. Gray has no solution.</small>
+<svg id="plot" viewBox="0 0 340 330" role="img" aria-label="Network example"></svg>
+<div aria-live="polite"><div id="result"></div><p id="note"></p></div>
+<small>Matching colors show interchangeable sites in the displayed example. Geometry is only for display. Each size is a separate test.</small>
+</section>
+<h2>Seven sites, one unavoidable hub</h2>
+<p>Ask that every pair share exactly one neighbor. In a triangle, all three sites satisfy the same role. With seven sites, the only solution up to relabeling is three triangles sharing a center. The center has six neighbors. Each outer site has two.</p>
+<p>Any two outer sites share the center. The center and an outer site share the other member of its triangle. The hub follows from the rule even though no site was designated in advance.</p>
+<h2>What if we weaken the rule?</h2>
+<table><tr><td>At most one</td><td>An empty network keeps all seven sites interchangeable.</td></tr><tr><td>At least one</td><td>Connecting every pair keeps all seven interchangeable.</td></tr><tr><td>Exactly one</td><td>Two roles are required. Also requiring equal numbers of neighbors leaves no solution.</td></tr></table>
+<p>The exact rule is the classical friendship theorem. Its hub result holds for every finite feasible size above three. Even sizes have no solution under this rule.</p>
+<details><summary>Why one route gives a permanent boundary</summary><p>Exactly one simple route between every pair makes the graph a tree. With n sites the average degree is 2 − 2/n. For n ≥ 3 this lies strictly between 1 and 2. Interchangeable sites must have equal integer degree, so one shared role is impossible. A path exists at every size.</p></details>
+<details><summary>How the Sandbox 30 rule works</summary><p>Rule 60652 allows self-links. Two sites must be linked exactly when someone links to neither, or they have a shared neighbor and different neighbor sets. The rule ignores the direct-link input. It forces two nonempty groups, all links within each group including loops, and none between. Equal group sizes allow a symmetry that swaps the groups. Odd totals prohibit this. At even sizes the example shows equal groups, but unequal groups can also work when the size is at least four.</p></details>
+<p><b>Scope.</b> We assume objects and a fixed rule. No physical growth, choice of size, time evolution or spontaneous transition is derived.</p>
+<script>
+const el=id=>document.getElementById(id),names=['Shared neighbor','One route','GV30 · 60652','Connected only'],rules=['Every distinct pair has exactly one common neighbor. Self-links are excluded.','Every distinct pair has exactly one simple route between them. Self-links are excluded.','Apply the same Sandbox 30 consistency rule to every pair. Self-links are allowed. See its definition below.','Every site can reach every other. No other restriction on simple graphs.'];
+let m=0,n=7;
+function status(m,n){return m===0?(n%2===0?0:n>3?2:1):m===1?(n>2?2:1):m===2?(n===1?0:n%2?2:1):1}
+function example(m,n){
+let P=[],E=[],C=[];const add=(x,y,c)=>{P.push([x,y]);C.push(c)};
+if(!status(m,n))return {P,E,C};
+if(n===1)add(170,165,0);
+else if(m===0&&n===3){add(170,45,0);add(60,240,0);add(280,240,0);E.push([0,1],[0,2],[1,2])}
+else if(m===0){
+add(170,165,n===3?0:1);
+for(let i=0;i<n-1;i++){let a=2*Math.PI*(i+.5)/(n-1);add(170+127*Math.cos(a),165+127*Math.sin(a),0);E.push([0,i+1]);if(i%2)E.push([i,i+1])}}
+else if(m===1){for(let i=0;i<n;i++){let a=(i/(n-1)-.5)*Math.PI*1.55;add(170+125*Math.sin(a),161-125*Math.cos(a),Math.min(i,n-1-i));if(i)E.push([i-1,i])}}
+else if(m===2){let h=Math.floor(n/2);for(let j=0;j<2;j++){let k=j?n-h:h,start=P.length;for(let i=0;i<k;i++){let a=2*Math.PI*i/k;add(85+170*j+(k>1?57*Math.sin(a):0),165-(k>1?57*Math.cos(a):0),n%2?j:0);for(let z=start;z<=start+i;z++)E.push([z,start+i])}}}
+else {for(let i=0;i<n;i++){let a=2*Math.PI*i/n;add(170+126*Math.sin(a),165-126*Math.cos(a),0);if(i)E.push([i-1,i])}if(n>2)E.push([0,n-1])}
+return {P,E,C}}
+function show(k,s){
+m=k;n=s;let st=status(m,n),{P,E,C}=example(m,n),colors=['#68e6ce','#ffc374','#b4abff','#f5a1c7'];
+el('modes').innerHTML=names.map((x,i)=>'<button aria-pressed="'+(i===m)+'" onclick="show('+i+',n)">'+x+'</button>').join('');
+el('sizes').innerHTML=Array.from({length:8},(_,i)=>'<button style="color:'+['#a5adba',...colors][status(m,i+1)]+'" aria-pressed="'+(i+1===n)+'" onclick="show(m,'+(i+1)+')">'+(i+1)+'</button>').join('');
+el('rule').textContent=rules[m];let svg='';
+if(!st)svg='<text x="170" y="165" font-size="19" fill="#b6c9d9" text-anchor="middle">No valid network</text>';
+for(let [i,j] of E){let [x,y]=P[i],[u,v]=P[j];svg+=i===j?'<circle cx="'+x+'" cy="'+(y-23)+'" r="13" fill="none" stroke="#91acc1" stroke-width="3"/>':'<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="#91acc1" stroke-width="3"/>'}
+P.forEach(([x,y],i)=>svg+='<circle cx="'+x+'" cy="'+y+'" r="17" fill="'+colors[C[i]]+'"/>');
+el('plot').innerHTML=svg;
+el('result').textContent=n+' site'+(n>1?'s':'')+' · '+['No solution','One role is possible','Different roles are forced'][st];
+el('note').textContent=!st?(m===2?'The rule needs two nonempty groups.':'An even number of sites cannot form triangles around a shared center with every outer site paired.'):n===1?'There is no distinct pair to test.':m===0?(n===3?'Every vertex of the triangle has two neighbors.':'One center with '+(n-1)+' neighbors and '+(n-1)/2+' pairs of outer sites.'):m===1?(n===2?'The endpoints can be exchanged.':'This path is one example. Every tree of this size has at least two different degrees.'):m===2?'The groups have '+Math.floor(n/2)+' and '+Math.ceil(n/2)+' sites. '+(n%2?'They cannot be exchanged.':'They can be exchanged.'):n===2?'A single link connects the two interchangeable sites.':'Rotations of a cycle make every site interchangeable.';
+el('plot').setAttribute('aria-label',el('result').textContent+'. '+el('note').textContent)}
+show(0,7)
+</script></html>

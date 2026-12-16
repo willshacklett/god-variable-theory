@@ -1,0 +1,36 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 52 | The silent switch</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:42px 5% 80px;max-width:850px;background:#081420;color:#f2f5f7;font:17px/1.55 system-ui}small{color:#6fead0;letter-spacing:2px;font:bold 13px monospace}h1{font:normal clamp(36px,7vw,58px) Georgia;margin:16px 0}h2{font-size:21px}p,summary{color:#c0d2e0}section{background:#0f2436;padding:5%;border:1px solid #304359;border-radius:18px;margin:24px 0}button,select{border:1px solid #527087;background:#18334a;color:white;font:inherit;border-radius:9px;padding:10px;margin:4px 2px;cursor:pointer}button[aria-pressed=true],b{color:#72efd5}button[aria-pressed=true]{border-color:#72efd5}#grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}article{padding:14px 5px;background:#081420;border-radius:12px;text-align:center;color:#becfe0;font-size:14px}article strong{display:block;font:36px Georgia;color:#f7d28b;margin-bottom:8px}#result{border-left:3px solid #f7d28b;padding-left:15px}table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:9px 3px;font-size:15px;border-bottom:1px solid #355066}td:first-child,th:first-child{text-align:left}summary{cursor:pointer}
+</style>
+<small>GOD VARIABLE &nbsp; / &nbsp; 52</small><h1>The silent switch</h1>
+<p>Could a system deny all distinctions from within? Here a denial passes one minimal test if it differs in meaning from the claim it denies. Passing alone cannot establish that two meanings are logical opposites.</p>
+<section><small>01 &nbsp; / &nbsp; EXPRESSION</small><h2>What survives when meanings merge?</h2>
+<div id=buttons></div><div id=grid></div><div id=result aria-live=polite></div>
+<p>All labels, diagrams and comparisons live on this page. The empty case has no internal symbols or truth values. The other cases deliberately add symbols to test what they buy us.</p></section>
+<section><small>02 &nbsp; / &nbsp; EXHAUSTIVE TEST</small><h2>How many rules can make a difference?</h2>
+<label for=n>Distinct meanings &nbsp; </label><select id=n onchange="countRules(+this.value)"></select>
+<table><tbody id=stats></tbody></table>
+<p id=note></p>
+<details><summary>How the count works</summary><p>With n meanings, a rule assigns one output to each input. There are n to the power n such rules. Only the identity keeps every input unchanged. At zero there is one empty rule and no claim to deny. A rule that changes every meaning and undoes itself in two applications must pair the meanings. A finite odd number leaves one or more unpaired.</p></details></section>
+<small>03 &nbsp; / &nbsp; SCOPE</small><h2>Where does the denial live?</h2>
+<p>An outside description can say that no two internal meanings differ. If an internal denial must differ from its target, that requirement already supplies a pair. If we drop that requirement, the same meaning can label both roles.</p>
+<p>The counts concern distinguishable meanings. They cannot establish that logic exists independently, that a physical switch exists, or that reality must have two states.</p>
+<script>
+const el=id=>document.getElementById(id),modes=['No symbols','One meaning','Two meanings']
+function choose(i){
+ el('buttons').innerHTML=modes.map((v,j)=>'<button aria-pressed="'+(i===j)+'" onclick="choose('+j+')">'+v+'</button>').join('')
+ el('grid').innerHTML=i?['Claim · A','Denial · B'].map((s,j)=>'<article><strong>'+(j&&i===2?'β':'α')+'</strong>'+s+'</article>').join(''):'<article style="grid-column:1/-1">No internal claim or denial</article>'
+ el('result').textContent=['The outside description is available. There is no internal statement to evaluate.','A and B exchange places. Both still mean α. Even a perfectly reversible swap can carry zero contrast.','A and B have distinct meanings. A contrast is now possible. We supplied the distinction by separating the meanings.'][i]
+ el('n').value=i;countRules(i)
+}
+function countRules(n){
+ let paired=+(n>0&&n%2===0)
+ for(let k=n-1;k>0;k-=2)paired*=k
+ const a=[n**n,n**n-1,n?(n-1)**n:0,paired]
+ el('stats').innerHTML=['All rules','Change at least one meaning','Change every meaning¹','Change every meaning¹ and undo themselves'].map((s,i)=>'<tr><th>'+s+'</th><td>'+a[i].toLocaleString('en-US')+'</td></tr>').join('')
+ el('note').textContent='¹ Requires at least one input. '+(n<2?'There is no pair to distinguish.':'This test supplies '+n+' meanings. It cannot explain their origin.')
+ return a
+}
+el('n').innerHTML=Array.from({length:8},(_,i)=>'<option>'+i+'</option>').join('')
+choose(0)
+</script></html>
