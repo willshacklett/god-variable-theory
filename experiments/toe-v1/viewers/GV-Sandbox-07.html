@@ -1,0 +1,706 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 07 · The price of a ring</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1040px;padding:28px 5% 60px;color:#e8f3fa;background:radial-gradient(ellipse at 70% 12%,#10263a,transparent 45%),#060e19;font:16px/1.52 system-ui}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header,small,h3{font:bold 12px/1.6 monospace;text-transform:uppercase;letter-spacing:1.5px;color:#79dfff}header{border-bottom:1px solid #334655;padding-bottom:15px}h1,h2{font:normal clamp(36px,6vw,64px)/1.08 Georgia;margin:30px 0 15px}h2{font-size:30px;margin-top:6px}p{color:#bccfdd;margin:10px 0 18px}b,strong{color:#ffd494}section,details{border-top:1px solid #314251;padding:24px 0;margin-top:20px}select,button{background:#12283b;color:#e8f3fa;font:inherit;border:1px solid #42607a;border-radius:8px;padding:10px 12px;cursor:pointer;max-width:100%}label{display:block;font-size:14px;color:#a6c6d8}select{display:block;width:100%;margin-top:6px}button:hover,select:hover{border-color:#76daf8}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:#0a1929;border:1px solid #284157;border-radius:15px;padding:18px;min-width:0}.yes{border-color:#56d3ec;background:#0c2838}.off{opacity:.58}svg{width:100%;display:block;margin:auto;max-width:560px}summary{cursor:pointer;color:#8be5ff}pre{font-size:13px;overflow:auto;background:#06101c;padding:14px}#out,#conclusion{border-left:2px solid #ffc172;padding:0 14px;margin:20px 0}#equation{font:18px monospace;color:#86e5fc;padding:18px 0}.card p{margin:4px 0}#cards{margin-top:18px}#cards small{color:#aac3d6}#cards .yes small{color:#7ce5ff}article{padding:22px 0}a{color:#94e1ff}@media(max-width:650px){.grid{grid-template-columns:1fr;gap:12px}.card{padding:14px}header{font-size:10px}body{padding-top:18px}h2{font-size:26px}}
+</style>
+<style>
+body{max-width:1110px;padding:26px 5% 64px}header,.row,.buttons{flex-wrap:wrap}h2{line-height:1.2}.buttons{display:flex;gap:8px;margin:10px 0}button{font-size:15px}button[aria-pressed=true]{background:#89e5ff;color:#061829}.panel{padding:20px;border:1px solid #315268;border-radius:18px;background:radial-gradient(ellipse at 21% 25%,#16384f,#091727 72%)}.num{font:clamp(34px,5vw,58px) Georgia;color:#ffcf91}.compact{font:24px Georgia;color:#f4f8ff}input{width:100%;accent-color:#87e7ff;margin:15px 0}label{font-size:15px}#bar{display:flex;align-items:flex-end;gap:4px;height:155px;margin:18px 0 30px}#bar button{position:relative;padding:0;border:none;background:#1a3448;flex:1;height:100%;border-radius:4px}#bar i{position:absolute;bottom:0;left:0;right:0;background:#6bddfa;border-radius:3px}#bar span{position:absolute;bottom:-25px;left:0;right:0;text-align:center;color:#d2e5f3;font-size:13px}#bar button[aria-pressed=true]{outline:2px solid #ffc677}#bar button[aria-pressed=true] i{background:#ffc677}#bar button.empty{background:repeating-linear-gradient(135deg,#142337,#142337 5px,#233649 5px,#233649 7px)}#bar button:hover{outline:2px solid white}svg{width:100%;max-width:350px}#metric{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:15px}.fine{font-size:14px}.scroll{overflow:auto}table{width:100%;white-space:nowrap;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}td,th{padding:10px;border-bottom:1px solid #334858}th{color:#83d9f4}th:first-child,td:first-child{text-align:left}.active{background:#193e50}.stack{border-radius:5px;overflow:hidden;display:flex;height:18px}.stack i{display:block}#process{margin-top:18px}#process b{display:inline-block;width:78px}#process div{margin:7px 0}summary{padding:5px 0}h3{margin:14px 0 6px}#status{border-left:2px solid #ffc677;padding-left:14px}.card p{margin:8px 0}.card small{display:block;margin-bottom:10px}#proof{align-items:center}#proof p{margin:8px 0}#pick{margin-top:16px}#foot{font:12px monospace;word-break:break-all} @media(max-width:650px){body{padding:16px 4%}header{font-size:10px}#metric{grid-template-columns:1fr;gap:4px}.panel{padding:14px}button{padding:9px;font-size:14px}h2{font-size:26px}#bar{height:120px;gap:3px}#bar span{font-size:11px}#diagram svg{max-height:195px}.grid{gap:9px}}
+</style>
+<header><span>GV &nbsp; / &nbsp; God Variable</span><span>Thought experiment 07</span></header>
+<h1>The price of a ring</h1>
+<p>Can limited resources and resilience alone explain a circular structure? Every link costs one unit. A network may leave resources unused. It must remain connected after any single link breaks.</p>
+<div class=card><small>Result &nbsp; / &nbsp; Strong hypothesis rejected</small>For four or more states, a ring is the only resilient shape exactly at the smallest feasible budget. A single extra unit permits other shapes. Finite resources alone do not explain why a system would sit at that boundary.</div>
+<section><small>01 &nbsp; / &nbsp; What is possible?</small><h2>Change the budget by one link.</h2>
+<div class=buttons id=sizes></div>
+<div class=panel>
+<div class=row><label for=budget>Maximum maintenance budget</label><strong id=budgetText></strong></div>
+<input id=budget type=range min=0 max=15 value=7 step=1>
+<div class=buttons><button id=less>−1 link</button><button id=more>+1 link</button><button id=tight>Minimum feasible</button><button id=reset>Reset</button></div>
+<div id=metric><div id=diagram></div><div aria-live=polite><small>Ring share of affordable survivors</small><div id=share class=num></div><div id=count class=compact></div><p id=status></p></div></div>
+<h3>Ring share at every budget</h3><div id=bar></div>
+<p class=fine>Tap a column to select a cap. Full height is 100%. Stripes mean no feasible network. The gold outline marks the selected budget. Each labeled network counts once.</p></div>
+<p id=pick></p>
+<div class=scroll><table><thead><tr><th>Counting rule</th><th>Ring share</th><th>Exact fraction</th></tr></thead><tbody id=controls></tbody></table></div>
+<p class=fine>Equal weight by link count first chooses uniformly among feasible counts, then uniformly among survivors of that count. Exact spending excludes cheaper networks. Neither alternative defines a physical probability.</p></section>
+<section><small>02 &nbsp; / &nbsp; Why the threshold exists</small><h2>One extra link changes the answer.</h2>
+<div class=grid id=proof><div><p>Every state needs at least two neighbors to survive a broken link. With n states this takes at least n links, since each link serves two endpoints.</p><p>At exactly n links every state has two neighbors. A connected network with that property is a single ring.</p></div><div><p>For n ≥ 4, add a link between two non-neighbors. The original ring still protects the network against any single break. The new shape is no longer a simple ring.</p><p>That one counterexample works at every larger budget. Three states are special because the triangle already contains all possible links.</p></div></div>
+<p>Each labeled ring allows n(n − 3)/2 different extra links. In each resulting graph, only that extra link joins the two degree-three states, so these examples are distinct. For n ≥ 4 the ring share above the minimum is therefore at most 1 / [1 + n(n − 3)/2] under equal graph weighting.</p>
+<div class=card><small>Connection to Sandbox 06</small>With 12 states and a budget of 13 or more, this argument bounds the simple-ring share at <b>1/55 or less</b>. It says nothing about how often other shapes support a usable phase reading. The earlier second-neighbor example showed that a more connected network can also support a dial.</div></section>
+<section><small>03 &nbsp; / &nbsp; What can a search reach?</small><h2>A feasible shape can still be hard to find.</h2>
+<p>Start fully connected. While over budget, choose uniformly among removals that preserve survival. Stop immediately when affordable or when no safe deletion remains. Every possible choice is weighted exactly, including failed searches.</p>
+<div class=panel><div class=row><div class=compact id=procTitle></div><button id=demo>Try six states, six links</button></div><div id=process></div><p id=processNote></p></div>
+<p>A search can stall above the cap. For instance, a triangle and a square sharing one state have six states and seven links. Every link lies on a loop, but removing any one permanently makes another vulnerable. Reaching a ring would require rewiring.</p>
+<p>When the budget exceeds n, the search stops before it could reach an n-link ring. That zero is a consequence of the stopping rule. It does not erase affordable rings from the census.</p>
+</section>
+<section><small>04 &nbsp; / &nbsp; All results</small><h2>Every size, every budget</h2>
+<p>33,864 labeled graphs checked. Each graph is evaluated once for its connectivity and resilience, then counted at every applicable cap. Dashes mark empty denominators. Search probabilities include failures.</p>
+<div class=scroll><table><thead><tr><th>States</th><th>Cap</th><th>Connected</th><th>Survivors</th><th>Rings</th><th>Ring share</th><th>Search finds ring</th><th>Search stalls</th></tr></thead><tbody id=rows></tbody></table></div>
+<details><summary>Protocol recorded before computation</summary><p>Locally recorded, with no independent registration. SHA-256 of the plain-text protocol</p><div id=foot>3725066bfceb595333f0e3e73576fc5e38a2dfba59541ed5c188e937aaf99ad0</div><pre id=plan>GV 07 | Analysis plan fixed locally before computation
+This is a self-recorded protocol, not an independent preregistration.
+Question: Can an upper maintenance budget plus single-link resilience select
+a cycle without a cost-minimizing objective or an exact-capacity requirement?
+Carry forward simple undirected labeled graphs, identical states, one unit per
+link, no geometry, no preferred order. Resilient = connected after deletion
+of any one link and connected initially. Ring = connected with degree 2
+everywhere. No frequency or phase criterion affects selection.
+Enumerate n=3,4,5,6 and every integer cap 0 through n(n-1)/2. Larger caps
+add no graphs. Count each graph once, including every affordable under-spend.
+Main test: for each n&gt;=4 and each cap strictly above n, does every affordable
+resilient graph form a ring? One counterexample defeats necessity. Also report
+the exact fraction of labeled survivors that are rings. Call a strict majority
+only above 1/2. Do not select a favored size, budget or weighting after running.
+Controls: connectivity alone at each cap, spending exactly the cap, and
+choosing uniformly among feasible link counts then uniformly among survivors
+at that count. Report empty sets as undefined. n=3 is a degenerate control.
+Process check: exact probability propagation from a complete graph. Only when
+over budget, uniformly remove one currently safe link (resilience preserved).
+Stop on reaching budget or if stuck. Report unconditional probability of ring,
+affordable non-ring, and failure to meet budget, including stalls. No restarts.
+This search is a computational comparison, not a model of time.
+Extend the necessity result analytically to arbitrary n&gt;=4. Check against
+Sandbox 06 counts. No claims about physical clocks, origins or theology.
+</pre></details>
+<details><summary>Verification and source code</summary><p>Every simple undirected labeled graph on 3–6 states was checked by deleting each existing link in turn and independently by counting links across every possible cut. Results for 4–6 states matched the earlier Sandbox 06 census. Probabilities use rational arithmetic. The experiment has no fitted parameters, target frequencies or random seeds.</p>
+<p>Run the embedded script with Python 3.10 or later. The page displays precomputed data. Diagrams illustrate witnesses and play no role in selecting networks.</p><div class=buttons><button id=py>Download Python</button><button id=js>Download results</button><button id=txt>Download protocol</button></div><pre id=code>&quot;&quot;&quot;GV 07. Python 3.10+, standard library. python GV07.py &gt; GV07.json
+Probabilities are exact rational strings. No random seeds or optimization.&quot;&quot;&quot;
+from itertools import combinations
+from fractions import Fraction as F
+from collections import Counter,defaultdict
+from math import factorial
+import json
+
+def study(n):
+    pairs=list(combinations(range(n),2))
+    m=len(pairs)
+    def edges(x):
+        for k,(i,j) in enumerate(pairs):
+            if x&gt;&gt;k&amp;1: yield k,i,j
+    def connected(x):
+        adj=[[] for _ in range(n)]
+        for _,i,j in edges(x):
+            adj[i].append(j);adj[j].append(i)
+        seen={0};q=[0]
+        for i in q:
+            for j in adj[i]:
+                if j not in seen:seen.add(j);q.append(j)
+        return len(seen)==n
+    C={x for x in range(1&lt;&lt;m) if connected(x)}
+    R={x for x in C if all((x^(1&lt;&lt;k)) in C for k,i,j in edges(x))}
+    # Independently require at least two crossing edges for every cut.
+    cuts=[sum(1&lt;&lt;k for k,(i,j) in enumerate(pairs) if ((s&gt;&gt;i)^(s&gt;&gt;j))&amp;1)
+          for s in range(1,1&lt;&lt;(n-1))]
+    assert R=={x for x in range(1&lt;&lt;m) if all((x&amp;c).bit_count()&gt;=2 for c in cuts)}
+    rings={x for x in C if all(sum(v in (i,j) for _,i,j in edges(x))==2 for v in range(n))}
+    assert rings&lt;=R and len(rings)==factorial(n-1)//2
+    c,r,h=[Counter(x.bit_count() for x in group) for group in [C,R,rings]]
+    assert min(r)==n and r[n]==len(rings) and c[n-1]==n**(n-2)
+    if n&gt;=4:assert r[n+1]&gt;=h[n]*(m-n)
+    # All caps share the same paths until the moment each cap is reached.
+    mass={(1&lt;&lt;m)-1:F(1)}
+    fail=F(0)
+    rows=[]
+    def ratio(num,den):return str(F(num,den)) if den else None
+    for b in range(m,-1,-1):
+        nr=sum(r[k] for k in range(b+1));nc=sum(c[k] for k in range(b+1))
+        nh=sum(h[k] for k in range(b+1))
+        strata=[F(h[k],r[k]) for k in range(b+1) if r[k]]
+        assert all(x in R and x.bit_count()==b for x in mass)
+        hit=sum((p for x,p in mass.items() if x in rings),F())
+        other=sum(mass.values(),F())-hit
+        assert hit+other+fail==1
+        rows.append(dict(cap=b,connected=nc,resilient=nr,rings=nh,exact_count=r[b],
+            share=ratio(nh,nr),connected_share=ratio(nh,nc),exact_share=ratio(h[b],r[b]),
+            count_weighted=str(sum(strata)/len(strata)) if strata else None,
+            process_ring=str(hit),process_other=str(other),process_fail=str(fail)))
+        nxt=defaultdict(F)
+        for x,p in mass.items():
+            children=[x^(1&lt;&lt;k) for k,i,j in edges(x) if (x^(1&lt;&lt;k)) in R]
+            if children:
+                for y in children:nxt[y]+=p/len(children)
+            else:fail+=p
+        mass=nxt
+    assert fail==1
+    return rows[::-1]
+
+if __name__==&#x27;__main__&#x27;:
+    print(json.dumps({n:study(n) for n in range(3,7)},indent=2))
+</pre></details></section>
+<article class=card><small>Scope</small><h2>What this says about GV</h2><p>These rules explain a boundary case in a network model. They cannot establish how a real universe allocates resources, why it exists, whether time emerges, or whether a creator exists. The philosophical question stays open.</p></article>
+<script>
+const data={
+  "3": [
+    {
+      "cap": 0,
+      "connected": 0,
+      "resilient": 0,
+      "rings": 0,
+      "exact_count": 0,
+      "share": null,
+      "connected_share": null,
+      "exact_share": null,
+      "count_weighted": null,
+      "process_ring": "0",
+      "process_other": "0",
+      "process_fail": "1"
+    },
+    {
+      "cap": 1,
+      "connected": 0,
+      "resilient": 0,
+      "rings": 0,
+      "exact_count": 0,
+      "share": null,
+      "connected_share": null,
+      "exact_share": null,
+      "count_weighted": null,
+      "process_ring": "0",
+      "process_other": "0",
+      "process_fail": "1"
+    },
+    {
+      "cap": 2,
+      "connected": 3,
+      "resilient": 0,
+      "rings": 0,
+      "exact_count": 0,
+      "share": null,
+      "connected_share": "0",
+      "exact_share": null,
+      "count_weighted": null,
+      "process_ring": "0",
+      "process_other": "0",
+      "process_fail": "1"
+    },
+    {
+      "cap": 3,
+      "connected": 4,
+      "resilient": 1,
+      "rings": 1,
+      "exact_count": 1,
+      "share": "1",
+      "connected_share": "1/4",
+      "exact_share": "1",
+      "count_weighted": "1",
+      "process_ring": "1",
+      "process_other": "0",
+      "process_fail": "0"
+    }
+  ],
+  "4": [
+    {
+      "cap": 0,
+      "connected": 0,
+      "resilient": 0,
+      "rings": 0,
+      "exact_count": 0,
+      "share": null,
+      "connected_share": null,
+      "exact_share": null,
+      "count_weighted": null,
+      "process_ring": "0",
+      "process_other": "0",
+      "process_fail": "1"
+    },
+    {
+      "cap": 1,
+      "connected": 0,
+      "resilient": 0,
+      "rings": 0,
+      "exact_count": 0,
+      "share": null,
+      "connected_share": null,
+      "exact_share": null,
+      "count_weighted": null,
+      "process_ring": "0",
+      "process_other": "0",
+      "process_fail": "1"
+    },
+    {
+      "cap": 2,
+      "connected": 0,
+      "resilient": 0,
+      "rings": 0,
+      "exact_count": 0,
+      "share": null,
+      "connected_share": null,
+      "exact_share": null,
+      "count_weighted": null,
+      "process_ring": "0",
+      "process_other": "0",
+      "process_fail": "1"
+    },
+    {
+      "cap": 3,
+      "connected": 16,
+      "resilient": 0,
+      "rings": 0,
+      "exact_count": 0,
+      "share": null,
+      "connected_share": "0",
+      "exact_share": null,
+      "count_weighted": null,
+      "process_ring": "0",
+      "process_other": "0",
+      "process_fail": "1"
+    },
+    {
+      "cap": 4,
+      "connected": 31,
+      "resilient": 3,
+      "rings": 3,
+      "exact_count": 3,
+      "share": "1",
+      "connected_share": "3/31",
+      "exact_share": "1",
+      "count_weighted": "1",
+      "process_ring": "1",
+      "process_other": "0",
+      "process_fail": "0"
+    },
+    {
+      "cap": 5,
+      "connected": 37,
+      "resilient": 9,
+      "rings": 3,
+      "exact_count": 6,
+      "share": "1/3",
+      "connected_share": "3/37",
+      "exact_share": "0",
+      "count_weighted": "1/2",
+      "process_ring": "0",
+      "process_other": "1",
+      "process_fail": "0"
+    },
+    {
+      "cap": 6,
+      "connected": 38,
+      "resilient": 10,
+      "rings": 3,
+      "exact_count": 1,
+      "share": "3/10",
+      "connected_share": "3/38",
+      "exact_share": "0",
+      "count_weighted": "1/3",
+      "process_ring": "0",
+      "process_other": "1",
+      "process_fail": "0"
+    }
+  ],
+  "5": [
+    {
+      "cap": 0,
+      "connected": 0,
+      "resilient": 0,
+      "rings": 0,
+      "exact_count": 0,
+      "share": null,
+      "connected_share": null,
+      "exact_share": null,
+      "count_weighted": null,
+      "process_ring": "0",
+      "process_other": "0",
+      "process_fail": "1"
+    },
+    {
+      "cap": 1,
+      "connected": 0,
+      "resilient": 0,
+      "rings": 0,
+      "exact_count": 0,
+      "share": null,
+      "connected_share": null,
+      "exact_share": null,
+      "count_weighted": null,
+      "process_ring": "0",
+      "process_other": "0",
+      "process_fail": "1"
+    },
+    {
+      "cap": 2,
+      "connected": 0,
+      "resilient": 0,
+      "rings": 0,
+      "exact_count": 0,
+      "share": null,
+      "connected_share": null,
+      "exact_share": null,
+      "count_weighted": null,
+      "process_ring": "0",
+      "process_other": "0",
+      "process_fail": "1"
+    },
+    {
+      "cap": 3,
+      "connected": 0,
+      "resilient": 0,
+      "rings": 0,
+      "exact_count": 0,
+      "share": null,
+      "connected_share": null,
+      "exact_share": null,
+      "count_weighted": null,
+      "process_ring": "0",
+      "process_other": "0",
+      "process_fail": "1"
+    },
+    {
+      "cap": 4,
+      "connected": 125,
+      "resilient": 0,
+      "rings": 0,
+      "exact_count": 0,
+      "share": null,
+      "connected_share": "0",
+      "exact_share": null,
+      "count_weighted": null,
+      "process_ring": "0",
+      "process_other": "0",
+      "process_fail": "1"
+    },
+    {
+      "cap": 5,
+      "connected": 347,
+      "resilient": 12,
+      "rings": 12,
+      "exact_count": 12,
+      "share": "1",
+      "connected_share": "12/347",
+      "exact_share": "1",
+      "count_weighted": "1",
+      "process_ring": "17/27",
+      "process_other": "0",
+      "process_fail": "10/27"
+    },
+    {
+      "cap": 6,
+      "connected": 552,
+      "resilient": 97,
+      "rings": 12,
+      "exact_count": 85,
+      "share": "12/97",
+      "connected_share": "1/46",
+      "exact_share": "0",
+      "count_weighted": "1/2",
+      "process_ring": "0",
+      "process_other": "1",
+      "process_fail": "0"
+    },
+    {
+      "cap": 7,
+      "connected": 672,
+      "resilient": 197,
+      "rings": 12,
+      "exact_count": 100,
+      "share": "12/197",
+      "connected_share": "1/56",
+      "exact_share": "0",
+      "count_weighted": "1/3",
+      "process_ring": "0",
+      "process_other": "1",
+      "process_fail": "0"
+    },
+    {
+      "cap": 8,
+      "connected": 717,
+      "resilient": 242,
+      "rings": 12,
+      "exact_count": 45,
+      "share": "6/121",
+      "connected_share": "4/239",
+      "exact_share": "0",
+      "count_weighted": "1/4",
+      "process_ring": "0",
+      "process_other": "1",
+      "process_fail": "0"
+    },
+    {
+      "cap": 9,
+      "connected": 727,
+      "resilient": 252,
+      "rings": 12,
+      "exact_count": 10,
+      "share": "1/21",
+      "connected_share": "12/727",
+      "exact_share": "0",
+      "count_weighted": "1/5",
+      "process_ring": "0",
+      "process_other": "1",
+      "process_fail": "0"
+    },
+    {
+      "cap": 10,
+      "connected": 728,
+      "resilient": 253,
+      "rings": 12,
+      "exact_count": 1,
+      "share": "12/253",
+      "connected_share": "3/182",
+      "exact_share": "0",
+      "count_weighted": "1/6",
+      "process_ring": "0",
+      "process_other": "1",
+      "process_fail": "0"
+    }
+  ],
+  "6": [
+    {
+      "cap": 0,
+      "connected": 0,
+      "resilient": 0,
+      "rings": 0,
+      "exact_count": 0,
+      "share": null,
+      "connected_share": null,
+      "exact_share": null,
+      "count_weighted": null,
+      "process_ring": "0",
+      "process_other": "0",
+      "process_fail": "1"
+    },
+    {
+      "cap": 1,
+      "connected": 0,
+      "resilient": 0,
+      "rings": 0,
+      "exact_count": 0,
+      "share": null,
+      "connected_share": null,
+      "exact_share": null,
+      "count_weighted": null,
+      "process_ring": "0",
+      "process_other": "0",
+      "process_fail": "1"
+    },
+    {
+      "cap": 2,
+      "connected": 0,
+      "resilient": 0,
+      "rings": 0,
+      "exact_count": 0,
+      "share": null,
+      "connected_share": null,
+      "exact_share": null,
+      "count_weighted": null,
+      "process_ring": "0",
+      "process_other": "0",
+      "process_fail": "1"
+    },
+    {
+      "cap": 3,
+      "connected": 0,
+      "resilient": 0,
+      "rings": 0,
+      "exact_count": 0,
+      "share": null,
+      "connected_share": null,
+      "exact_share": null,
+      "count_weighted": null,
+      "process_ring": "0",
+      "process_other": "0",
+      "process_fail": "1"
+    },
+    {
+      "cap": 4,
+      "connected": 0,
+      "resilient": 0,
+      "rings": 0,
+      "exact_count": 0,
+      "share": null,
+      "connected_share": null,
+      "exact_share": null,
+      "count_weighted": null,
+      "process_ring": "0",
+      "process_other": "0",
+      "process_fail": "1"
+    },
+    {
+      "cap": 5,
+      "connected": 1296,
+      "resilient": 0,
+      "rings": 0,
+      "exact_count": 0,
+      "share": null,
+      "connected_share": "0",
+      "exact_share": null,
+      "count_weighted": null,
+      "process_ring": "0",
+      "process_other": "0",
+      "process_fail": "1"
+    },
+    {
+      "cap": 6,
+      "connected": 4956,
+      "resilient": 60,
+      "rings": 60,
+      "exact_count": 60,
+      "share": "1",
+      "connected_share": "5/413",
+      "exact_share": "1",
+      "count_weighted": "1",
+      "process_ring": "41831/90090",
+      "process_other": "0",
+      "process_fail": "48259/90090"
+    },
+    {
+      "cap": 7,
+      "connected": 10656,
+      "resilient": 960,
+      "rings": 60,
+      "exact_count": 900,
+      "share": "1/16",
+      "connected_share": "5/888",
+      "exact_share": "0",
+      "count_weighted": "1/2",
+      "process_ring": "0",
+      "process_other": "9897/10010",
+      "process_fail": "113/10010"
+    },
+    {
+      "cap": 8,
+      "connected": 16821,
+      "resilient": 3765,
+      "rings": 60,
+      "exact_count": 2805,
+      "share": "4/251",
+      "connected_share": "20/5607",
+      "exact_share": "0",
+      "count_weighted": "1/3",
+      "process_ring": "0",
+      "process_other": "1",
+      "process_fail": "0"
+    },
+    {
+      "cap": 9,
+      "connected": 21766,
+      "resilient": 7360,
+      "rings": 60,
+      "exact_count": 3595,
+      "share": "3/368",
+      "connected_share": "30/10883",
+      "exact_share": "0",
+      "count_weighted": "1/4",
+      "process_ring": "0",
+      "process_other": "1",
+      "process_fail": "0"
+    },
+    {
+      "cap": 10,
+      "connected": 24763,
+      "resilient": 10057,
+      "rings": 60,
+      "exact_count": 2697,
+      "share": "60/10057",
+      "connected_share": "60/24763",
+      "exact_share": "0",
+      "count_weighted": "1/5",
+      "process_ring": "0",
+      "process_other": "1",
+      "process_fail": "0"
+    },
+    {
+      "cap": 11,
+      "connected": 26128,
+      "resilient": 11392,
+      "rings": 60,
+      "exact_count": 1335,
+      "share": "15/2848",
+      "connected_share": "15/6532",
+      "exact_share": "0",
+      "count_weighted": "1/6",
+      "process_ring": "0",
+      "process_other": "1",
+      "process_fail": "0"
+    },
+    {
+      "cap": 12,
+      "connected": 26583,
+      "resilient": 11847,
+      "rings": 60,
+      "exact_count": 455,
+      "share": "20/3949",
+      "connected_share": "20/8861",
+      "exact_share": "0",
+      "count_weighted": "1/7",
+      "process_ring": "0",
+      "process_other": "1",
+      "process_fail": "0"
+    },
+    {
+      "cap": 13,
+      "connected": 26688,
+      "resilient": 11952,
+      "rings": 60,
+      "exact_count": 105,
+      "share": "5/996",
+      "connected_share": "5/2224",
+      "exact_share": "0",
+      "count_weighted": "1/8",
+      "process_ring": "0",
+      "process_other": "1",
+      "process_fail": "0"
+    },
+    {
+      "cap": 14,
+      "connected": 26703,
+      "resilient": 11967,
+      "rings": 60,
+      "exact_count": 15,
+      "share": "20/3989",
+      "connected_share": "20/8901",
+      "exact_share": "0",
+      "count_weighted": "1/9",
+      "process_ring": "0",
+      "process_other": "1",
+      "process_fail": "0"
+    },
+    {
+      "cap": 15,
+      "connected": 26704,
+      "resilient": 11968,
+      "rings": 60,
+      "exact_count": 1,
+      "share": "15/2992",
+      "connected_share": "15/6676",
+      "exact_share": "0",
+      "count_weighted": "1/10",
+      "process_ring": "0",
+      "process_other": "1",
+      "process_fail": "0"
+    }
+  ]
+}
+,$=id=>document.getElementById(id),fmt=x=>x.toLocaleString('en-US'),ratio=x=>{if(x===null)return null;let [a,b=1]=x.split('/').map(Number);return a/b},pct=x=>x===null?'—':+(100*ratio(x)).toFixed(2)+'%',row=(r,active=false)=>'<tr class="'+(active?'active':'')+'">'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+let n=6,b=7;
+function diagram(){
+ const pts=Array.from({length:n},(_,i)=>[165+94*Math.sin(2*Math.PI*i/n),121-94*Math.cos(2*Math.PI*i/n)]);
+ let s='<svg viewBox="0 0 330 270" role="img" aria-label="Example network for selected budget">';
+ function link(i,j,c){let [x,y]=pts[i],[u,v]=pts[j];s+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="4"/>'}
+ for(let i=0;i<Math.min(b,n);i++)link(i,(i+1)%n,'#81dbf4');
+ if(b>n)link(0,2,'#ffbe68');
+ pts.forEach(([x,y],i)=>s+='<circle cx="'+x+'" cy="'+y+'" r="17" fill="#0c2134" stroke="#8ae4ff" stroke-width="2"/><text x="'+x+'" y="'+(y+6)+'" font-size="17" text-anchor="middle" fill="white">'+String.fromCharCode(i+65)+'</text>');
+ return s+'<text x="165" y="260" font-size="15" text-anchor="middle" fill="#ffd292">'+(b<n?'One failing example':b===n?'Only feasible shape':'One affordable counterexample')+'</text></svg>'
+}
+function draw(){
+ const list=data[n],max=list.length-1,r=list[b];
+ $('sizes').innerHTML=[3,4,5,6].map(k=>'<button data-n="'+k+'" aria-pressed="'+(n===k)+'">'+k+' states</button>').join('');
+ $('budget').max=max;$('budget').value=b;$('less').disabled=b===0;$('more').disabled=b===max;
+ $('budgetText').textContent=b+' of '+max+' possible links';
+ $('diagram').innerHTML=diagram();$('share').textContent=pct(r.share);
+ $('count').textContent=r.resilient?fmt(r.rings)+' rings in '+fmt(r.resilient)+' survivors':'No affordable survivor';
+ $('status').textContent=b<n?'Too few links for every state to have two neighbors.':b===n?'The cap forces a ring. All resources must be used.':'The extra gold link is optional. It preserves resilience and breaks the simple ring shape.';
+ $('bar').innerHTML=list.map(x=>'<button data-b="'+x.cap+'" class="'+(x.share===null?'empty':'')+'" aria-label="Cap '+x.cap+', '+(x.share===null?'infeasible':pct(x.share))+'" aria-pressed="'+(x.cap===b)+'"><i style="height:'+100*ratio(x.share)+'%"></i><span>'+x.cap+'</span></button>').join('');
+ $('pick').textContent='Of '+fmt(r.connected)+' affordable connected networks, '+fmt(r.resilient)+' survive every single-link failure. '+fmt(r.exact_count)+' resilient networks use exactly '+b+' links.';
+ $('controls').innerHTML=[['Affordable survivors',r.share],['Connectivity alone',r.connected_share],['Exactly spent, resilient',r.exact_share],['Equal weight by link count',r.count_weighted]].map(([name,v],i)=>row([name,pct(v),v??'—'],i===0)).join('');
+ $('procTitle').textContent=n+' states · cap '+b;
+ let vals=[['Ring reached',r.process_ring,'#80e1ff'],['Other affordable shape',r.process_other,'#77d7ae'],['Stalled over budget',r.process_fail,'#ffc477']];
+ $('process').innerHTML='<div class=stack>'+vals.map(([name,v,c])=>'<i style="width:'+100*ratio(v)+'%;background:'+c+'"></i>').join('')+'</div>'+vals.map(([name,v,c])=>'<div><b style="color:'+c+'">'+pct(v)+'</b>'+name+'</div>').join('');
+ $('processNote').textContent=b<n?'No graph can meet this budget and survive.':b===n?'Every successful search reaches a ring. Stalled searches are included in the denominator.':'The search stops as soon as it fits the budget, before it can reach a ring.';
+ $('rows').innerHTML=Object.entries(data).flatMap(([k,l])=>l.map(x=>row([k,x.cap,fmt(x.connected),fmt(x.resilient),fmt(x.rings),pct(x.share),pct(x.process_ring),pct(x.process_fail)],+k===n&&x.cap===b))).join('')
+}
+$('sizes').onclick=e=>{if(e.target.dataset.n){n=+e.target.dataset.n;b=Math.min(n+1,data[n].length-1);draw()}};
+$('bar').onclick=e=>{let el=e.target.closest('[data-b]');if(el){b=+el.dataset.b;draw()}};
+$('budget').oninput=()=>{b=+$('budget').value;draw()};
+$('tight').onclick=()=>{b=n;draw()};$('less').onclick=()=>{b=Math.max(0,b-1);draw()};$('more').onclick=()=>{b=Math.min(data[n].length-1,b+1);draw()};
+$('demo').onclick=()=>{n=b=6;draw()};$('reset').onclick=()=>{n=6;b=7;draw()};
+function dl(name,s){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/plain'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('py').onclick=()=>dl('GV07.py',$('code').textContent);$('txt').onclick=()=>dl('GV07-plan.txt',$('plan').textContent);$('js').onclick=()=>dl('GV07.json',JSON.stringify(data,null,2));draw()
+</script></html>

@@ -1,0 +1,139 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 04 · A cycle without a clock?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1040px;padding:28px 5% 60px;color:#e8f3fa;background:radial-gradient(ellipse at 70% 12%,#10263a,transparent 45%),#060e19;font:16px/1.52 system-ui}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header,small,h3{font:bold 12px/1.6 monospace;text-transform:uppercase;letter-spacing:1.5px;color:#79dfff}header{border-bottom:1px solid #334655;padding-bottom:15px}h1,h2{font:normal clamp(36px,6vw,64px)/1.08 Georgia;margin:30px 0 15px}h2{font-size:30px;margin-top:6px}p{color:#bccfdd;margin:10px 0 18px}b,strong{color:#ffd494}section,details{border-top:1px solid #314251;padding:24px 0;margin-top:20px}select,button{background:#12283b;color:#e8f3fa;font:inherit;border:1px solid #42607a;border-radius:8px;padding:10px 12px;cursor:pointer;max-width:100%}label{display:block;font-size:14px;color:#a6c6d8}select{display:block;width:100%;margin-top:6px}button:hover,select:hover{border-color:#76daf8}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:#0a1929;border:1px solid #284157;border-radius:15px;padding:18px;min-width:0}.yes{border-color:#56d3ec;background:#0c2838}.off{opacity:.58}svg{width:100%;display:block;margin:auto;max-width:560px}summary{cursor:pointer;color:#8be5ff}pre{font-size:13px;overflow:auto;background:#06101c;padding:14px}#out,#conclusion{border-left:2px solid #ffc172;padding:0 14px;margin:20px 0}#equation{font:18px monospace;color:#86e5fc;padding:18px 0}.card p{margin:4px 0}#cards{margin-top:18px}#cards small{color:#aac3d6}#cards .yes small{color:#7ce5ff}article{padding:22px 0}a{color:#94e1ff}@media(max-width:650px){.grid{grid-template-columns:1fr;gap:12px}.card{padding:14px}header{font-size:10px}body{padding-top:18px}h2{font-size:26px}}
+</style>
+<style>
+body{max-width:1070px}header,.row,.buttons{flex-wrap:wrap}.buttons{display:flex;gap:8px;margin:15px 0}button{font-size:14px;padding:9px 12px}button:disabled{opacity:.5;cursor:default}.card{background:radial-gradient(ellipse at 50% 50%,#12334b,#091725 74%)}.value{font:36px Georgia;color:#ffcd8b}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tag{color:#80dfed;font:14px monospace}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;white-space:nowrap}td,th{padding:9px;border-bottom:1px solid #2c4455}th{color:#80dfed}summary{padding:6px 0}svg{max-width:380px}input{width:100%;accent-color:#79dfff}#phase{min-height:220px}h2{line-height:1.2}#major{font:normal 23px Georgia;color:#ffe0ac}#lower{align-items:center}.card h3{margin:0}label{font-size:15px}#compare{border-left:2px solid #ffc681;padding-left:15px}select{font-size:16px} @media(max-width:630px){body{padding:16px 4%}header{font-size:10px}.pair{gap:6px}.pair .card{padding:9px 6px}.pair p{font-size:14px}.pair h3{letter-spacing:0;font-size:11px}.value{font-size:28px}.tag{font-size:12px}h2{font-size:26px}}
+</style>
+<header><span>GV &nbsp; / &nbsp; God Variable</span><span>Thought experiment 04</span></header>
+<h1>A cycle without a clock?</h1>
+<p>Take away clocks, arrows and updates. Ask which patterns fit all the connections at once. A ring supplies a circular arrangement by assumption. Whether anything actually moves around it is a separate question.</p>
+<section><small>01 &nbsp; / &nbsp; Two possible sources</small>
+<h2>Where does alternation come from?</h2>
+<div class=grid><div><label for=n>Number of positions on the ring</label><select id=n><option value=1>1 · GV connected to itself</option><option value=2>2 · One pair</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+<div><label for=rule>Connection rule</label><select id=rule><option value=bare>Connection alone</option><option value=invert selected>Inversion vs. crossed pairing</option><option value=same>Inversion vs. matching pairs</option></select></div></div>
+<p>Each position represents one possible setting of the same source. All positions are considered together. They are neither seconds nor successive frames.</p>
+<div class=pair>
+<div class=card><h3>A · Single property</h3><div id=a></div><div id=ac class=value></div><p id=ar></p></div>
+<div class=card><h3>B · Opposed pair</h3><div id=b></div><div id=bc class=value></div><p id=br></p></div>
+</div>
+<div class=buttons><button id=other>Another solution</button><button id=one>Single source</button><button id=odd>Odd ring</button><button id=reset>Reset</button></div>
+<div id=compare aria-live=polite></div>
+<p>Each diagram shows one allowed assignment, when one exists. Cyan and gold distinguish the two signs of the first property. A pair such as (+, −) describes two properties present together.</p>
+</section>
+<section><small>02 &nbsp; / &nbsp; Four phases</small><h2>Can a whole turn exist at once?</h2>
+<p>Replace the signs with four possible orientations. Neighboring positions must differ by a quarter turn, in either direction. Inspect all the allowed configurations of a four-position ring.</p>
+<div id=lower class=grid><div class=card id=phase></div><div><div class=tag id=which></div><h2 id=major></h2><p id=description></p>
+<label for=choice>Browse the 32 static solutions</label><input id=choice type=range min=0 max=31 value=0>
+<div class=buttons><button id=mirror>Reflect pattern</button><button id=turn>Full turn</button><button id=zig>Back and forth</button></div></div></div>
+<p><b>Eight of the 32</b> make a full turn. Four wind one way and four wind the other, measured clockwise around the drawing. The remaining 24 double back. Reflection preserves every connection rule. The signs on the winding numbers depend on our reading convention.</p>
+<p>A full turn here is like the orientations printed on a compass dial. The design can be complete even when no needle moves.</p></section>
+<section><small>03 &nbsp; / &nbsp; Verification</small><h2>All configurations, one to eight positions</h2>
+<div class=scroll><table><thead><tr><th>Size</th><th>A bare</th><th>B bare</th><th>A invert</th><th>B cross</th><th>B match</th><th>Quarter turn</th><th>Net winding</th><th>Uniform turn</th></tr></thead><tbody id=results></tbody></table></div>
+<p>Counts include rotations and reflected labelings. “Net winding” counts nonzero total turns. “Uniform turn” counts patterns whose quarter turns all have the same sign. For eight positions a uniform pattern wraps twice. These are counts of assignments, with no probability model.</p>
+<details><summary>Assumptions and the single-source check</summary>
+<p>Model A gives each position one binary value x. With bare connections every assignment is allowed. Inversion requires neighboring values to be opposite. Model B gives each position a pair (x, −x). Crossed pairing requires each property to equal its neighbor’s opposite property. Matching instead equates like properties.</p>
+<p>Crossing reduces algebraically to the same equation as inversion, so their agreement is expected. Both give two solutions on even rings and none on odd rings. On a single self-link, x = −x has no solution for x in {−1, +1}. Allowing real numbers would give the static solution x = 0. Writing a rule that flips the sign on the next step would introduce a successor by hand.</p>
+<p>For the phase check, labels are integers modulo four. Differences must be +1 or −1 modulo four. Summing signed differences along a chosen traversal and dividing by four gives the winding number. The traversal measures a fixed pattern. The model has no frequency, duration, physical mechanism or rule for successive observations.</p></details>
+<details><summary>Reproduce the test in Python 3</summary><p>The script enumerates every complete assignment, tests reversal and checks the totals against independent formulas. The loops run the calculation and do not represent time in the model.</p><button id=save>Download Python</button><pre id=code>&quot;&quot;&quot;GV 04. Python 3. Test whole assignments. No update law or time parameter.&quot;&quot;&quot;
+from itertools import product
+from math import comb
+
+def binary(n,case):
+    # Each slot is a possible relational context of one source, never a time.
+    # A has one binary value. B has two opposed properties (x, -x).
+    # Edges link neighboring contexts on an undirected ring.
+    states=[(1,),(-1,)] if case.startswith(&#x27;A&#x27;) else [(1,-1),(-1,1)]
+    def matches(a,b):
+        if case in (&#x27;A&#x27;,&#x27;B&#x27;):return True # connectivity only
+        if case==&#x27;A-&#x27;:return a[0]!=b[0]  # inverting connection
+        if case==&#x27;Bcross&#x27;:return a[1]==b[0] and a[0]==b[1]
+        if case==&#x27;Bsame&#x27;:return a==b
+        raise ValueError(case)
+    good=set()
+    for config in product(states,repeat=n):
+        if all(matches(config[i-1],config[i]) for i in range(n)):
+            good.add(tuple(c[0] for c in config))
+    assert all(p[::-1] in good for p in good)
+    return good
+
+def phases(n):
+    # Four static phase labels. Orientation for measuring winding is arbitrary.
+    tally=[0,0,0] # quarter-turn fits, nonzero winding, pure single direction
+    for p in product(range(4),repeat=n):
+        steps=[(p[i]-p[i-1])%4 for i in range(n)]
+        if not all(x in (1,3) for x in steps):continue
+        w=sum(1 if x==1 else -1 for x in steps)
+        assert w%4==0
+        tally[0]+=1;tally[1]+=w!=0;tally[2]+=abs(w)==n
+        q=p[::-1]
+        assert sum(1 if (q[i]-q[i-1])%4==1 else -1 for i in range(n))==-w
+    expected=[0,0,0] if n%2 else [2**(n+1),2**(n+1)-4*comb(n,n//2),8 if n%4==0 else 0]
+    assert tally==expected
+    return tally
+
+def run():
+    rows=[]
+    for n in range(1,9):
+        a,b,inv,cross,same=[binary(n,k) for k in (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;A-&#x27;,&#x27;Bcross&#x27;,&#x27;Bsame&#x27;)]
+        assert a==b and len(a)==2**n and inv==cross
+        assert len(inv)==(0 if n%2 else 2) and len(same)==2
+        rows.append([n,len(a),len(b),len(inv),len(cross),len(same)]+phases(n))
+    return rows
+if __name__==&#x27;__main__&#x27;:
+    print(&#x27;n A B A-invert B-cross B-same quarter wind pure&#x27;)
+    for row in run():print(*row)
+</pre></details></section>
+<article class=card><small>GV &nbsp; / &nbsp; Result</small><h2>Pattern, yes. Motion, unresolved.</h2>
+<p>Both proposals can support static alternation with the right coupling. Neither explains why the source would move from one configuration to another. The next question is whether a second observable could act as an internal clock, allowing us to predict one reading from the other without an external clock.</p></article>
+<script>
+const $=id=>document.getElementById(id),data=[[1, 2, 2, 0, 0, 2, 0, 0, 0], [2, 4, 4, 2, 2, 2, 8, 0, 0], [3, 8, 8, 0, 0, 2, 0, 0, 0], [4, 16, 16, 2, 2, 2, 32, 8, 8], [5, 32, 32, 0, 0, 2, 0, 0, 0], [6, 64, 64, 2, 2, 2, 128, 48, 0], [7, 128, 128, 0, 0, 2, 0, 0, 0], [8, 256, 256, 2, 2, 2, 512, 232, 8]];
+$('results').innerHTML=data.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+function solutions(n,k,mode){
+ const good=[];
+ for(let j=0;j<k**n;j++){
+  const c=Array.from({length:n},(_,i)=>Math.floor(j/k**i)%k);
+  if(c.every((v,i)=>{const w=c[(i+1)%n];return mode==='bare'||(mode==='same'?v===w:mode==='phase'?Math.abs(v-w)%2===1:v!==w)}))good.push(c)
+ }
+ return good
+}
+function ring(n,c,kind){
+ const R=n<2?0:110,pts=Array.from({length:n},(_,i)=>[170+R*Math.sin(2*Math.PI*i/n),170-R*Math.cos(2*Math.PI*i/n)]);
+ let h='<svg viewBox="0 0 340 340" role="img" aria-label="'+(c?'Static pattern '+c.join(', '):'No solution')+'">';
+ if(n===1)h+='<ellipse cx="170" cy="115" rx="68" ry="74" fill="none" stroke="#5c8299" stroke-width="3"/>';
+ else h+='<polygon points="'+pts.map(x=>x.join(',')).join(' ')+'" stroke="#53819d" stroke-width="3" fill="none"/>';
+ pts.forEach(([x,y],i)=>{
+ let v=c?c[i]:0,col=!c?'#8b9faf':v%2?'#ffca82':'#78e6ff',t=!c?'?':kind==='phase'?v*90+'°':kind==='b'?(v?'− +':'+ −'):(v?'−':'+');
+ h+='<g transform="translate('+x+' '+y+')"><circle r="36" stroke="'+col+'" stroke-width="2.5" fill="#091728"/>';
+ if(c&&kind==='phase')h+='<circle cy="-28" r="5" transform="rotate('+v*90+')" fill="'+col+'"/>';
+ h+='<text text-anchor="middle" fill="'+col+'" y="8" font-size="'+(kind==='a'?34:22)+'">'+t+'</text></g>'
+ });
+ return h+'</svg>'
+}
+let index=0;
+function draw(){
+ const n=+$('n').value,mode=$('rule').value,bare=mode==='bare',same=mode==='same',a=solutions(n,2,bare?'bare':'invert'),b=solutions(n,2,mode);
+ for(const [id,list] of [['a',a],['b',b]]){
+ $(id).innerHTML=ring(n,list[index%list.length],id);$(id+'c').textContent=list.length+' fits'
+ }
+ $('other').disabled=!(a.length||b.length);
+ $('ar').textContent=bare?'Either sign is allowed.':'Linked signs must differ.';
+ $('br').textContent=bare?'Each pair contains both signs.':same?'Like properties must match.':'Opposite properties must match across the link.';
+ $('compare').textContent=bare?'The uniform pattern is allowed. Neither connectivity nor having both properties forces alternation.':same?'Changing the pairing allows the same pair everywhere in B. The choice of connection rule matters.':n===1?'A self-link requires a sign to equal its own negative. No binary value works. A contradiction does not make the sign flip.':n%2?'An odd ring cannot close while every linked pair has opposite signs.':'Both rules force exactly the same alternating signs. The two solutions exchange plus and minus. Neither solution changes on its own.';
+}
+const phases=solutions(4,4,'phase');
+function wind(c){return c.reduce((s,v,i)=>s+((c[(i+1)%4]-v+4)%4===1?1:-1),0)/4}
+function view(){
+ const j=+$('choice').value,c=phases[j],w=wind(c);
+ $('phase').innerHTML=ring(4,c,'phase');$('which').textContent='Configuration '+(j+1)+' / 32';
+ $('major').textContent=w?'One full turn · '+(w>0?'+1':'−1'):'No net turn · 0';
+ $('description').textContent=w?'All four offsets agree. Reflect the pattern to see an equally valid turn in the other direction.':'Two offsets go each way. The same local rule allows the pattern to double back.'
+}
+function show(c){$('choice').value=phases.findIndex(p=>p.join()===c.join());view()}
+$('mirror').onclick=()=>{const [a,b,c,d]=phases[+$('choice').value];show([a,d,c,b])};
+$('turn').onclick=()=>show([0,1,2,3]);$('zig').onclick=()=>show([0,1,0,1]);$('choice').oninput=view;
+function preset(n){$('n').value=n;$('rule').value='invert';index=0;draw()}
+$('one').onclick=()=>preset(1);$('odd').onclick=()=>preset(5);$('reset').onclick=()=>{preset(4);$('turn').onclick()};
+$('other').onclick=()=>{index++;draw()};$('n').onchange=$('rule').onchange=()=>{index=0;draw()};
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('code').textContent],{type:'text/plain'}));a.download='GV-phase.py';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};draw();$('turn').onclick();
+</script></html>

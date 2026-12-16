@@ -1,0 +1,52 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 59 · Which way?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:810px;padding:38px 5% 78px;background:#071420;color:#eff6fc;font:17px/1.55 system-ui;--mint:#80ead4;--amber:#ffd08c}small{font:bold 13px monospace;letter-spacing:2px;color:var(--mint)}h1{font:normal clamp(37px,7vw,56px) Georgia;margin:12px 0}h2{font-size:21px}p{color:#c4d5e4}section{background:#102437;border:1px solid #314760;border-radius:18px;padding:5%;margin:22px 0}button{font:inherit;font-size:15px;color:white;background:#18314b;border:1px solid #47637f;padding:9px;margin:3px;border-radius:9px;cursor:pointer}button[aria-pressed=true]{color:#061421;background:var(--mint)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}article{background:#081724;padding:12px 4px;text-align:center;border-radius:14px}strong{display:block;font:36px Georgia;color:var(--mint)}b{color:var(--amber)}svg{width:100%;display:block}#given{display:grid;grid-template-columns:1fr 1fr;gap:5px}#given button{font:14px monospace;padding:7px;margin:2px;width:calc(100% - 4px)}#message{border-left:3px solid var(--amber);padding-left:12px;margin:16px 0}summary{cursor:pointer}table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:right;border-bottom:1px solid #344c64;padding:10px 2px}td:first-child,th:first-child{text-align:left}
+</style>
+<small>GOD VARIABLE &nbsp; / &nbsp; SANDBOX 59</small>
+<h1>Which way does it flip?</h1>
+<p>Two pieces of evidence can differ in what they establish. Does that tell us which one came first?</p>
+<section><small>01 &nbsp; / &nbsp; TWO ENDS OF THE ORDER</small>
+<div class=pair><article>Least informative<svg id=least viewBox="0 0 180 180" role=img aria-label="13 neighbors around the least informative content"></svg><strong>13</strong>neighbors</article><article>Most informative<svg id=most viewBox="0 0 180 180" role=img aria-label="43 neighbors around the most informative content"></svg><strong>43</strong>neighbors</article></div>
+<p>Each dot represents an immediate neighbor. No distinct information content lies between it and the center in the logical order. The two ends have different shapes. Neither is marked as the start.</p>
+</section>
+<section><small>02 &nbsp; / &nbsp; REVERSE THE COMPARISON</small><h2>Keep four facts on each side</h2>
+<p>The first example swaps one fact. Select <b>Exchange sides</b> to reverse the comparison. Neither column represents an earlier moment.</p>
+<div id=presets></div><button onclick="setPair(y,x)">Exchange sides</button>
+<div class=pair><article>Left · <span id=lx></span> facts<strong id=nx></strong>possible families</article><article>Right · <span id=ly></span> facts<strong id=ny></strong>possible families</article></div>
+<div id=message aria-live=polite></div>
+<details open><summary>Edit the evidence</summary><p>Green means known. Dark means unknown. AB|CD groups A with B and C with D.</p><div id=given></div></details>
+</section>
+<section><small>03 &nbsp; / &nbsp; EXACT COUNTS</small><h2>Each pair counted once</h2>
+<table><tr><th>Comparison</th><th>One fact<br>differs</th><th>One-for-one<br>swap</th></tr>
+<tr><td>Equivalent</td><td>37,760</td><td>108,486</td></tr>
+<tr><td>Strictly ordered</td><td>15,488</td><td>34,146</td></tr>
+<tr><td>Incomparable</td><td>0</td><td>17,112</td></tr>
+<tr><td>All pairs</td><td>53,248</td><td>159,744</td></tr></table>
+<p>Of the strictly ordered pairs, 8,760 single differences and 25,248 swaps cross between unique and ambiguous. Reading a pair in reverse preserves its eligibility. These are counts of comparisons, with no assigned probabilities.</p>
+<details><summary>What assumptions remain?</summary><p>The four roles and 13 partial groupings come from Sandbox 58. Valid families separate every pair somewhere and include the common refinement and common coarsening of any two descriptions whenever the result is partial. Together and separate extremes are excluded.</p><p>Each evidence set permits every valid family containing it. One side implies the other when all its candidates also fit the other side. All 275 families are considered. Only the family with all 13 descriptions can be uniquely identified using this positive evidence. No history, preferred starting point or law of motion is supplied.</p></details></section>
+<script>
+const [names,V]=[["ABC|D", "ABD|C", "ACD|B", "BCD|A", "AB|CD", "AC|BD", "AD|BC", "AB|C|D", "AC|B|D", "AD|B|C", "BC|A|D", "BD|A|C", "CD|A|B"], [48, 80, 96, 112, 132, 136, 160, 176, 192, 208, 224, 240, 258, 264, 272, 304, 320, 336, 352, 368, 385, 387, 389, 401, 403, 417, 421, 433, 513, 520, 528, 544, 560, 592, 608, 624, 642, 643, 646, 658, 659, 706, 710, 722, 772, 773, 774, 804, 805, 836, 838, 868, 903, 1026, 1028, 1040, 1056, 1072, 1104, 1120, 1136, 1153, 1155, 1161, 1169, 1171, 1217, 1225, 1233, 1281, 1285, 1289, 1313, 1317, 1345, 1353, 1377, 1409, 1411, 1413, 1417, 1425, 1427, 1441, 1445, 1457, 1473, 1481, 1489, 1505, 1521, 1600, 1601, 1602, 1604, 1606, 1608, 1609, 1616, 1632, 1648, 1731, 1747, 1861, 1893, 1991, 2049, 2052, 2064, 2096, 2112, 2128, 2144, 2160, 2178, 2179, 2186, 2194, 2195, 2210, 2218, 2226, 2336, 2337, 2338, 2340, 2341, 2344, 2346, 2352, 2400, 2416, 2467, 2483, 2562, 2566, 2570, 2594, 2602, 2626, 2630, 2658, 2690, 2691, 2694, 2698, 2706, 2707, 2722, 2730, 2738, 2754, 2758, 2770, 2786, 2802, 2854, 2918, 2983, 3080, 3081, 3082, 3112, 3114, 3144, 3145, 3176, 3211, 3369, 3433, 3499, 3658, 3690, 3787, 4097, 4098, 4128, 4144, 4160, 4176, 4192, 4208, 4240, 4241, 4242, 4243, 4244, 4248, 4252, 4272, 4304, 4336, 4356, 4357, 4364, 4372, 4380, 4388, 4389, 4404, 4501, 4533, 4612, 4614, 4620, 4628, 4636, 4676, 4678, 4692, 4758, 4822, 4868, 4869, 4870, 4876, 4884, 4892, 4900, 4901, 4916, 4932, 4934, 4948, 4964, 4980, 5015, 5128, 5129, 5132, 5144, 5148, 5192, 5193, 5208, 5273, 5337, 5389, 5533, 5708, 5724, 5965, 6152, 6154, 6156, 6168, 6172, 6184, 6186, 6200, 6298, 6330, 6444, 6460, 6670, 6814, 6958, 7176, 7177, 7178, 7180, 7192, 7196, 7208, 7210, 7224, 7240, 7241, 7256, 7272, 7288, 7323, 7469, 7758, 8191]], $=id=>document.getElementById(id)
+for(const [id,n] of [['least',13],['most',43]]){
+ let s=''
+ for(let i=0;i<n;i++){
+ let t=i*2*Math.PI/n,u=90+75*Math.cos(t),v=90+75*Math.sin(t)
+ s+='<line x1="90" y1="90" x2="'+u+'" y2="'+v+'" stroke="#395871"/><circle cx="'+u+'" cy="'+v+'" r="4" fill="#80ead4"/>'
+ }
+ $(id).innerHTML=s+'<circle cx="90" cy="90" r="10" fill="#ffd08c"/>'
+}
+let x,y
+const presets=[[15,30,'Four each'],[15,14,'Single difference'],[1,2,'Incomparable'],[31,15,'Equivalent']]
+function evaluate(a,b){
+ let l=0,r=0,c=0
+ for(const f of V){const p=(f&a)===a,q=(f&b)===b;l+=p;r+=q;c+=p&&q}
+ return [l,r,c,l===c&&r===c?'Equivalent':l===c?'Left implies right':r===c?'Right implies left':'Incomparable']
+}
+function setPair(a,b){
+ x=a;y=b;const [l,r,c,mode]=evaluate(a,b)
+ $('presets').innerHTML=presets.map(([u,v,k])=>'<button aria-pressed="'+(x===u&&y===v)+'" onclick="setPair('+u+','+v+')">'+k+'</button>').join('')
+ $('nx').textContent=l;$('ny').textContent=r;$('lx').textContent=x.toString(2).split('1').length-1;$('ly').textContent=y.toString(2).split('1').length-1
+ $('message').innerHTML='<b>'+mode+'</b> · '+c+' shared<br>'+(l-c)+' left only · '+(r-c)+' right only<br>'+((l===1)!=(r===1)?'Opposite sides of the switch.':'Same side of the switch.')
+ $('given').innerHTML=names.map((s,i)=>[x,y].map((g,j)=>'<button aria-label="'+(j?'Right ':'Left ')+s+'" aria-pressed="'+!!(g>>i&1)+'" onclick="setPair('+(j?x:x^(1<<i))+','+(j?y^(1<<i):y)+')">'+s+'</button>').join('')).join('')
+}
+setPair(15,30)
+</script></html>

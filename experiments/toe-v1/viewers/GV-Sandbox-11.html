@@ -1,0 +1,559 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 11 · Can conflict start a clock?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1040px;padding:28px 5% 60px;color:#e8f3fa;background:radial-gradient(ellipse at 70% 12%,#10263a,transparent 45%),#060e19;font:16px/1.52 system-ui}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header,small,h3{font:bold 12px/1.6 monospace;text-transform:uppercase;letter-spacing:1.5px;color:#79dfff}header{border-bottom:1px solid #334655;padding-bottom:15px}h1,h2{font:normal clamp(36px,6vw,64px)/1.08 Georgia;margin:30px 0 15px}h2{font-size:30px;margin-top:6px}p{color:#bccfdd;margin:10px 0 18px}b,strong{color:#ffd494}section,details{border-top:1px solid #314251;padding:24px 0;margin-top:20px}select,button{background:#12283b;color:#e8f3fa;font:inherit;border:1px solid #42607a;border-radius:8px;padding:10px 12px;cursor:pointer;max-width:100%}label{display:block;font-size:14px;color:#a6c6d8}select{display:block;width:100%;margin-top:6px}button:hover,select:hover{border-color:#76daf8}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:#0a1929;border:1px solid #284157;border-radius:15px;padding:18px;min-width:0}.yes{border-color:#56d3ec;background:#0c2838}.off{opacity:.58}svg{width:100%;display:block;margin:auto;max-width:560px}summary{cursor:pointer;color:#8be5ff}pre{font-size:13px;overflow:auto;background:#06101c;padding:14px}#out,#conclusion{border-left:2px solid #ffc172;padding:0 14px;margin:20px 0}#equation{font:18px monospace;color:#86e5fc;padding:18px 0}.card p{margin:4px 0}#cards{margin-top:18px}#cards small{color:#aac3d6}#cards .yes small{color:#7ce5ff}article{padding:22px 0}a{color:#94e1ff}@media(max-width:650px){.grid{grid-template-columns:1fr;gap:12px}.card{padding:14px}header{font-size:10px}body{padding-top:18px}h2{font-size:26px}}
+</style>
+<style>
+body{max-width:1110px;padding:26px 5% 58px}header,.row,.buttons{flex-wrap:wrap}h2{line-height:1.16}h1{max-width:850px}.buttons{display:flex;gap:7px;margin:14px 0}button{font-size:14px;padding:9px 12px}button[aria-pressed=true]{background:#8ae3ff;color:#071623}input{width:100%;accent-color:#82dffc;margin:12px 0}label{font-size:15px}select{font-size:16px}.panel{background:radial-gradient(ellipse at 22% 33%,#13394f,#091827 75%);border:1px solid #27485f;border-radius:16px;padding:20px}.metric{font:28px Georgia;color:#ffcf91}.small{font:14px/1.5 system-ui;color:#b4cede}.grid{align-items:center}.scroll{overflow:auto}td,th{font-size:14px;text-align:right;padding:9px;border-bottom:1px solid #2a4358;font-variant-numeric:tabular-nums}th{color:#82dff4}table{width:100%;border-collapse:collapse;white-space:nowrap}td:first-child,th:first-child{text-align:left}.active{background:#173d4e}summary{padding:7px 0}.mono{font:16px/1.7 monospace;overflow-wrap:anywhere;color:#a1e6ff}#hash{font-size:12px}.card h3{margin:0}.card p{margin:8px 0}.gold{color:#ffc87c}.cyan{color:#76e2ff}.note{border-left:2px solid #ffc776;padding-left:14px;margin:14px 0}.tiny{font:14px monospace;color:#b0cff0}#vectors svg,#bits svg{max-width:330px}.values{display:grid;grid-template-columns:1fr 1fr;gap:12px}.values p{margin:5px 0}.stack{display:flex;height:15px;background:#233a50;overflow:hidden;border-radius:6px}.stack i{height:100%}#trace{font:16px/1.8 monospace;letter-spacing:2px}#torques td,#torques th{text-align:center;padding:9px 5px}#torques td:last-child{color:#ffc875}#torques{white-space:normal}.key{display:flex;flex-wrap:wrap;gap:15px;font-size:14px;margin:8px 0}#hist{margin:20px 0}.case{padding-bottom:8px}.case p{margin-bottom:7px}#outcome{margin:0 0 8px}.stat{font:23px Georgia} @media(max-width:670px){body{padding:15px 4%}header{font-size:10px}h2{font-size:26px}.panel{padding:12px}.buttons{gap:5px}button{font-size:14px;padding:9px}.grid{grid-template-columns:1fr;gap:10px}.metric{font-size:24px}.mono{font-size:14px}#vectors svg,#bits svg{max-height:230px}.values{gap:6px}.values .card{padding:12px}#torques td,#torques th{font-size:13px}}
+</style>
+<header><span>GV &nbsp; / &nbsp; God Variable</span><span>Thought experiment 11</span></header>
+<h1>Can conflict start a clock?</h1>
+<p>Three states each want to point opposite both neighbors. No arrangement meets all three demands. Does that mean they must keep moving?</p>
+<div class=card><small>Result &nbsp; / &nbsp; Zero exchange survives</small><p><b>Every pair can exert a turning effect while every state stays still.</b> At the lowest possible penalty, each state receives two equal and opposite effects. This is a stationary solution with unresolved conflict and no external drive.</p></div>
+<section><small>01 &nbsp; / &nbsp; The continuous test</small><h2>Rotate one state. Watch the balance.</h2>
+<p>Each spoke is a unit vector (A, B), so A² + B² stays at 1. Each pair contributes 1 + cos(angle difference) to the penalty. A perfectly opposed pair costs zero. The three spokes share a center for comparison.</p>
+<div class=panel><div class=grid><div id=vectors></div><div>
+<div class=row><label for=shift>Offset of X from balance</label><b id=angle></b></div>
+<input type=range id=shift min=-180 max=180 step=1 value=0>
+<div class=buttons><button id=zero>Restore 120°</button><button id=mirror>Reflect</button><button id=nudge>Offset 30°</button></div>
+<div class=values><div><small>Total penalty</small><p class=metric id=penalty></p></div><div><small>Largest net torque</small><p class=metric id=max></p></div></div>
+<table id=torques><thead><tr><th>State</th><th>From X</th><th>From Y</th><th>From Z</th><th>Net</th></tr></thead><tbody id=effects></tbody></table>
+</div></div>
+<p id=balance class=note aria-live=polite></p>
+<p class=small>Positive and negative entries represent opposite turning tendencies in normalized units. The table rounds to three decimals. The slider compares arrangements. It does not integrate a motion law or describe how the system got there.</p></div>
+<details open><summary>Why 120° follows from the rules</summary>
+<p>For three unit vectors X, Y and Z, expand the squared length of their sum. The total penalty U is exactly</p>
+<div class=mono>U = 3/2 + ½ ‖X + Y + Z‖².</div>
+<p>The squared length cannot be negative. Its minimum is zero, which requires the three vectors to sum to zero. Since each has length 1, the dot product of each pair must then be −½. Their separation is 120°. Both mirror arrangements work, and the whole pattern can have any orientation.</p>
+<p>For the chosen potential, the torque contribution on state i from j is sin(θᵢ − θⱼ). At the minimum, the two terms on each state are +√3/2 and −√3/2. Their sum is exactly zero. The three pair preferences are still unmet.</p></details>
+<details><summary>What survives from Sandbox 08?</summary>
+<p>The signed pair torques are antisymmetric and sum to zero at every state. They have the same mathematical balance as a circulation on a triangle. That resemblance does not establish movement of material, energy transfer or a ticking clock. With each angular velocity zero, every torque contributes zero mechanical power.</p></details>
+</section>
+<section><small>02 &nbsp; / &nbsp; Does conservation help?</small><h2>The same interaction admits rest and rotation.</h2>
+<p>Keep the original distinction between a turning tendency and k, the signed exchange rate. For a unit vector, A′ = −kB and B′ = kA correspond to an angular velocity k. At the 120° arrangement we can consistently choose k = 0 for each state.</p>
+<div class=grid><div class=card><h3>Rest</h3><p>Set each angular velocity to zero at the minimum. The total energy is 3/2. With no net torque, every state remains fixed. There is no lower penalty available to become motion.</p></div><div class=card><h3>Common rotation</h3><p>Give each state the same starting angular velocity ω. The relative angles remain fixed and the total energy is 3/2 + 3ω²/2. The initial velocity supplies the motion, including its direction.</p></div></div>
+<p>For this comparison only, assume unit rotational inertia and the undriven equations θᵢ″ = −∂U/∂θᵢ. The total E = ½ Σᵢ(θᵢ′)² + U is conserved because differentiating E gives Σᵢ θᵢ′(θᵢ″ + ∂U/∂θᵢ) = 0. Rest and nonzero rotation have different energies. Conservation does not choose the initial energy or specify an evolution law.</p>
+</section>
+<section><small>03 &nbsp; / &nbsp; Timing as a control</small><h2>Same triangle, different outcomes</h2>
+<p>Now each state has only two values, + and −. Each pair requests opposite signs. A gold link costs one point because the request is unmet. A blue link is satisfied.</p>
+<div class=panel>
+<div class=grid><div id=bits></div><div>
+<label>Initial state in X, Y, Z order<select id=start></select></label>
+<label style="margin-top:12px">Update rule<select id=rule><option value=all>Flip all improving sites together</option><option value=one>Flip one improving site</option><option value=hold>Hold every site fixed</option></select></label>
+<div class=buttons><button id=next>Next update</button><button id=reset>Return to start</button></div>
+<div id=outcome class=metric></div><div id=trace></div><p id=explain class=small></p>
+</div></div></div>
+<p>With three plus signs, each site could cut the penalty by flipping alone. If all three flip simultaneously, every sign changes and all three requests remain unmet. With one flip at a time, the first flip finds a minimum. When two sites tie for best improvement we use the first label. A zero improvement never causes a flip.</p>
+<p class=note>When every opposition demand is mandatory, there is no valid configuration. When violations have a cost, a stationary compromise is possible. An impossible set of demands cannot serve as evidence for motion.</p>
+</section>
+<section><small>04 &nbsp; / &nbsp; Exhaustive comparison</small><h2>Do cycles need frustration?</h2>
+<p>Every pair can request equal signs, opposite signs, or have no link. We checked all 59,805 labeled networks with 3–5 sites and all 1,901,448 network and starting-state combinations. A network is frustrated if even its best assignment breaks at least one request.</p>
+<div class=panel><div class=buttons id=filter><button data-n=0>All sizes</button><button data-n=3>3 sites</button><button data-n=4>4 sites</button><button data-n=5>5 sites</button></div>
+<div class=key><span class=cyan>■ Global minimum</span><span style="color:#ab9ae7">■ Higher fixed state</span><span class=gold>■ Repeating cycle</span></div>
+<div id=hist></div>
+<div class=scroll><table><thead><tr><th>Group / update</th><th>Starts</th><th>Minimum</th><th>Higher fixed</th><th>Cycle</th><th>Any increase</th></tr></thead><tbody id=summary></tbody></table></div>
+<p class=small>Each row counts starting states, not distinct orbits. “Any increase” overlaps the outcome columns. The hold rule leaves every starting state stationary by definition.</p></div>
+<p><b>All observed nonconstant cycles repeated after two updates.</b> They appeared in compatible networks too. Strictly improving one site at a time always stops because each step decreases a nonnegative integer. The joint update uses an imposed common step, which supplies timing.</p>
+<p>Some joint updates increase the penalty. Even an unchanged penalty is insufficient to prove physical energy conservation. The discrete rules are algorithmic controls, separate from the conservative continuous comparison.</p>
+<details><summary>All counts and stricter cycle checks</summary>
+<div class=scroll><table><thead><tr><th>Sites / type</th><th>Networks</th><th>Minimizing starts</th><th>Fixed starts</th><th>Level cycles*</th><th>No prior rise*</th></tr></thead><tbody id=details></tbody></table></div>
+<p>* Counts starts reaching a simultaneous-update cycle whose penalty is constant around the cycle. The last column also excludes any earlier rise. Fixed starts have no strictly improving single-site move and include all minima.</p>
+<div class=scroll><table><thead><tr><th>Sites</th><th>Min cost 0</th><th>Cost 1</th><th>Cost 2</th><th>Cost 3</th><th>Cost 4</th></tr></thead><tbody id=lowest></tbody></table></div>
+<p>Frustration was checked by independent sign propagation and exhaustive evaluation of every assignment. Every global minimum was verified to be fixed under both active rules. Disconnected, empty and perfectly compatible networks were included.</p></details></section>
+<section><small>05 &nbsp; / &nbsp; Scope and verification</small><h2>What would it take to rule out rest?</h2>
+<p>A continuous scalar penalty on a nonempty compact state space attains a minimum. For a smooth penalty on a smooth manifold without boundary, every allowed first-order variation vanishes at a minimum. Dynamics driven solely by that gradient allow rest there. This reasoning does not cover every possible law, including laws with additional driving terms.</p>
+<p>The three equal pair preferences and the unit-vector constraint were supplied. The geometry of the compromise was derived. The model cannot establish a cosmic origin, an emergent time variable or a new fundamental interaction.</p>
+<details><summary>Original protocol recorded locally before computation</summary><p class=small>SHA-256 fingerprint of the original plain-text plan</p><div class=mono id=hash>49b5b2779ed83b7d28c480b113b1630ce54dab53869f889f833ea309ca1aa9bb</div><pre id=plan>GV 11 | Can irreconcilable constraints force interaction?
+Local pre-computation plan. No independent registration. No parameter fits,
+discarded starts, noise, forcing, chosen targets or post-hoc selection by outcome.
+Retain GV09/10 k as the signed exchange rate of (A,B), with A^2+B^2 fixed.
+Do not identify k with a bond strength, imbalance, or static response.
+To exclude stillness require a nonempty model and no stationary witness
+without requiring change or choosing nonzero velocity. An impossible model
+does not pass. Distinguish residual stress, response, and change.
+
+A. Exact discrete census. All labeled simple signed graphs of 3,4,5 sites,
+each potential pair absent, requesting equality, or requesting opposition.
+Include disconnected and empty graphs. All +/-1 assignments. Hard test:
+can every request be satisfied? Verify by independent sign propagation.
+Soft test: unit penalty per unsatisfied edge. Count minima, frustrated cases
+(minimum &gt; 0), and absence of strict downhill single-site moves, retaining
+ties and every start. Separate compatible controls from frustrated systems.
+A stationary witness at a global minimum defeats necessity. Bits are a
+logic analogue, not continuous physical amplitudes.
+
+B. Timing controls only. Compare leaving states unchanged, flipping one
+strictly improving site at a time (largest drop, lowest label breaks ties),
+and simultaneously flipping all individually strictly improving sites.
+No tie flips. Track all starts to first repeated state, report fixed global
+minima, fixed higher traps and periods &gt;1 for both active rules. Count starts
+with any increase of penalty and any constant-penalty nontrivial cycles.
+No energy conservation claim for update rules. If increases occur, those
+trajectories cannot count as passive energy descent. Timing is an assumption.
+Check the all-opposite triangle separately, retaining every starting state.
+
+C. Continuous conservative test. Three unit vectors u_i=(A_i,B_i), each
+Q_i=1. All pairs prefer opposition. Use penalty sum(1+u_i dot u_j).
+Derive global minimum via norm of sum. At every minimizer evaluate pair
+angular responses, net response and existence of k_i=0. Check algebra by
+exact arithmetic for both orientations of the symmetric triangle.
+Compare with three exactly opposite pair requirements. Check a stationary
+witness in a closed inertial comparison with kinetic plus penalty energy,
+no explicit driving, and no initial motion required. Dynamics are extra.
+Test whether conservation permits and/or forces common rotation. Do not
+label a constant pair response as material transport or oscillation.
+Explain scope beyond these models for continuous stationary costs on compact
+state spaces. No claims about physical origins. Publish source and results.
+</pre></details>
+<details><summary>Python and complete results</summary><p>Python 3.10 or later. The census uses integers. At the continuous minimum, the code represents each vector as (x, √3 y) using rational x and y. The torque check is exact for both orientations. The interactive drawing uses rounded values.</p><div class=buttons><button id=py>Python</button><button id=js>Results</button><button id=txt>Protocol</button></div><pre id=code>&quot;&quot;&quot;GV 11. Python 3.10+ standard library. Run python GV11.py &gt; GV11.json.&quot;&quot;&quot;
+from collections import Counter
+from itertools import combinations, product
+from fractions import Fraction as F
+import json
+
+def compatible(n, edges):
+    adj=[[] for _ in range(n)]
+    for i,j,s in edges:
+        adj[i].append((j,s));adj[j].append((i,s))
+    color=[0]*n
+    for i in range(n):
+        if color[i]:continue
+        color[i]=1;q=[i]
+        for v in q:
+            for w,s in adj[v]:
+                if color[w] and color[w]!=s*color[v]:return False
+                if not color[w]:
+                    color[w]=s*color[v];q.append(w)
+    return True
+
+def transitions(n,E):
+    seq=[];sync=[]
+    for x,e in enumerate(E):
+        best=x;mask=0
+        for i in range(n):
+            y=x^(1&lt;&lt;i)
+            if E[y]&lt;e:mask|=1&lt;&lt;i
+            if E[y]&lt;E[best]:best=y
+        seq.append(best);sync.append(x^mask)
+        assert (best==x)==(mask==0)
+    return seq,sync
+
+def stats(E,low,rule):
+    vals=[0]*6
+    periods=Counter()
+    for x in range(len(E)):
+        order={};path=[];up=False
+        while x not in order:
+            order[x]=len(path);path.append(x)
+            y=rule[x];up|=E[y]&gt;E[x];x=y
+        cycle=path[order[x]:];periods[len(cycle)]+=1
+        if len(cycle)==1:vals[int(E[x]&gt;low)]+=1
+        else:
+            vals[2]+=1
+            same=all(E[i]==E[x] for i in cycle)
+            vals[4]+=same
+            vals[5]+=same and not up
+        vals[3]+=up
+    return vals,periods
+
+def census(n):
+    pairs=list(combinations(range(n),2))
+    labels=[&#x27;compatible&#x27;,&#x27;frustrated&#x27;]
+    names=[&#x27;minimum&#x27;,&#x27;trap&#x27;,&#x27;cycle&#x27;,&#x27;any_increase&#x27;,&#x27;level_cycle&#x27;,&#x27;level_cycle_no_increase&#x27;]
+    def empty():
+        return dict(graphs=0,starts=0,min_states=0,fixed_states=0,lowest=Counter(),
+                    one=Counter(),all=Counter(),one_periods=Counter(),all_periods=Counter())
+    out={k:empty() for k in labels}
+    signs=[[1-2*(((x&gt;&gt;i)^(x&gt;&gt;j))&amp;1) for i,j in pairs] for x in range(1&lt;&lt;n)]
+    for ss in product((-1,0,1),repeat=len(pairs)):
+        edges=[(i,j,s) for (i,j),s in zip(pairs,ss) if s]
+        E=[sum(s!=0 and s!=v for s,v in zip(ss,row)) for row in signs]
+        low=min(E)
+        assert compatible(n,edges)==(low==0)
+        seq,sync=transitions(n,E)
+        fixed=sum(i==x for i,x in enumerate(seq))
+        assert fixed&gt;=E.count(low)&gt;0
+        assert all(seq[i]==sync[i]==i for i,e in enumerate(E) if e==low)
+        r=out[labels[int(low&gt;0)]]
+        r[&#x27;graphs&#x27;]+=1;r[&#x27;starts&#x27;]+=len(E);r[&#x27;fixed_states&#x27;]+=fixed
+        r[&#x27;min_states&#x27;]+=E.count(low);r[&#x27;lowest&#x27;][low]+=1
+        for key,rule in [(&#x27;one&#x27;,seq),(&#x27;all&#x27;,sync)]:
+            vals,hist=stats(E,low,rule)
+            assert sum(vals[:3])==len(E)
+            if key==&#x27;one&#x27;:assert vals[2]==vals[3]==0
+            r[key].update(dict(zip(names,vals)));r[key+&#x27;_periods&#x27;].update(hist)
+    assert sum(r[&#x27;graphs&#x27;] for r in out.values())==3**len(pairs)
+    return out
+
+def triangle():
+    E=[sum(((x&gt;&gt;i)&amp;1)==((x&gt;&gt;j)&amp;1) for i,j in combinations(range(3),2)) for x in range(8)]
+    a,b=transitions(3,E)
+    assert E.count(1)==6 and E.count(3)==2
+    return dict(cost=E,one=a,all=b,hold=list(range(8)))
+
+def vectors():
+    # Each pair represents (x, sqrt(3)*y), so exact rational coefficients suffice.
+    checks=[]
+    for sign in (-1,1):
+        U=[(F(1),F(0)),(F(-1,2),F(sign,2)),(F(-1,2),F(-sign,2))]
+        dot=lambda u,v:u[0]*v[0]+3*u[1]*v[1]
+        det=lambda u,v:u[0]*v[1]-u[1]*v[0]
+        assert all(dot(u,u)==1 for u in U)
+        assert all(sum(u[k] for u in U)==0 for k in (0,1))
+        cost=sum(1+dot(a,b) for a,b in combinations(U,2))
+        assert cost==F(3,2)
+        # -dU/dtheta_i for this term is sin(theta_i-theta_j).
+        coeff=[[-det(u,v) for v in U] for u in U]
+        assert all(sum(row)==0 for row in coeff)
+        assert all(abs(coeff[i][j])==F(1,2) for i,j in combinations(range(3),2))
+        checks.append(dict(orientation=sign,cost=str(cost),torque_over_sqrt3=[[str(x) for x in row] for row in coeff]))
+    return checks
+if __name__==&#x27;__main__&#x27;:
+    print(json.dumps(dict(census={n:census(n) for n in range(3,6)},triangle=triangle(),
+                          continuous=vectors()),indent=2))
+</pre></details></section>
+<div class=card><small>Open question</small><p>Can the pair forces reveal a preferred order around the triangle without a clock? Reflection reverses their signs and leaves the cost unchanged. Any proposed direction must account for both arrangements.</p></div>
+<script>
+const D={
+  "census": {
+    "3": {
+      "compatible": {
+        "graphs": 23,
+        "starts": 184,
+        "min_states": 64,
+        "fixed_states": 64,
+        "lowest": {
+          "0": 23
+        },
+        "one": {
+          "minimum": 184,
+          "trap": 0,
+          "cycle": 0,
+          "any_increase": 0,
+          "level_cycle": 0,
+          "level_cycle_no_increase": 0
+        },
+        "all": {
+          "minimum": 136,
+          "trap": 0,
+          "cycle": 48,
+          "any_increase": 0,
+          "level_cycle": 48,
+          "level_cycle_no_increase": 48
+        },
+        "one_periods": {
+          "1": 184
+        },
+        "all_periods": {
+          "2": 48,
+          "1": 136
+        }
+      },
+      "frustrated": {
+        "graphs": 4,
+        "starts": 32,
+        "min_states": 24,
+        "fixed_states": 24,
+        "lowest": {
+          "1": 4
+        },
+        "one": {
+          "minimum": 32,
+          "trap": 0,
+          "cycle": 0,
+          "any_increase": 0,
+          "level_cycle": 0,
+          "level_cycle_no_increase": 0
+        },
+        "all": {
+          "minimum": 24,
+          "trap": 0,
+          "cycle": 8,
+          "any_increase": 0,
+          "level_cycle": 8,
+          "level_cycle_no_increase": 8
+        },
+        "one_periods": {
+          "1": 32
+        },
+        "all_periods": {
+          "2": 8,
+          "1": 24
+        }
+      }
+    },
+    "4": {
+      "compatible": {
+        "graphs": 393,
+        "starts": 6288,
+        "min_states": 1024,
+        "fixed_states": 1312,
+        "lowest": {
+          "0": 393
+        },
+        "one": {
+          "minimum": 6000,
+          "trap": 288,
+          "cycle": 0,
+          "any_increase": 0,
+          "level_cycle": 0,
+          "level_cycle_no_increase": 0
+        },
+        "all": {
+          "minimum": 4736,
+          "trap": 288,
+          "cycle": 1264,
+          "any_increase": 192,
+          "level_cycle": 1264,
+          "level_cycle_no_increase": 1072
+        },
+        "one_periods": {
+          "1": 6288
+        },
+        "all_periods": {
+          "2": 1264,
+          "1": 5024
+        }
+      },
+      "frustrated": {
+        "graphs": 336,
+        "starts": 5376,
+        "min_states": 1584,
+        "fixed_states": 1776,
+        "lowest": {
+          "2": 8,
+          "1": 328
+        },
+        "one": {
+          "minimum": 5184,
+          "trap": 192,
+          "cycle": 0,
+          "any_increase": 0,
+          "level_cycle": 0,
+          "level_cycle_no_increase": 0
+        },
+        "all": {
+          "minimum": 3120,
+          "trap": 192,
+          "cycle": 2064,
+          "any_increase": 640,
+          "level_cycle": 2064,
+          "level_cycle_no_increase": 1424
+        },
+        "one_periods": {
+          "1": 5376
+        },
+        "all_periods": {
+          "2": 2064,
+          "1": 3312
+        }
+      }
+    },
+    "5": {
+      "compatible": {
+        "graphs": 13729,
+        "starts": 439328,
+        "min_states": 32768,
+        "fixed_states": 52928,
+        "lowest": {
+          "0": 13729
+        },
+        "one": {
+          "minimum": 396608,
+          "trap": 42720,
+          "cycle": 0,
+          "any_increase": 0,
+          "level_cycle": 0,
+          "level_cycle_no_increase": 0
+        },
+        "all": {
+          "minimum": 324768,
+          "trap": 33600,
+          "cycle": 80960,
+          "any_increase": 29440,
+          "level_cycle": 71360,
+          "level_cycle_no_increase": 51520
+        },
+        "one_periods": {
+          "1": 439328
+        },
+        "all_periods": {
+          "2": 80960,
+          "1": 358368
+        }
+      },
+      "frustrated": {
+        "graphs": 45320,
+        "starts": 1450240,
+        "min_states": 193120,
+        "fixed_states": 275584,
+        "lowest": {
+          "4": 16,
+          "3": 512,
+          "2": 12840,
+          "1": 31952
+        },
+        "one": {
+          "minimum": 1276416,
+          "trap": 173824,
+          "cycle": 0,
+          "any_increase": 0,
+          "level_cycle": 0,
+          "level_cycle_no_increase": 0
+        },
+        "all": {
+          "minimum": 853760,
+          "trap": 107424,
+          "cycle": 489056,
+          "any_increase": 239680,
+          "level_cycle": 412256,
+          "level_cycle_no_increase": 253216
+        },
+        "one_periods": {
+          "1": 1450240
+        },
+        "all_periods": {
+          "2": 489056,
+          "1": 961184
+        }
+      }
+    }
+  },
+  "triangle": {
+    "cost": [
+      3,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3
+    ],
+    "one": [
+      1,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      6
+    ],
+    "all": [
+      7,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      0
+    ],
+    "hold": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "continuous": [
+    {
+      "orientation": -1,
+      "cost": "3/2",
+      "torque_over_sqrt3": [
+        [
+          "0",
+          "1/2",
+          "-1/2"
+        ],
+        [
+          "-1/2",
+          "0",
+          "1/2"
+        ],
+        [
+          "1/2",
+          "-1/2",
+          "0"
+        ]
+      ]
+    },
+    {
+      "orientation": 1,
+      "cost": "3/2",
+      "torque_over_sqrt3": [
+        [
+          "0",
+          "-1/2",
+          "1/2"
+        ],
+        [
+          "1/2",
+          "0",
+          "-1/2"
+        ],
+        [
+          "-1/2",
+          "1/2",
+          "0"
+        ]
+      ]
+    }
+  ]
+},$=id=>document.getElementById(id),arr=n=>Array.from({length:n},(_,i)=>i),pi=Math.PI,cyan='#78ddff',gold='#ffcb81',white='#e6f6ff';
+const svg=(w,h,desc)=>'<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+desc+'">';
+const label=(x,y,t,c=white,s=16)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+s+'" fill="'+c+'">'+t+'</text>';
+const line=(x,y,a,b,c,w=2)=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+const circle=(x,y,r,c,stroke=cyan)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="2"/>';
+const tr=r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>',fmt=x=>x.toLocaleString('en-US'),fix=x=>(Math.abs(x)<1e-10?0:x).toFixed(3);
+let orient=1,step=0,num=0;
+function vector(){
+ const a=+$('shift').value,angles=[a,120,-120].map(v=>v*orient),theta=angles.map(v=>v*pi/180);
+ let U=0,max=0,s=svg(340,340,'Three unit vectors on a common circle')+circle(170,170,116,'none','#497594'),h='';
+ theta.forEach((v,i)=>{
+  let c=i===0?gold:cyan,x=Math.sin(v),y=-Math.cos(v);
+  s+=line(170,170,170+116*x,170+116*y,c,3)+'<path d="M0 -116 l-7 16 h14 Z" fill="'+c+'" transform="translate(170 170) rotate('+angles[i]+')"/>';
+  let r=i?137:157;s+=label(170+r*x,176+r*y,'XYZ'[i],c,17);
+  let ts=theta.map(w=>Math.sin(v-w)),net=ts.reduce((a,b)=>a+b,0);
+  max=Math.max(max,Math.abs(net));h+=tr(['XYZ'[i],...ts.map((t,j)=>i===j?'—':fix(t)),fix(net)]);
+  for(let j=0;j<i;j++)U+=1+Math.cos(v-theta[j])
+ });
+ $('vectors').innerHTML=s+circle(170,170,4,white,white)+'</svg>';$('angle').textContent=a+'°';$('penalty').textContent=fix(U);$('max').textContent=fix(max);$('effects').innerHTML=h;
+ $('balance').textContent=a===0?'Every pair exerts a torque, yet all three net torques vanish. Reflection reverses the pair contributions and preserves rest.':'The forces no longer all cancel. The offset is supplied by the slider. Whether and how the states respond depends on an extra law.'
+}
+$('shift').oninput=vector;$('zero').onclick=()=>{$('shift').value=0;vector()};$('mirror').onclick=()=>{orient*=-1;vector()};$('nudge').onclick=()=>{$('shift').value=30;vector()};
+const sign=(x,i)=>x>>i&1?'−':'+',word=x=>arr(3).map(i=>sign(x,i)).join('');
+$('start').innerHTML=arr(8).map(i=>'<option value="'+i+'">'+word(i)+'</option>').join('');
+function bits(){
+ const rule=$('rule').value,start=+$('start').value,map=D.triangle[rule],states=[start];
+ for(let j=0;j<Math.max(4,step);j++)states.push(map[states[j]]);
+ let x=states[step],p=[[155,47],[53,214],[257,214]],s=svg(310,265,'Triangle with three opposing preferences');
+ p.forEach(([a,b],i)=>{let j=(i+1)%3;s+=line(a,b,...p[j],sign(x,i)===sign(x,j)?gold:cyan,5)});
+ p.forEach(([a,b],i)=>{s+=circle(a,b,30,'#092032',white)+label(a,b+10,sign(x,i),white,34)+label(a+(i===0?0:i===1?-40:40),b+(i===0?-34:5),'XYZ'[i],cyan,14)});
+ $('bits').innerHTML=s+'</svg>';$('outcome').textContent='Step '+step+' · Cost '+D.triangle.cost[x];$('trace').textContent=states.slice(0,step+1).map(word).join('  /  ');
+ $('explain').textContent=rule==='hold'?'No updates are allowed.':map[start]===start?'Already at a minimum. No individual flip improves the penalty.':map[map[start]]===start?'The same two configurations repeat. Each simultaneous flip keeps all three links unsatisfied.':'One flip suffices. The resulting configuration has one unmet request and no strictly improving move.';
+ $('next').disabled=step===6
+}
+$('reset').onclick=$('start').onchange=$('rule').onchange=()=>{step=0;bits()};$('next').onclick=()=>{step=Math.min(step+1,6);bits()};
+const groups=['frustrated','compatible'],sizes=[3,4,5];
+function compare(){
+ let h='',rows='';
+ for(let group of groups)for(let law of ['one','all']){
+ let list=(num?[num]:sizes).map(n=>D.census[n][group]),total=list.reduce((s,x)=>s+x.starts,0),name=(group==='frustrated'?'Frustrated':'Compatible')+' · '+(law==='one'?'one at a time':'simultaneous');
+ let v=['minimum','trap','cycle','any_increase'].map(k=>list.reduce((sum,x)=>sum+x[law][k],0));
+ h+='<div class="case"><p class="row"><span>'+name+'</span><b>'+(100*v[2]/total).toFixed(2)+'% cycle</b></p><div class="stack">'+v.slice(0,3).map((x,i)=>'<i style="width:'+100*x/total+'%;background:'+[cyan,'#ab9ae7',gold][i]+'"></i>').join('')+'</div></div>';
+ rows+=tr([name,...[total,...v].map(fmt)])
+ }
+ $('hist').innerHTML=h;$('summary').innerHTML=rows;
+ for(let b of $('filter').querySelectorAll('button'))b.setAttribute('aria-pressed',+b.dataset.n===num)
+}
+$('filter').onclick=e=>{if(e.target.dataset.n!==undefined){num=+e.target.dataset.n;compare()}};
+$('details').innerHTML=sizes.flatMap(n=>groups.map(g=>{const r=D.census[n][g];return tr([n+' · '+g,...[r.graphs,r.min_states,r.fixed_states,r.all.level_cycle,r.all.level_cycle_no_increase].map(fmt)])})).join('');
+$('lowest').innerHTML=sizes.map(n=>tr([n,...arr(5).map(k=>fmt(groups.reduce((s,g)=>s+(D.census[n][g].lowest[k]||0),0)))])).join('');
+function dl(name,s){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/plain'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('py').onclick=()=>dl('GV11.py',$('code').textContent);$('txt').onclick=()=>dl('GV11-plan.txt',$('plan').textContent);$('js').onclick=()=>dl('GV11.json',JSON.stringify(D,null,2));vector();bits();compare()
+</script></html>

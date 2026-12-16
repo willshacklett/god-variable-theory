@@ -1,0 +1,50 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 27 · Can every reading vanish?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:700px;padding:25px 15px 55px;background:#081522;color:#e4eff8;font:17px/1.5 system-ui}header,b,td:first-child{color:#6be6ce}header{letter-spacing:3px;font-size:13px}h1{font-size:clamp(34px,7vw,51px);line-height:1.08;margin:.48em 0}section{background:#12283b;padding:14px;border-radius:18px}button{background:#213d54;color:white;border:1px solid #4e748f;font:inherit;padding:9px 12px;border-radius:9px;cursor:pointer;margin:3px}button[aria-pressed=true]{background:#6be6ce;color:#081522}svg{display:block;width:100%;max-width:410px;margin:auto}small{color:#bed3e2}strong{color:#ffc574}table{width:100%;border-collapse:collapse}td{padding:10px 4px;border-bottom:1px solid #37556b}h2{line-height:1.2}p{margin:13px 0}summary{cursor:pointer}#total{font-size:20px;font-weight:650}#buttons{text-align:center}#buttons button{min-width:50px}details{margin:18px 0}
+</style>
+<header>GOD VARIABLE / SANDBOX 27</header>
+<h1>Zero total. Can every site be blank?</h1>
+<p>Try four sites on a ring. AB asks for different labels. The other three links ask for matching labels. Each site can take a plus or minus label. No label assignment gets priority.</p>
+<section>
+<div id="modes"><button onclick="reset(0)">Twist</button><button onclick="reset(1)">No twist</button><button onclick="reset(2)">Allow neutral</button></div>
+<svg id="plot" viewBox="0 0 360 313" role="img" aria-label="Four site readings"></svg>
+<small>The small sign is the input label. The large number is the site reading. Each link shows its mismatch score. The dashed link asks for different labels.</small>
+<p id="hint">Change any input label.</p><div id="buttons"></div>
+<div aria-live="polite"><p id="total"></p><p id="count"></p></div>
+</section>
+<h2>Why the twist matters</h2>
+<p>With binary labels, either one or three links miss their request. The two sites touching the exceptional link read one sign and the other two read the opposite sign. Changing the labels can move the signs around. It cannot make them vanish.</p>
+<p>Choose <b>Allow neutral</b>. Now all four labels can be zero. Every link scores ½ and the site readings all vanish. The twist remains.</p>
+<details><summary>How to calculate the readings</summary>
+<p>For labels u and v, the score is (1 − suv)/2, with s = +1 for a same-label request and −1 for a different-label request. At each site average the scores of its two incident links to get q. Its reading is the sum of q minus each neighbor’s q. Every difference cancels with its reverse across the network. That guarantees a zero total by construction.</p>
+<p>Example: a single mismatch on AB gives q = (½, ½, 0, 0) and readings (+½, +½, −½, −½). These numbers use the chosen score units. They are not a predicted physical magnitude.</p></details>
+<h2>All 59,809 signed patterns</h2>
+<table><tr><td>0</td><td>Require nonzero readings under the original equations</td></tr><tr><td>36,080</td><td>Require both signs when comparing adjacent links with binary labels</td></tr><tr><td>35,408</td><td>Require both signs when comparing neighboring sites with binary labels</td></tr><tr><td>0</td><td>Require both signs when every label may be neutral</td></tr></table>
+<p>The link and site counts overlap. For 672 patterns the site averages hide differences that remain visible on the links. The test considers all labeled graphs with one to five sites, including disconnected graphs. Counts are not probabilities.</p>
+<p><b>Limit.</b> This model assumes sites, links, a distinction between two labels and a rule for reading differences. It does not explain why that distinction exists. There is no clock, choice of a preferred assignment, or transition.</p>
+<script>
+const el=id=>document.getElementById(id),names='ABCD',coords=[[70,52],[290,52],[290,261],[70,261]];
+let mode=0,labels=[];
+function solve(y,t){
+const m=y.map((u,i)=>(1-(i===0&&t!==1?-1:1)*u*y[(i+1)%4])/2);
+const q=m.map((v,i)=>(v+m[(i+3)%4])/2);
+return {m,x:q.map((v,i)=>2*v-q[(i+1)%4]-q[(i+3)%4])}}
+function fmt(v){return (v<0?'−':v>0?'+':'')+(['0','¼','½','¾','1','1¼','1½','1¾','2'][Math.abs(v)*4])}
+function reset(t){mode=t;labels=Array(4).fill(t===2?0:1);draw()}
+function flip(i){labels[i]=mode===2?({0:1,1:-1,'-1':0})[labels[i]]:-labels[i];draw()}
+function draw(){
+document.querySelectorAll('#modes button').forEach((e,i)=>e.setAttribute('aria-pressed',mode===i));
+let {m,x}=solve(labels,mode),html='';
+for(let i=0;i<4;i++){
+let [a,b]=coords[i],[c,d]=coords[(i+1)%4],neg=i===0&&mode!==1;
+html+='<path d="M'+a+' '+b+'L'+c+' '+d+'" stroke="'+(neg?'#ffc574':'#87abc3')+'" stroke-width="3" stroke-dasharray="'+(neg?'7 6':'none')+'"/><g transform="translate('+(a+c)/2+','+(b+d)/2+')"><circle r="18" fill="#12283b"/><text fill="white" font-size="17" y="6" text-anchor="middle">'+(m[i]===.5?'½':m[i])+'</text></g>'}
+coords.forEach(([a,b],i)=>{html+='<g transform="translate('+a+','+b+')"><circle r="45" fill="#203e55"/><g text-anchor="middle"><text y="-11" font-size="16" fill="white">'+names[i]+' · '+(labels[i]===1?'+':labels[i]?'−':'0')+'</text><text y="21" font-size="26" fill="'+(x[i]<0?'#ffc574':x[i]?'#6be6ce':'white')+'">'+fmt(x[i])+'</text></g></g>'});
+el('plot').innerHTML=html;el('plot').setAttribute('aria-label','Site readings A through D: '+x.join(', '));
+el('buttons').innerHTML=labels.map((v,i)=>'<button onclick="flip('+i+')" aria-label="Change label at '+names[i]+'">'+names[i]+'</button>').join('');
+let k=mode===2?3:2,blank=0;
+for(let j=0;j<k**4;j++){let y=labels.map((_,i)=>[1,-1,0][Math.floor(j/k**i)%k]);if(!solve(y,mode).x.some(Boolean))blank++}
+el('total').textContent='Sum = '+x.reduce((a,b)=>a+b,0)+' · '+x.filter(Boolean).length+' nonzero sites';
+el('count').textContent=blank+' of '+k**4+' label assignments give four zero readings.';
+el('hint').textContent=mode===2?'Cycle each label through 0, + and −.':'Tap a site letter to change its label.'}
+reset(0)
+</script></html>

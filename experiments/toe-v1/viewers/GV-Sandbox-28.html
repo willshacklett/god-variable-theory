@@ -1,0 +1,60 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 28 · Can one exist alone?</title>
+<style>
+*{box-sizing:border-box}body{max-width:730px;margin:auto;padding:25px 15px 55px;background:#091522;color:#e8eff7;font:17px/1.53 system-ui}header,b,td:first-child{color:#68e5cf}header{letter-spacing:3px;font-size:13px}h1{font-size:clamp(34px,7vw,54px);line-height:1.04;margin:.5em 0}section{background:#11283a;padding:15px;border-radius:18px}button{background:#203a50;border:1px solid #57738b;color:white;border-radius:9px;font:inherit;padding:8px 11px;margin:3px;cursor:pointer}button[aria-pressed=true]{background:#68e5cf;color:#071624}small,summary{color:#c3d4e3}summary{cursor:pointer}strong{color:#ffc472}table{width:100%;border-collapse:collapse}td{padding:9px 4px;border-bottom:1px solid #365169}h2{line-height:1.15}p{margin:13px 0}#bits{display:grid;grid-template-columns:repeat(4,1fr)}#bits button{font:16px monospace;padding:10px 0}svg{max-width:390px;width:100%;display:block;margin:auto}#result{font-size:20px}details{margin-top:16px}
+</style>
+<header>THE GOD VARIABLE / SANDBOX 28</header>
+<h1>Can one exist alone?</h1>
+<p>A single object satisfies “something exists.” It has no second object to compare itself with. What would a rule have to add to change that?</p>
+<section>
+<div id="modes"></div>
+<svg id="plot" viewBox="0 0 360 185" role="img" aria-label="Example relation"></svg>
+<small>Arrows mark relationships. A loop means an object relates to itself. Matching colors indicate interchangeable objects in the example.</small>
+<div aria-live="polite"><p id="result"></p><p id="story"></p></div>
+<details><summary>Try any of 65,536 local rules</summary>
+<p>Require at least one object. For each x, some y must pass the rule. The same object can serve as both. Each button permits one pattern. Its four bits answer these questions, in order.</p>
+<ol><li>Does x relate to itself?</li><li>Does x relate to y?</li><li>Does y relate to x?</li><li>Does y relate to itself?</li></ol>
+<p>1 means yes. Teal buttons are permitted. A singleton can only produce 0000 or 1111.</p>
+<div id="bits"></div><button onclick="pick(0)">Clear rule</button><button onclick="pick(65535)">Allow all</button>
+<small id="code"></small></details>
+</section>
+<h2>How much does the rule add?</h2>
+<table><tr><td>49,152</td><td>Allow one object.</td></tr><tr><td>16,128</td><td>Require multiple objects but allow a fully interchangeable example.</td></tr><tr><td>225</td><td>Require different roles. Some object must relate to itself and another must not.</td></tr><tr><td>31</td><td>Have no nonempty solution.</td></tr></table>
+<p>This tests one specific family of rules. The counts are not probabilities. The smallest example demonstrates what is possible. No process selects the smallest structure.</p>
+<h2>Back to the twisted square</h2>
+<p>In Sandbox 27, a square with one reversed link forced nonzero site readings under binary labels. With link signs fixed, the ends of that reversed link form one role and the opposite two sites form another. If the sign conventions at sites are freely reversible, the exceptional link can move anywhere on the square and all four sites share one structural role.</p>
+<p>That symmetry concerns the network before a particular label assignment. The input still contains a binary choice. No clock, physical state change or observer has been derived.</p>
+<script>
+const el=id=>document.getElementById(id),rev=t=>parseInt(t.toString(2).padStart(4,'0').split('').reverse().join(''),2);
+function mask(f){let r=0;for(let t=0;t<16;t++)if(f(t))r|=1<<t;return r}
+const presets=[['Empty',-1],['Existence',65535],['Requires a link',mask(t=>t&4)],['No self-links + outgoing',mask(t=>(t&8)===0&&(t&4))],['One-way cycle',1<<4],['Different roles',mask(t=>(t>>3)!==(t&1))]];
+let cur;
+function model(r){
+if(r<0)return [0,[],false];
+let a=Array.from({length:16},(_,i)=>i).filter(i=>r>>i&1),same=a.filter(t=>t>>3===(t&1)),has=t=>a.includes(rev(t));
+if(a.includes(0)||a.includes(15))return [1,[a.includes(0)?0:15],true];
+let pair=same.find(has)??a.find(has);
+if(pair!==undefined)return [2,[pair,rev(pair)],!!same.length];
+if(same.length)return [3,Array(3).fill(same[0]),true];
+let u=a.find(t=>t<8),v=a.find(t=>t>=8);
+if(u!==undefined&&v!==undefined)return [4,[u,v,u,v],false];
+return [0,[],false]}
+function graph(n,t){
+let A=Array.from({length:n},()=>Array(n).fill(0));for(let i=0;i<n;i++){let j=(i+1)%n;A[i][i]=t[i]>>3;A[i][j]=t[i]>>2&1;A[j][i]=t[i]>>1&1}return A}
+function pick(r){
+cur=r;let [n,t,sym]=model(r),A=graph(n,t),p=[[],[[180,106]],[[86,106],[274,106]],[[180,58],[73,151],[287,151]],[[81,57],[279,57],[279,153],[81,153]]][n];
+let svg='<defs><marker id="head" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#b7cadd"/></marker></defs>';
+if(!n)svg+='<text x="180" y="100" fill="#c3d4e3" text-anchor="middle">'+(r<0?'No objects':'No solution')+'</text>';
+for(let i=0;i<n;i++){let [x,y]=p[i];for(let j=0;j<n;j++)if(A[i][j]){
+let [u,v]=p[j],d=Math.hypot(u-x,v-y),dx=(u-x)/d,dy=(v-y)/d,h=A[j][i]?6:0;
+let path=i===j?'M'+(x-13)+' '+(y-16)+'c-35 -43 61 -43 26 0':'M'+(x+23*dx-h*dy)+' '+(y+23*dy+h*dx)+'L'+(u-25*dx-h*dy)+' '+(v-25*dy+h*dx);
+svg+='<path d="'+path+'" fill="none" stroke="#b7cadd" stroke-width="2.5" marker-end="url(#head)"/>'}}
+p.forEach(([x,y],i)=>svg+='<circle cx="'+x+'" cy="'+y+'" r="20" fill="'+(A[i][i]&&A.some((row,j)=>!row[j])?'#ffc472':'#68e5cf')+'"/>');
+el('plot').innerHTML=svg;
+el('result').textContent=r<0?'Empty control':!n?'Inconsistent with existence':n===1?'One object is enough':'At least '+n+' objects required';
+el('story').textContent=r<0?'A rule about every object can hold vacuously here. Requiring existence rules out this case.':!n?'No nonempty structure can satisfy this rule.':n===1?(A[0][0]?'The object can serve as its own partner.':'A single object with no links works.'):sym?'All objects can share one role. A symmetry can take any object to any other.':'Two roles are unavoidable. Objects with a loop and objects without one cannot be interchanged.';
+el('modes').innerHTML=presets.map(([name,k])=>'<button aria-pressed="'+(k===r)+'" onclick="pick('+k+')">'+name+'</button>').join('');
+el('bits').innerHTML=Array.from({length:16},(_,t)=>'<button aria-pressed="'+(r>=0&&!!(r>>t&1))+'" onclick="pick(Math.max(0,cur)^'+(1<<t)+')">'+t.toString(2).padStart(4,'0')+'</button>').join('');
+el('code').textContent=r<0?'Control outside the rule family':'Rule '+r;
+el('plot').setAttribute('aria-label',el('result').textContent+'. '+el('story').textContent)}
+pick(65535)
+</script></html>

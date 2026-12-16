@@ -1,0 +1,60 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 46 · Who sees the empty record?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:840px;background:#081521;color:#ebf5ff;font:16px/1.55 system-ui;padding:4vw}h1{font-size:clamp(34px,6vw,55px);line-height:1.07;letter-spacing:-.045em;margin:.4em 0}p{color:#bfd3e1}small,b,summary{color:#78ead3}small{letter-spacing:.13em;font-weight:bold}section{background:#102638;border:1px solid #2c4961;padding:clamp(12px,3vw,22px);border-radius:18px;margin:22px 0}button{background:#1a354b;border:1px solid #55758b;border-radius:8px;color:inherit;font:inherit;font-size:14px;cursor:pointer;margin:3px;padding:8px}button[aria-pressed=true]{color:#061723;background:#78ead3}button:hover{border-color:white}#diagram{background:#081723;border-radius:12px;margin:15px 0}svg{display:block;width:100%}svg text{text-anchor:middle;font-family:system-ui}#grid{display:grid;gap:3px;max-width:310px;align-items:center;text-align:center;margin:auto}#grid button{margin:0}#status{color:#ffce89}table{border-collapse:collapse;width:100%}td,th{text-align:right;border-bottom:1px solid #38536b;padding:8px 0}th:first-child,td:first-child{text-align:left}summary{cursor:pointer}code{color:#ffce89}h2{font-size:22px}
+</style>
+<small>THE GOD VARIABLE &nbsp; / &nbsp; SANDBOX 46</small><h1>Who sees the empty record?</h1>
+<p>Zero records, a record with zero links, and a record pointing to that empty record are three different structures. Try each one. The choices are separate examples with no assumed transition between them.</p>
+<section><small>01 &nbsp; / &nbsp; CHOOSE A STRUCTURE</small>
+<div id="modes"></div><div id="diagram"></div>
+<p id="status" aria-live="polite"></p><p id="details"></p>
+<details open><summary>Edit the references</summary><p>Each row points to the columns marked 1. A diagonal 1 is a direct self-reference. The letters are display labels only.</p><div id="grid"></div></details>
+<p>Mint marks an empty record. Gold marks a record listing exactly all empty records, called a catalog here. Blue marks other records. An arrow means “refers to.”</p>
+</section>
+<small>02 &nbsp; / &nbsp; THE DECISIVE TEST</small>
+<h2>Can the diagram say it has no records?</h2>
+<p>When the diagram is empty, the statement “there are no records” is true. The words you just read live on this page. No element of the empty diagram carries them. The page supplies the representation.</p>
+<p>Try the self-loop example. One record pointing to itself has content. To treat the loop as a label meaning “empty” would require an extra decoding convention.</p>
+<section><small>03 &nbsp; / &nbsp; A CONDITIONAL RESULT</small><h2>A rule with no named records</h2>
+<p>Require a link from x to y exactly when x has an outgoing link and y has none. The condition is circular, but can be checked all at once.</p>
+<p id="rule"></p><button onclick="choose(0)">No records</button><button onclick="choose(2)">Two records</button><button onclick="choose(5)">Two empty targets</button>
+<p>If a single link exists, every record with links must list exactly the empty records. With no links, the equation still holds. The rule never supplies that first link.</p></section>
+<small>04 &nbsp; / &nbsp; CENSUS</small><h2>All directed graphs through four positions</h2>
+<table><tr><th>Records</th><th>Graphs</th><th>Catalog present</th><th>Cycle reaches<br>catalog</th></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>2</td><td>0</td><td>0</td></tr><tr><td>2</td><td>16</td><td>2</td><td>0</td></tr><tr><td>3</td><td>512</td><td>42</td><td>12</td></tr><tr><td>4</td><td>65,536</td><td>2,702</td><td>1,608</td></tr></table>
+<p>A path from a cycle to a record establishes structural access only. The model assigns no awareness, agency, memory or time to any position.</p>
+<script>
+const $=x=>document.getElementById(x),examples=[['No records',0,0],['Empty record',1,0],['Record of emptiness',2,4],['Self-loop',1,1],['Self-reference plus catalog',3,8+128+256],['Two empty targets',3,192],['Four records',4,16+512+4096+16384]]
+let n=0,m=0
+const label=i=>'ABCD'[i]
+function choose(i){n=examples[i][1];m=examples[i][2];draw()}
+function inspect(n,m){
+ let I=Array.from({length:n},(_,i)=>i),rows=I.map(i=>m>>(n*i)&((1<<n)-1)),e=I.reduce((z,i)=>z+(!rows[i]<<i),0)
+ let E=I.filter(i=>!rows[i]),C=I.filter(i=>rows[i]===e),valid=rows.every(r=>!r||r===e),R=rows.slice()
+ for(let j of I)for(let i of I)if(R[i]>>j&1)R[i]|=R[j]
+ let loops=I.filter(i=>R[i]>>i&1),access=loops.some(i=>C.some(j=>R[i]>>j&1))
+ return {I,rows,E,C,valid,loops,access}
+}
+function draw(){
+ const {I,rows,E,C,valid,loops,access}=inspect(n,m)
+ $('modes').innerHTML=examples.map(([t,k,v],i)=>'<button aria-pressed="'+(k===n&&m===v)+'" onclick="choose('+i+')">'+t+'</button>').join('')
+ let pos=[[],[[240,125]],[[120,125],[360,125]],[[80,150],[240,150],[400,150]],[[100,90],[380,90],[380,230],[100,230]]][n]
+ let z='<svg viewBox="0 0 480 '+(n===4?290:230)+'" role="img" aria-label="Reference graph"><defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#bdd5ea"/></marker></defs>'
+ if(!n)z+='<text x="240" y="120" fill="#bed5ec" font-size="21">No positions or links</text>'
+ for(let i of I){
+ let [x,y]=pos[i]
+ for(let j of I)if(rows[i]>>j&1){
+ let [u,v]=pos[j],d=Math.hypot(x-u,y-v),a=(u-x)/d,b=(v-y)/d,t=rows[j]>>i&1?7:0
+ let path=i===j?'M'+(x-17)+' '+(y-21)+' c-52 -73 86 -73 34 0':'M'+(x+27*a-t*b)+' '+(y+27*b+t*a)+' L'+(u-30*a-t*b)+' '+(v-30*b+t*a)
+ z+='<path d="'+path+'" stroke="#bdd5ea" stroke-width="2.5" fill="none" marker-end="url(#tip)"/>'
+ }}
+ for(let i of I){let [x,y]=pos[i];z+='<circle cx="'+x+'" cy="'+y+'" r="26" fill="'+(E.includes(i)?'#78ead3':C.includes(i)?'#ffce89':'#9cc9ff')+'"/><text x="'+x+'" y="'+(y+8)+'" font-size="23" fill="#081521">'+label(i)+'</text>'}
+ $('diagram').innerHTML=z+'</svg>'
+ const who=L=>L.map(label).join(', ')||'none'
+ $('status').textContent='Empty records — '+who(E)+' · Catalogs — '+who(C)
+ $('details').textContent=!n?'No internal record can carry a description.':access?'A cycle reaches a catalog. The catalog itself lies outside the cycle.':loops.length?'A cycle exists through '+who(loops)+'. No cycle reaches a catalog.':C.length?'The contents distinguish the catalog from the empty records. No cycle is needed.':'No record lists exactly all empty records.'
+ $('grid').style.gridTemplateColumns='25px repeat('+Math.max(n,1)+',1fr)'
+ $('grid').innerHTML=n?'<span>↘</span>'+I.map(i=>'<span>'+label(i)+'</span>').join('')+I.map(i=>'<span>'+label(i)+'</span>'+I.map(j=>'<button aria-pressed="'+!!(rows[i]>>j&1)+'" aria-label="'+label(i)+' refers to '+label(j)+'" onclick="m^='+(1<<(i*n+j))+';draw()">'+(rows[i]>>j&1)+'</button>').join('')).join(''):'No cells'
+ $('rule').textContent=valid?(m?'The current structure satisfies the rule and contains a catalog.':'The current structure satisfies the rule without any link.'):'The current structure fails the rule.'
+}
+choose(4)
+</script></html>

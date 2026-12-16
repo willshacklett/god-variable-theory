@@ -1,0 +1,76 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV • The timeless source</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1040px;padding:28px 5% 60px;color:#e8f3fa;background:radial-gradient(ellipse at 70% 12%,#10263a,transparent 45%),#060e19;font:16px/1.52 system-ui}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header,small,h3{font:bold 12px/1.6 monospace;text-transform:uppercase;letter-spacing:1.5px;color:#79dfff}header{border-bottom:1px solid #334655;padding-bottom:15px}h1,h2{font:normal clamp(36px,6vw,64px)/1.08 Georgia;margin:30px 0 15px}h2{font-size:30px;margin-top:6px}p{color:#bccfdd;margin:10px 0 18px}b,strong{color:#ffd494}section,details{border-top:1px solid #314251;padding:24px 0;margin-top:20px}select,button{background:#12283b;color:#e8f3fa;font:inherit;border:1px solid #42607a;border-radius:8px;padding:10px 12px;cursor:pointer;max-width:100%}label{display:block;font-size:14px;color:#a6c6d8}select{display:block;width:100%;margin-top:6px}button:hover,select:hover{border-color:#76daf8}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:#0a1929;border:1px solid #284157;border-radius:15px;padding:18px;min-width:0}.yes{border-color:#56d3ec;background:#0c2838}.off{opacity:.58}svg{width:100%;display:block;margin:auto;max-width:560px}summary{cursor:pointer;color:#8be5ff}pre{font-size:13px;overflow:auto;background:#06101c;padding:14px}#out,#conclusion{border-left:2px solid #ffc172;padding:0 14px;margin:20px 0}#equation{font:18px monospace;color:#86e5fc;padding:18px 0}.card p{margin:4px 0}#cards{margin-top:18px}#cards small{color:#aac3d6}#cards .yes small{color:#7ce5ff}article{padding:22px 0}a{color:#94e1ff}@media(max-width:650px){.grid{grid-template-columns:1fr;gap:12px}.card{padding:14px}header{font-size:10px}body{padding-top:18px}h2{font-size:26px}}
+</style>
+<header><span>GV &nbsp; / &nbsp; God Variable</span><span>Thought experiment 01</span></header>
+<h1>The timeless source</h1>
+<p>Could time have a beginning even if the source never began? Try changing the assumptions below. Each diagram represents a complete possibility. Changing the settings compares different worlds.</p>
+<section><small>01 &nbsp; / &nbsp; Existence</small><h2>What does the source connect to?</h2>
+<p>Assume one source, GV. Let <b>C</b> mean that GV relates to itself in the required way. Let <b>M</b> mean that a universe with at least one moment exists. In this model, the constraint is satisfied exactly when C is true.</p>
+<div class=grid><div><label>Rule for the connection<select id=rule><option value=mutual>Mutual dependence</option><option value=intrinsic>Connection is inherent to GV</option><option value=inverted>Invert the connection rule</option></select></label><div id=equation></div><div id=out aria-live=polite></div></div>
+<div class=card><svg viewBox="0 0 360 210" role=img aria-label="A loop represents GV relating to itself. A dotted line represents logical dependence.">
+<defs><radialGradient id=halo><stop stop-color="#22c9ff" stop-opacity=".4"/><stop offset="1" stop-color="#22c9ff" stop-opacity="0"/></radialGradient></defs>
+<circle cx="85" cy="112" r="85" fill="url(#halo)"/><g stroke="#6adeff" fill="none" stroke-width="2"><circle cx="85" cy="112" r="41"/><path d="M55 83 C-5 0 175 0 115 83 l-1 -13 m1 13 l12 -5"/></g>
+<g text-anchor="middle" fill="#e4f7ff"><text x="85" y="121" font-size="29" font-family="Georgia">GV</text><text x="85" y="19" font-size="13">C</text>
+<path d="M130 112 H232" stroke="#ffce86" stroke-dasharray="3 5"/><text x="181" y="102" font-size="12">implies</text><ellipse cx="289" cy="112" rx="50" ry="39" fill="none" stroke="#ffce86"/><text x="289" y="120" font-size="24">M</text><text x="85" y="184" font-size="14">One source</text><text x="289" y="184" font-size="14">Universe</text></g></svg><small>Logical relation · no elapsed time</small></div></div>
+<div id=cards class=grid></div><p>Only two candidates can satisfy M = C. The other two combinations fail that condition immediately. An absent universe still leaves the assumed source.</p></section>
+<section><small>02 &nbsp; / &nbsp; Order</small><h2>Does a universe need a first moment?</h2>
+<p id=scope></p><div class=grid><label>Number of labeled moments<select id=n><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option></select></label><label>Rule for predecessors<select id=order><option value=both>Allow open chains and loops</option><option value=chain>Forbid closed loops</option><option value=loop>Require a predecessor for every moment</option></select></label></div>
+<div id=graphs class=grid style="margin-top:20px"></div><div id=conclusion aria-live=polite></div>
+<details><summary>How the finite test works</summary><p>Each moment has either one predecessor or none. We reject self-predecessors, branching and disconnected sets. Arrows mean “next.” Each remaining arrangement is a single chain or a single cycle. A cycle represents a successor relation, not a strict time order. The source is never a moment in either diagram.</p><p>Relabeling n moments gives n! chains. Each cycle has n equivalent choices of starting label, giving (n−1)! cycles. Counts check the enumeration and carry no probability weight. Labels help us track moments and have no assumed order.</p></details>
+</section><section><small>03 &nbsp; / &nbsp; A counterexample</small><h2>Remove the finite limit.</h2>
+<div class=grid><div class=card><b>One-sided infinity</b><p>0, 1, 2, 3, …</p>There is a first moment and no last one.</div><div class=card><b>Two-sided infinity</b><p>…, −2, −1, 0, 1, 2, …</p>There are no loops and every moment has a predecessor. Zero is just a label.</div></div>
+<p>Both structures can satisfy the same timeless connection rule. If we want a first moment even for infinite histories, one possible extra assumption is that following predecessors must eventually stop. That puts a beginning into the model by design.</p>
+</section><article class=card><small>Working hypothesis</small><h2>GV relates to itself timelessly.</h2>That relation could define a whole history whose first moment has no earlier moment. The source would never have to wait, switch states or occupy a place outside the universe.<p><b>Open question</b> &nbsp; What independent property of GV would rule out a history with no first moment?</p><p>This is a logic exercise. It assumes a source and a relation for ordering moments. It does not derive physical time, space, energy or the Big Bang, or establish that GV exists.</p><button id=reset>Reset experiment</button></article>
+<details><summary>Reproduce the checks in Python</summary><p>The finite counts were generated by this standard-library script. Run it with Python 3. The infinite examples are mathematical arguments, outside the enumeration.</p><button id=save>Download Python script</button><pre id=code>"""GV thought experiment. Python 3, standard library only.
+Each assignment describes a complete structure. No update or waiting step.
+S=1 is assumed throughout. C denotes an intrinsic relation of S to itself.
+M denotes a nonempty history. A history has no links to the source as an earlier event.
+"""
+from itertools import product
+from math import factorial
+def fixed(rule):
+    return [(c,m) for c,m in product((0,1),repeat=2)
+            if m==c and (rule=='mutual' and c==m or rule=='intrinsic' and c==1 or rule=='inverted' and c==1-m)]
+def histories(n):
+    # p[i] names i's predecessor, or -1. Enumerate even the rejected assignments.
+    paths=cycles=0
+    for p in product(range(-1,n),repeat=n):
+        if any(i==x or (x!=-1 and p.count(x)>1) for i,x in enumerate(p)):continue
+        seen={0}
+        for _ in range(n):
+            seen |= {x for i,x in enumerate(p) if i in seen and x>=0} | {i for i,x in enumerate(p) if x in seen}
+        if len(seen)!=n:continue
+        if -1 in p:
+            assert p.count(-1)==1
+            paths+=1
+        else:cycles+=1
+    assert (paths,cycles)==(factorial(n),factorial(n-1))
+    return dict(checked=(n+1)**n,paths=paths,cycles=cycles)
+if __name__=='__main__':
+    assert fixed('mutual')==[(0,0),(1,1)]
+    assert fixed('intrinsic')==[(1,1)]
+    assert fixed('inverted')==[]
+    for rule in ('mutual','intrinsic','inverted'):print(rule,fixed(rule))
+    for n in range(2,7):print(n,histories(n))
+</pre></details>
+<script>
+const data={"2": {"checked": 9, "paths": 2, "cycles": 1}, "3": {"checked": 64, "paths": 6, "cycles": 2}, "4": {"checked": 625, "paths": 24, "cycles": 6}, "5": {"checked": 7776, "paths": 120, "cycles": 24}, "6": {"checked": 117649, "paths": 720, "cycles": 120}},$=id=>document.getElementById(id);
+function graph(n,loop){
+let p=Array.from({length:n},(_,i)=>loop?[180+113*Math.cos(i*2*Math.PI/n-1.57),102+73*Math.sin(i*2*Math.PI/n-1.57)]:[30+300*i/(n-1),102]),h='<svg viewBox="0 0 360 202" aria-hidden="true">';
+for(let i=0;i<n-1+loop;i++){
+let [x,y]=p[i],[a,b]=p[(i+1)%n],r=Math.atan2(b-y,a-x),l=Math.hypot(b-y,a-x),dy=loop&&n==2?7:0;
+h+='<g transform="translate('+x+' '+y+') rotate('+r*180/Math.PI+') translate(0 '+dy+')" fill="#7bdfff"><path stroke="#7bdfff" stroke-width="2" d="M17 0 H'+(l-20)+'"/><path d="M'+(l-18)+' 0 l-9 -5 v10 Z"/></g>'}
+p.forEach(([x,y],i)=>{let c=!loop&&!i?'#ffd18c':'#8adaf8';h+='<circle cx="'+x+'" cy="'+y+'" r="16" fill="#102941" stroke="'+c+'" stroke-width="2"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" fill="'+c+'">'+String.fromCharCode(65+i)+'</text>'});
+return h+'</svg>'}
+function run(){
+let r=$('rule').value,n=+$('n').value,o=$('order').value,v=data[n],m=r==='mutual',bad=r==='inverted';
+$('equation').textContent='M = C    •    '+(m?'C = M':bad?'C = 1 − M':'C = 1');
+$('out').textContent=m?'Two solutions. Each condition points back to the other. Neither forces a universe to exist.':bad?'No solution. Each possible value contradicts the other rule.':'One solution. A universe follows because we assume the connection is always present.';
+$('cards').innerHTML=[0,1].map(i=>{let pass=!bad&&(m||i);return '<div class="card '+(pass?'yes':'off')+'"><small>'+(pass?'Allowed':'Excluded')+' · C = M = '+i+'</small><p>'+(i?'GV with a universe':'GV alone')+'</p></div>'}).join('');
+$('scope').textContent=bad?'The selected rule has no solution. The examples below are independent comparisons only.':'Consider the solution with a universe. Give its moments a “next” relation. Can we identify a first moment from the arrows alone?';
+$('graphs').innerHTML=[0,1].map(i=>{let pass=!bad&&(o==='both'||o===(i?'loop':'chain'));return '<div class="card '+(pass?'yes':'off')+'"><small>'+(pass?'Allowed':bad?'Comparison only':'Excluded')+' · '+(i?v.cycles:v.paths)+' labelings</small>'+graph(n,i)+'<b>'+(i?'Loop · no first moment':'Chain · A comes first')+'</b><p>'+(i?'Every point has an incoming arrow.':'No arrow points into A.')+'</p></div>'}).join('');
+$('conclusion').textContent='Checked '+v.checked.toLocaleString('en-US')+' predecessor assignments. '+(bad?'No universe satisfies section 1.':o==='both'?'Both shapes fit. Connection alone leaves the beginning undecided.':o==='chain'?'Every allowed finite history has a first moment. Finiteness is doing important work here.':'Only loops remain. A first moment would violate the predecessor rule.');}
+document.querySelectorAll('select').forEach(el=>el.onchange=run);$('reset').onclick=()=>{document.querySelectorAll('select').forEach(e=>e.selectedIndex=e.id==='n'?4:0);run();scrollTo(0,0)};
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('code').textContent],{type:'text/plain'}));a.download='GV-check.py';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};run()
+</script></html>

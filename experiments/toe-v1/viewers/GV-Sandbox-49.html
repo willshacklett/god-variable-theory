@@ -1,0 +1,67 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>GV 49 · Can the switch stay off?</title>
+<style>
+*{box-sizing:border-box}body{background:#071522;color:#edf5ff;max-width:860px;margin:auto;padding:4vw;font:16px/1.55 system-ui}h1{font-size:clamp(36px,6vw,55px);line-height:1.08;letter-spacing:-.045em;margin:.4em 0}h2{font-size:22px}p{color:#c2d6e4}b,small,summary{color:#76ead3}small{letter-spacing:.13em;font-weight:bold}section{background:#102538;border:1px solid #2a475e;padding:clamp(12px,3vw,23px);border-radius:17px;margin:22px 0}button{background:#19384e;border:1px solid #4b7085;border-radius:8px;color:inherit;cursor:pointer;padding:9px;font:inherit;font-size:14px;margin:3px}button[aria-pressed=true]{color:#061822;background:#76ead3}button:hover{border-color:white}label{display:block;padding:10px 0}input{accent-color:#76ead3;width:18px;height:18px;vertical-align:middle}#graph{max-width:335px;margin:auto}svg{display:block;width:100%}svg text{text-anchor:middle;font:bold 14px system-ui}#graph g{cursor:pointer}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;font-size:14px}.stats div{background:#071622;border-radius:10px;padding:8px}strong{display:block;font-size:25px;color:#ffcd83}.gold{color:#ffcd83}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #355066;text-align:right;padding:8px 0}td:first-child,th:first-child{text-align:left}#assignments{max-height:122px;overflow:auto}summary{cursor:pointer}#focus{font:17px monospace;color:#ffcc80}
+</style>
+<small>THE GOD VARIABLE &nbsp; / &nbsp; SANDBOX 49</small>
+<h1>Can the switch stay off?</h1>
+<p>If a switch is on in one admissible case, does that force it on in the case we are examining? Each point carries a truth value. A line means each point counts the other as possible. It carries no timing information.</p>
+<section><small>01 &nbsp; / &nbsp; TWO CASES ARE ENOUGH</small>
+<h2>One off, one on</h2>
+<table><tr><th>Point</th><th>On here</th><th>On possible</th></tr><tr><td>A</td><td class="gold">No</td><td>Yes</td></tr><tr><td>B</td><td>Yes</td><td>Yes</td></tr></table>
+<p>Both points count both A and B as possible, including themselves. The same rule applies at each. A alone disproves the general inference from possible to actual.</p></section>
+<small>02 &nbsp; / &nbsp; ADD A CONSISTENCY CONDITION</small>
+<h2>Can agreement force the answer?</h2>
+<p>Here the links are mutual and each point needs a distinct neighbor for support. Choose a network or edit the links. Tap a point to reverse its value.</p>
+<div id="presets"></div>
+<label><input type=checkbox id="support" checked onchange="draw()"> Require at least one neighbor with the same value at every point</label>
+<div id="graph"></div>
+<div id="stats" class="stats"></div>
+<p id="focus"></p><p id="msg" aria-live="polite"></p>
+<div id="assignments"></div>
+<p>Each button shows a complete valid assignment in letter order. 1 means on and 0 means off. No button is selected by the mathematics.</p>
+<details><summary>Edit the links</summary><p>Highlighted pairs are linked. A point left alone cannot satisfy the support condition.</p><div id="links"></div></details>
+<section><small>03 &nbsp; / &nbsp; WHAT IS FORCED?</small><p id="conclusion"></p><p>On a triangle, two opposite values would each need a pair of their own. That takes at least four distinct points. Try the square, where two adjacent pairs can disagree and still satisfy the same rule.</p></section>
+<small>04 &nbsp; / &nbsp; THE BROADER SEARCH</small>
+<h2>All 256 Boolean rules of the tested form</h2>
+<p>Every point follows the same equation. Its value must equal a function of its value, whether on is possible, and whether off is possible. All three inputs are evaluated simultaneously.</p>
+<table><tr><th>Result across nonempty models</th><th>Rules</th></tr><tr><td>Allow possible here and off here</td><td>180</td></tr><tr><td>Forbid that combination directly and allow possible on</td><td>44</td></tr><tr><td>Never allow possible on</td><td>25</td></tr><tr><td>No consistent assignment on any nonempty frame</td><td>7</td></tr></table>
+<p>Every distinct outcome has a witness on at most two points when satisfiable. The network experiment adds undirected links and excludes self-links. Its results are conditional on those premises. Actual means true at a specified point. This test cannot establish why physical existence occurs.</p>
+<script>
+const $=id=>document.getElementById(id),letter=i=>'ABCDEF'[i]
+const presets=[['Pair',2,[[0,1]]],['Triangle',3,[[0,1],[1,2],[0,2]]],['Square',4,[[0,1],[1,2],[2,3],[0,3]]],['Star',5,[[0,1],[0,2],[0,3],[0,4]]],['Hexagon',6,[[0,1],[1,2],[2,3],[3,4],[4,5],[0,5]]]]
+let n,E,x
+function toggle(i,j){E[i]^=1<<j;E[j]^=1<<i}
+function choose(k){n=presets[k][1];E=Array(n).fill(0);for(let [i,j] of presets[k][2])toggle(i,j);x=k===2?3:0;draw()}
+function test(n,E,y,s){
+ let ok=true,gap=false
+ for(let i=0;i<n;i++){
+  let on=y>>i&1
+  if(s&&!(E[i]&(on?y:~y)))ok=false
+  if(!on&&(E[i]&y))gap=true
+ }
+ return {ok,gap}
+}
+function draw(){
+ let I=Array.from({length:n},(_,i)=>i),s=$('support').checked,max=(1<<n)-1,V=[],G=[]
+ for(let y=0;y<=max;y++){let {ok,gap}=test(n,E,y,s);if(ok){V.push(y);if(gap)G.push(y)}}
+ let pos=I.map(i=>[165+112*Math.sin(2*Math.PI*i/n),153-106*Math.cos(2*Math.PI*i/n)])
+ let z='<svg viewBox="0 0 330 304" aria-label="Switch network">',links=''
+ for(let i of I)for(let j=i+1;j<n;j++){
+  let [a,b]=pos[i],[c,d]=pos[j],on=!!(E[i]>>j&1)
+  if(on)z+='<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+(((x>>i^x>>j)&1)?'#ffcd83':'#668eab')+'" stroke-width="3"/>'
+  links+='<button aria-pressed="'+on+'" onclick="toggle('+i+','+j+');draw()">'+letter(i)+letter(j)+'</button>'
+ }
+ for(let i of I){let [a,b]=pos[i],on=x>>i&1
+ z+='<g role="button" tabindex="0" aria-label="Toggle '+letter(i)+'" onclick="x^='+(1<<i)+';draw()" onkeydown="if(event.key===\'Enter\')this.onclick()"><circle cx="'+a+'" cy="'+b+'" r="28" fill="'+(on?'#76ead3':'#18364b')+'" stroke="#9fbed0"/><text x="'+a+'" y="'+(b-3)+'" fill="'+(on?'#061822':'#edf5ff')+'">'+letter(i)+'</text><text x="'+a+'" y="'+(b+14)+'" fill="'+(on?'#061822':'#edf5ff')+'">'+(on?'ON':'OFF')+'</text></g>'
+ }
+ $('graph').innerHTML=z+'</svg>';$('links').innerHTML=links
+ let pattern=y=>I.map(i=>y>>i&1).join('')
+ $('stats').innerHTML=[[V.length,'Valid states'],[V.filter(y=>y&&y!==max).length,'Mixed states'],[G.length,'Counterexamples']].map(([v,t])=>'<div><strong>'+v+'</strong>'+t+'</div>').join('')
+ $('focus').textContent=pattern(x)+' · '+(V.includes(x)?'consistent':'inconsistent')
+ $('msg').textContent=!V.includes(x)?'At least one point lacks the required support.':G.includes(x)?'An off point can see an on point in this assignment.':x===0?'The all-off state is consistent.':x===max?'The all-on state is consistent.':'Two values coexist in separate components.'
+ $('conclusion').textContent=!V.length?'No assignments satisfy the condition. This gives no positive example.':G.length?'A local counterexample survives. Both uniform assignments also survive.':V.length===2?'Every valid assignment is uniform. On is possible across assignments and all-off remains valid.':'Every link joins equal values in each valid assignment. Disconnected parts can still disagree.'
+ $('assignments').innerHTML=V.map(y=>'<button aria-pressed="'+(x===y)+'" onclick="x='+y+';draw()">'+pattern(y)+'</button>').join('')
+}
+$('presets').innerHTML=presets.map(([v],i)=>'<button onclick="choose('+i+')">'+v+'</button>').join('')
+choose(1)
+</script></html>

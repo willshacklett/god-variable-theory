@@ -1,0 +1,47 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>GV 45 · The first object</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#081521;color:#e9f5ff;font:16px/1.55 system-ui;max-width:860px;padding:4vw}h1{font-size:clamp(36px,6vw,56px);line-height:1.06;letter-spacing:-.04em;margin:.4em 0}h2{font-size:22px}p{color:#bed3e3}section{padding:clamp(13px,3vw,24px);margin:22px 0;background:#11283a;border:1px solid #294961;border-radius:16px}small,b,summary{color:#79ead1}small{letter-spacing:.12em;font-weight:750}button,select{font:inherit;font-size:15px;background:#18374d;color:inherit;border:1px solid #557088;padding:8px;margin:3px 2px;border-radius:8px;cursor:pointer}button[aria-pressed=true]{color:#071521;background:#79ead1}button:hover{border-color:white}strong{color:#ffcb82;font-size:28px;display:block}label{display:block;padding:5px 0}input{accent-color:#79ead1;width:17px;height:17px;vertical-align:middle}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;margin:15px 0}.stats div{background:#081725;border-radius:10px;padding:10px}code{color:#ffcb82}summary{cursor:pointer}table{border-collapse:collapse;width:100%}td,th{padding:8px 0;border-bottom:1px solid #305169;text-align:right}td:first-child,th:first-child{text-align:left}
+</style>
+<small>THE GOD VARIABLE &nbsp; / &nbsp; SANDBOX 45</small>
+<h1>Where did the first object come from?</h1>
+<p>For the equation X = H(X), try the empty set on both sides. If the rule produces nothing, zero already works. If it produces anything, find out what counted as an object.</p>
+<section><small>01 &nbsp; / &nbsp; THE EMPTY FUNCTION</small><h2>Count all functions from X to itself</h2>
+<div id="sizes"></div>
+<label><input id="drop" type="checkbox" onchange="show()"> Exclude functions whose graph contains no pairs</label>
+<div class="stats"><div>Input size<strong id="input"></strong></div><div>Functions<strong id="output"></strong></div></div>
+<p id="reason" aria-live="polite"></p><p id="fixed"></p>
+<details><summary>Why count one function at zero?</summary><p>A function assigns each input exactly one output. There is exactly one assignment on zero inputs. Its graph is empty. The set containing that graph has one member. This counting argument does not rely on a convention for 0⁰.</p><p>With two or more elements, choose any two as markers. Each subset defines a different function according to membership. Since a power set is strictly larger than its set, no finite or infinite size above one works. This is a proof about size. Literal equality with ordinary function graphs has no solution.</p></details></section>
+<small>02 &nbsp; / &nbsp; LITERAL EQUALITY</small><h2>What if the members themselves must match?</h2>
+<p>Let H(X) contain every finite subset of X. Every finite input of size n has 2ⁿ subsets, so none works. The set of all hereditarily finite pure sets, called HF, does work. Each of its members is a finite set built entirely from other such sets.</p>
+<table><tr><th>Rule</th><th>H(∅)</th><th>Literal solution</th></tr><tr><td>Finite subsets</td><td>{∅}</td><td>HF</td></tr><tr><td>Nonempty finite subsets</td><td>∅</td><td>∅</td></tr><tr><td>Every subset</td><td>{∅}</td><td>None</td></tr></table>
+<p>These results assume ordinary well-founded set theory. The first rule counts the empty subset as an element. The third does too, yet never has a fixed point.</p>
+<section><small>03 &nbsp; / &nbsp; TRY ALL 16 SUBSET RULES</small><h2>Which subsets should H keep?</h2>
+<p>Check any combination of the four mutually exclusive cases for a subset A of X. This tests one family of rules. The empty-input theorem applies to any total set-valued rule.</p>
+<div id="choices"></div>
+<div class="stats"><div>H(∅)<strong id="empty"></strong></div><div>Rule number<strong id="rule"></strong></div></div>
+<p id="verdict" aria-live="polite"></p><div id="samples"></div>
+<details><summary>How to interpret the two results</summary><p>Equal size means a bijection exists between the two sets. Literal equality means every member is identical on both sides. For instance, the rule H(X) = {X} allows a one-element set by size. Literal equality would require X to contain itself, which ordinary well-founded sets cannot do.</p><p>Only the first checkbox affects the empty input. Turn it off and zero always returns as a solution, no matter how the other cases are combined.</p></details></section>
+<small>04 &nbsp; / &nbsp; WHAT THIS ESTABLISHES</small>
+<p>A rule that requires an input member for every output member preserves the empty set. A rule that admits an empty description can produce an object without any input members. This is a distinction in mathematical definitions. No temporal process or physical cause has been established.</p>
+<script>
+const R=[{"bits": [0, 0, 0, 0], "bij": [0], "exact": [0]}, {"bits": [1, 0, 0, 0], "bij": [], "exact": []}, {"bits": [0, 1, 0, 0], "bij": [0, 1], "exact": [0, 1]}, {"bits": [1, 1, 0, 0], "bij": [1], "exact": [1]}, {"bits": [0, 0, 1, 0], "bij": [0, 1], "exact": [0]}, {"bits": [1, 0, 1, 0], "bij": [1], "exact": []}, {"bits": [0, 1, 1, 0], "bij": [0, 2], "exact": [0]}, {"bits": [1, 1, 1, 0], "bij": [2], "exact": []}, {"bits": [0, 0, 0, 1], "bij": [0, 2], "exact": [0]}, {"bits": [1, 0, 0, 1], "bij": [2], "exact": []}, {"bits": [0, 1, 0, 1], "bij": [0, 1], "exact": [0, 1]}, {"bits": [1, 1, 0, 1], "bij": [1], "exact": [1]}, {"bits": [0, 0, 1, 1], "bij": [0, 1], "exact": [0]}, {"bits": [1, 0, 1, 1], "bij": [1], "exact": []}, {"bits": [0, 1, 1, 1], "bij": [0], "exact": [0]}, {"bits": [1, 1, 1, 1], "bij": [], "exact": []}],$=x=>document.getElementById(x)
+let n=0
+function show(){
+ let drop=$('drop').checked
+ $('sizes').innerHTML=Array.from({length:8},(_,i)=>'<button aria-pressed="'+(n===i)+'" onclick="n='+i+';show()">'+i+'</button>').join('')
+ let m=n===0?(drop?0:1):n**n
+ $('input').textContent=n;$('output').textContent=m.toLocaleString('en-US')
+ $('reason').textContent=(n===m?'Sizes agree. ':'Sizes differ. ')+(n===0?(drop?'Removing the empty graph leaves zero functions.':'The only function is the empty graph.'):n===1?'The only function sends the sole input to itself.':'There are '+n+' independent output choices for each of '+n+' inputs.')
+ $('fixed').textContent=drop?'Possible sizes across all sets are 0 and 1.':'The only possible size across all sets is 1.'
+}
+const opts=['X is empty. Keep its empty subset.','X has members. Keep the empty subset.','X has members. Keep X itself.','Keep any nonempty proper subset of X.']
+$('choices').innerHTML=opts.map((x,i)=>'<label><input type="checkbox" id="c'+i+'" onchange="evaluateRule()"> '+x+'</label>').join('')
+function setRule(v){for(let i=0;i<4;i++)$('c'+i).checked=!!(v>>i&1);evaluateRule()}
+function evaluateRule(){
+ let v=opts.reduce((z,_,i)=>z+($('c'+i).checked?1<<i:0),0),r=R[v]
+ $('empty').textContent=v&1?'{∅}':'∅';$('rule').textContent=v
+ $('verdict').innerHTML='<b>Equal-size solutions</b> &nbsp; '+(r.bij.join(', ')||'none')+'<br><b>Literal solutions</b> &nbsp; '+(r.exact.map(x=>x?'{∅}':'∅').join(' or ')||'none')
+}
+$('samples').innerHTML=[[15,'All subsets'],[14,'Nonempty subsets'],[5,'Only X'],[11,'Proper subsets plus ∅']].map(([v,x])=>'<button onclick="setRule('+v+')">'+x+'</button>').join('')
+show();setRule(11)
+</script></html>

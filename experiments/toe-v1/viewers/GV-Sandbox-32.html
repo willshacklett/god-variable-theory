@@ -1,0 +1,57 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 32 · Can the rule force a center?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:720px;padding:25px 15px 54px;background:#091623;color:#e7eff7;font:17px/1.52 system-ui}header,b,td:first-child{color:#69e6cf}header{letter-spacing:3px;font-size:13px}h1{font-size:clamp(34px,7vw,54px);line-height:1.05;margin:.48em 0}section{background:#11283a;padding:15px;border-radius:18px}button{background:#213b52;border:1px solid #53748d;color:white;padding:9px 10px;font:inherit;cursor:pointer;border-radius:9px;margin:3px}button[aria-pressed=true]{background:#69e6cf;color:#081522}small,summary{color:#c0d4e3}strong{color:#ffc575}table{width:100%;border-collapse:collapse}td{padding:10px 4px;border-bottom:1px solid #365269}h2{line-height:1.16}summary{cursor:pointer}p{margin:13px 0}svg{width:100%;max-width:415px;display:block;margin:auto}#result{font-weight:bold;font-size:20px}details{margin:18px 0}hr{border:0;border-top:1px solid #355268;margin:20px 0}
+</style>
+<header>THE GOD VARIABLE / SANDBOX 32</header>
+<h1>Two centers. No size input.</h1>
+<p>One fixed rule checks every link against the whole network. Add one simple route between every pair of distinct sites, and any finite nonempty solution needs at least six sites. Remove either rule and an interchangeable solution is possible.</p>
+<section>
+<b>Choose which conditions apply</b><div id="controls"></div>
+<svg id="plot" viewBox="0 0 390 275" role="img" aria-label="Network example"></svg>
+<div aria-live="polite"><div id="result"></div><p id="story"></p></div>
+<small>Teal marks outer sites in the two-center examples. Amber marks the centers. Lines show relationships only. The drawings are separate solutions, with no sequence in time.</small>
+<hr>
+<b>Test a different arrangement</b>
+<p>Each center connects to the other center and its own set of outer sites. Adjust the counts to see which pairs fail the equation.</p>
+<div id="sizes"></div><p id="check"></p>
+<small>These counts inspect the result. The equation contains no required size. Pink outlines mark sites involved in at least one failed pair check.</small>
+</section>
+<h2>What the rule asks</h2>
+<p>For each pair, count how many sides have exactly one neighbor the other side lacks. Call that count Q. It can be 0, 1 or 2. Also ask whether anyone neighbors both and whether anyone neighbors neither.</p>
+<p>Require a link exactly in the following three cases. All other pairs must be unlinked.</p>
+<table><tr><td>Q = 0</td><td>No shared neighbor</td></tr><tr><td>Q = 1</td><td>No shared neighbor and at least one shared nonneighbor</td></tr><tr><td>Q = 1</td><td>Both a shared neighbor and a shared nonneighbor</td></tr></table>
+<p>All pairs, including self-pairs, are checked simultaneously. This is split family 1, table 1049. It was selected for explanation after the search.</p>
+<details><summary>Why six is the lower bound</summary>
+<p>A single unlinked site fails its self-check. A single edge fails because both sides have one exclusive neighbor. A star with multiple leaves fails on each spoke because no site neighbors neither endpoint.</p>
+<p>In a tree, sites three or more links apart have no shared neighbor and share a nonneighbor. The rule lets them remain unlinked only if both are leaves. A path of length four would put an internal site three links from an endpoint. That rules out every longer tree.</p>
+<p>The remaining shape has two adjacent centers. A center with only one leaf would be required to connect to a leaf of the other center, closing a cycle. Both centers therefore need at least two leaves each. Conversely, every such arrangement passes.</p></details>
+<h2>What the search ruled out</h2>
+<p>Without the one-route condition, every satisfiable rule tested allows a network where all sites are interchangeable. Of the extended rules, 52 looked like exceptions through seven sites. All 52 have symmetric examples at ten.</p>
+<p>Adding the route condition gave 512 confirmed examples with a forced distinction among the 32,768 extended rules. No size was specified in those rules. This is a lower bound from positive examples, not a claim that all larger solutions have been enumerated.</p>
+<p><b>Scope.</b> The model assumes something exists and applies two constraints. It does not explain why either rule holds or how an object would split. If emptiness is allowed, every universal pair test passes on an empty set.</p>
+<script>
+const el=id=>document.getElementById(id);let L=2,R=2;
+function solve(mode,l,r){
+let n=mode===1?4:mode===2?2:l+r+2,E=mode===1?[[0,1],[1,2],[2,3],[3,0]]:[[0,1]];
+if(mode===0)for(let i=2;i<n;i++)E.push([i<2+l?0:1,i]);
+let A=Array.from({length:n},()=>new Set);for(let [i,j] of E){A[i].add(j);A[j].add(i)}
+let fail=[],bad=new Set;
+for(let i=0;i<n;i++)for(let j=i;j<n;j++){
+let x=A[i],y=A[j],z=[...x].filter(u=>y.has(u)).length,C=z>0,D=x.size+y.size-z<n,Q=+(x.size-z===1)+ +(y.size-z===1);
+let want=(!C&&Q===0)||(Q===1&&D);
+if(want!==x.has(j)){bad.add(i);bad.add(j);fail.push([i,j])}}
+return {E,n,bad,fail}}
+function show(mode,l=2,r=2){
+L=l;R=r;let {n,E,bad,fail}=solve(mode,l,r);
+let P=mode===1?[[108,46],[282,46],[282,229],[108,229]]:[[124,137],[266,137]];
+if(mode===0)for(let side=0;side<2;side++){let a=side?r:l;for(let i=0;i<a;i++)P.push([side?355:35,137+(i-(a-1)/2)*(a===2?158:a===3?100:72)])}
+let h='';for(let [i,j] of E)h+='<path d="M'+P[i].join(' ')+'L'+P[j].join(' ')+'" stroke="#95b3ca" stroke-width="4"/>';
+P.forEach(([x,y],i)=>h+='<circle cx="'+x+'" cy="'+y+'" r="19" fill="'+(!mode&&i<2?'#ffc575':'#68e6ce')+'" stroke="'+(bad.has(i)&&mode===0?'#ff688f':'none')+'" stroke-width="5"/>');
+el('plot').innerHTML=h;el('controls').innerHTML=['Both rules','Equation only','One route only'].map((s,i)=>'<button aria-pressed="'+(mode===i)+'" onclick="show('+i+')">'+s+'</button>').join('');
+el('result').textContent=n+' sites · '+(mode?'One shared role is possible':fail.length?'Inconsistent arrangement':l===r?'Two roles required here':'Four roles in this example');
+el('story').textContent=mode===1?'The square satisfies the equation. Its cycle gives multiple routes between sites.':mode===2?'A single link meets the route condition. Both endpoints are interchangeable.':fail.length?'Every route is unique, but the equation rejects this arrangement.':'Both constraints hold. Neither center can be exchanged with an outer site.';
+el('sizes').innerHTML=[0,1].map(j=>'<div>'+(j?'Right ':'Left ')+[1,2,3,4].map(x=>'<button aria-pressed="'+(!mode&&x===(j?r:l))+'" onclick="show(0,'+(j?l:x)+','+(j?x:r)+')">'+x+'</button>').join('')+'</div>').join('');
+el('check').textContent=mode?'Choose a count to return to the two-center test.':fail.length+' failed checks out of '+(n*(n+1)/2)+' pairs including self-pairs.';
+el('plot').setAttribute('aria-label',el('result').textContent+'. '+el('story').textContent)}
+show(0)
+</script></html>

@@ -1,0 +1,38 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 53 • The other side</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:45px 5% 80px;max-width:810px;background:#071623;color:#f2f8fd;font:17px/1.55 system-ui}small{color:#7ce7d6;font: bold 13px monospace;letter-spacing:2px}h1{font:normal clamp(38px,7vw,56px) Georgia;margin:16px 0}h2{font-size:21px}p{color:#c3d3e2}section{padding:5%;border:1px solid #32465c;background:#0f2436;border-radius:18px;margin:24px 0}button{background:#142d42;color:#dce8ff;border:1px solid #486077;border-radius:10px;font:inherit;padding:9px;margin:3px;cursor:pointer}button[aria-pressed=true]{background:#86ecdb;color:#092030}#size button{width:34px;padding:8px 0;margin:2px}aside{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 18px}span{display:inline-flex;background:#081726;border:1px solid #68a8ba;border-radius:14px;padding:5px;gap:3px}i{display:grid;place-items:center;width:22px;height:25px;color:#a6f1ea;font:16px Georgia}#reason{border-left:3px solid #ffcd83;padding-left:12px}b{color:#ffda9c}table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:8px 2px;border-bottom:1px solid #385065;text-align:right}td:first-child,th:first-child{text-align:left}summary{cursor:pointer}
+</style>
+<small>GOD VARIABLE &nbsp; / &nbsp; SANDBOX 53</small>
+<h1>The other side</h1>
+<p>Does one indivisible distinction give each role a unique counterpart? Compare the same grouping under two rules for what counts as an intermediate.</p>
+<section><small>01 &nbsp; / &nbsp; TEST THE ASSUMPTION</small>
+<h2>How many roles are distinguished?</h2><div id=size></div>
+<h2>Which groupings are allowed?</h2><div id=policy></div>
+<p id=hint></p><div id=diagram></div>
+<div aria-live=polite><div id=reason></div><p id=partner></p></div>
+<details><summary>How to read the diagram</summary><p>Letters are interchangeable labels. Each outline groups roles together. The rows compare descriptions of the same labels, with no time order. The middle example groups A and B for illustration. Any pair works equally well. Selecting a particular pair would break full symmetry when there are more than two roles.</p></details>
+</section>
+<section><small>02 &nbsp; / &nbsp; COMPLETE ENUMERATION</small>
+<h2>All groupings allowed</h2>
+<table><thead><tr><th>Tokens</th><th>Strict<br>refinements</th><th>Indivisible</th><th>Unequal<br>parts</th></tr></thead><tbody id=data></tbody></table>
+<p>Each indivisible refinement divides exactly one group into two. In 22,668 of 34,193 cases, the two parts have different sizes. Each labeled case counts once. These counts carry no probability claim.</p></section>
+<small>03 &nbsp; / &nbsp; THE LIMIT</small>
+<p>With two roles the only different partner is the other one. Applying that choice twice returns the starting role. This is a property of the roles. It supplies no physical reversal, equal magnitude or opposing charge.</p>
+<p>The test supplies a way to group labels and compare descriptions. It cannot create a distinction from an empty domain. With full symmetry, a specific split of three or more indistinguishable labels into two groups would need additional structure.</p>
+<script>
+const $=id=>document.getElementById(id),rows=[[0, 0, 0, 0], [1, 0, 0, 0], [2, 1, 1, 0], [3, 7, 6, 3], [4, 45, 31, 16], [5, 306, 160, 95], [6, 2268, 856, 531], [7, 18425, 4802, 3115], [8, 163754, 28337, 18908]]
+$('data').innerHTML=rows.map(r=>'<tr>'+r.map(v=>'<td>'+v.toLocaleString('en-US')+'</td>').join('')+'</tr>').join('')
+let n=3,strict=false
+function draw(k,s){
+ n=k;strict=s
+ const a=Array.from('ABCDEFG').slice(0,k)
+ $('size').innerHTML=Array.from({length:8},(_,j)=>'<button aria-pressed="'+(j===k)+'" onclick="draw('+j+',strict)">'+j+'</button>').join('')
+ $('policy').innerHTML=['All groupings','Fully symmetric only'].map((x,i)=>'<button aria-pressed="'+(!!i===s)+'" onclick="draw(n,'+!!i+')">'+x+'</button>').join('')
+ $('hint').textContent=s?'Every grouping must survive every permutation of the labels.':'Every grouping counts. No particular grouping is selected as the outcome.'
+ const line=(title,groups)=>title+'<aside>'+groups.map(g=>'<span>'+g.map(v=>'<i>'+v+'</i>').join('')+'</span>').join('')+'</aside>'
+ $('diagram').innerHTML=k===0?'<p>Empty domain</p>':line('Undivided',[a])+(k>2?line(s?'Excluded intermediate':'Allowed intermediate',[a.slice(0,2),...a.slice(2).map(v=>[v])]):'')+line('Fully distinguished',a.map(v=>[v]))
+ $('reason').textContent=k<2?'No split exists.':k===2?'Indivisible under either rule. There is no intermediate grouping.':s?'Indivisible here. Any intermediate would group some pairs together and separate others, violating full symmetry.':'Divisible here. Grouping any two labels and keeping the others separate gives an intermediate.'
+ $('partner').textContent=k<2?'No different partner exists.':k===2?'One unique partner per role. Choosing the other twice returns the original.':'Each role has '+(k-1)+' interchangeable alternatives. No unique individual partner follows.'
+}
+draw(3,false)
+</script></html>

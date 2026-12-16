@@ -1,0 +1,81 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 16 • The unchanging source</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:25px 5% 50px;max-width:1060px;background:#060f1c;color:#f0f6fc;font:16px/1.55 system-ui}header,.line,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,.line{justify-content:space-between}header,small,th{font:600 12px/1.6 monospace;letter-spacing:1px;text-transform:uppercase;color:#78e6d5}header{border-bottom:1px solid #223c51;padding-bottom:16px}h1{font-size:clamp(36px,6vw,63px);line-height:1.03;letter-spacing:-.05em;margin:30px 0 14px}h2{line-height:1.15;letter-spacing:-.03em}p{color:#bbcee0;max-width:73ch}strong{color:#84eedb}section,details{border-radius:17px;border:1px solid #274057;background:#0c1c2e;padding:clamp(14px,3vw,25px);margin:20px 0}nav{margin:14px 0}button,select{font:inherit;color:#e7f1fb;border:1px solid #384f67;background:#112840;border-radius:10px;cursor:pointer;max-width:100%;padding:9px 13px}button:hover,select:hover{border-color:#8af4e9}button[aria-pressed=true]{color:#071828;background:#89ebd9;font-weight:650}button:disabled{opacity:.43;cursor:default}#grid{display:grid;align-items:center;text-align:center;justify-content:center;gap:5px;margin:12px auto}#grid button{height:44px;width:44px;padding:0}#grid span{font:14px monospace;color:#bfd5e7}.hint,footer{font-size:14px;color:#a4bad0}article{display:grid;grid-template-columns:1fr 1.42fr;align-items:center;gap:16px}aside{background:#061422;border:1px solid #243e57;border-radius:13px;padding:16px;min-width:0}#answer{color:#ffd093;font-size:20px;line-height:1.3;font-weight:650}#trace{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:12px 0}.cell{background:#102c43;color:#9bc4d8;text-align:center;padding:7px 10px;border-radius:10px;font-size:13px}.cell b{color:#89ebd9;display:block;font-size:21px}.cell:last-child.live{outline:2px solid #ffce86}.cell:last-child.live b{color:#ffce86}#source{font-family:monospace;color:#8aebd8}#source:before{content:'● ';font-size:12px}#status{color:#ffcf90}#counts{overflow:auto}table{border-collapse:collapse;text-align:right;width:100%;font-variant-numeric:tabular-nums}td,th{padding:9px 3px;border-bottom:1px solid #294158}tr:last-child{color:#8cebd9;font-weight:bold}summary{cursor:pointer;font-weight:650}label{display:block;color:#ffce89}input{accent-color:#ffce89;width:18px;height:18px;vertical-align:middle}button:focus-visible{outline:2px solid #fff} [hidden]{display:none!important}@media(max-width:710px){article{grid-template-columns:1fr}button,select{font-size:14px;padding:9px}th{font-size:10px;letter-spacing:0}td{font-size:14px}section{margin-inline:-6px}aside{padding:12px}}
+</style>
+<header><span>GV &nbsp; / &nbsp; Sandbox 16</span><span>Source held fixed</span></header>
+<h1>The unchanging source</h1>
+<p>Can the same source support different realities? Take one table of allowed pairs. Read it as a timeless constraint, then supply a rule for taking a next step. Watch what that extra assumption buys.</p>
+<section id="lab"><small>01 &nbsp; / &nbsp; Source law</small>
+<nav id="presets"></nav>
+<div class=line><b id="title"></b><span id="source"></span></div>
+<nav><button id="m0" onclick="changeMode(0)">Timeless records</button><button id="m1" onclick="changeMode(1)">Add a next step</button></nav>
+<article><div><div id="grid"></div><p id="key" class=hint></p><p class=hint>Tap a cell to set up a different experiment. Editing resets the trace. Each run keeps the entire table fixed.</p></div>
+<aside><small id="badge"></small><p id="answer"></p><div id="trace"></div><div id="static"><label><input id="cover" type=checkbox checked onchange="show()"> Require one value for every record</label><nav><button id="sample" onclick="sample()">Another assignment</button><button onclick="reverseRows()">Reverse display</button></nav></div>
+<div id="motion" hidden><nav id="starts"></nav><nav id="targets"></nav><nav><button id="auto" onclick="play()">Play example</button><button onclick="reset()">Reset</button></nav></div>
+<div id="status" aria-live=polite></div><p class=hint id="note"></p></aside></article>
+<p id="story"></p>
+</section>
+<section><small>02 &nbsp; / &nbsp; Exhaustive run</small><h2>One table, two questions</h2>
+<p>All 66,066 labeled binary tables of sizes 1 through 4 were included. A row can allow any subset of the columns. Exactly 50,978 tables have at least one entry in every row.</p>
+<nav><button id="tab0" onclick="table(0)">Records</button><button id="tab1" onclick="table(1)">Steps</button></nav>
+<div id="counts"></div><p id="explain"></p>
+<h2>Explore every table</h2><nav><select id="size" aria-label="Size" onchange="filter()"><option value="0">All sizes</option><option value="1">1 × 1</option><option value="2">2 × 2</option><option value="3">3 × 3</option><option value="4">4 × 4</option></select><select id="kind" aria-label="Filter" onchange="filter()"><option>All tables</option><option>Incomplete rows</option><option>Variation required</option><option>Constant and varied</option><option>Constant only</option><option>Every start must change</option><option>Can change, must settle</option><option>Forced change, no cycle</option></select></nav>
+<div class=line><button onclick="move(-1)">Previous</button><span id="index"></span><button onclick="move(1)">Next</button><button id="inspect" onclick="inspect()">Inspect</button></div><p id="preview" class=hint></p></section>
+<section><small>03 &nbsp; / &nbsp; The limit</small><h2>Why a permanent stop matters</h2>
+<p>Suppose every state has a successor and no state may stay where it is. On a finite set, taking enough steps must revisit a state. The intervening path contains a cycle through at least two different states. A repeated state need not mean the whole future repeats when several choices exist.</p>
+<p><strong>Settling permanently requires a state allowed to stay put.</strong> Starting there admits a still history. A terminal state with no next step ends a path instead. We kept those tables in a separate category.</p>
+<p>With infinitely many states the rule x ↦ x + 1 on the natural numbers avoids recurrence. It already supplies an order and a next step. The finite result is no universal ban on one-way change.</p></section>
+<details><summary>What the source means here</summary>
+<p>We assume S exists and encodes a fixed table R. A source state update, if written, is S′ = S. The model grants its effect on the allowed pairs. It does not derive that effect from mere existence, prove causation or distinguish an active source from a fixed law.</p>
+<p>Timeless mode assigns each record label c a value x with R(c,x)=1. The number of complete assignments is the product of row sizes. The intersection of all rows gives the possible constant values. With coverage removed we require just one allowed pair as a weaker control. A record label and a difference between records are assumptions about structure. No chronology follows.</p>
+<p>Step mode interprets R(x,y)=1 as permission to move from x to y. A diagonal entry permits rest. A total table has no empty row. Settling means every continuing path eventually stays in one state. The example player takes the alphabetically first allowed option at a branch. All options remain available manually. The counts examine every allowed path via reachability. Playback speed and alphabetical order have no physical role.</p>
+<p>Counts are for labeled tables, without probability weights. Sandbox 15 used the same range of matrices with a different interpretation. Each row name can be varied separately from its value in records mode. In step mode both refer to the same set of states.</p></details>
+<footer>GV • Sandbox 16 &nbsp; / &nbsp; Offline, finite toy model</footer>
+<script>
+const totals=[[2, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1], [16, 9, 2, 5, 2, 1, 4, 0, 4, 15, 4, 2], [512, 343, 174, 166, 3, 27, 78, 0, 114, 511, 264, 3], [65536, 50625, 35714, 14907, 4, 2401, 3376, 0, 5296, 65535, 47248, 4], [66066, 50978, 35890, 15078, 10, 2429, 3458, 0, 5414, 66062, 47516, 10]],$=id=>document.getElementById(id),letters='ABCD',presets=[[3,273,'Still'],[3,290,'Settle'],[3,98,'Cycle'],[3,511,'Open'],[3,34,'Terminal'],[3,0,'Empty']];
+let n,m,mode=0,timer,start=0,path=[],rev=false,example=0,a,all=[],list=[],i=0;
+const seq=n=>Array.from({length:n},(_,j)=>j),num=x=>x.toLocaleString('en-US');
+function classify(n,m){
+let v=seq(n),rows=v.map(x=>v.filter(y=>m&(1<<(n*x+y)))),choices=rows.reduce((z,r)=>z*r.length,1),flat=v.filter(y=>rows.every(r=>r.includes(y))).length,fixed=v.filter(x=>rows[x].includes(x)).length,diff=rows.some((r,x)=>r.some(y=>x!==y));
+let cycle=false;
+for(let x of v){let seen=new Set([x]),stack=[x];while(stack.length){let y=stack.pop();for(let z of rows[y]){if(z===x&&x!==y)cycle=true;if(!seen.has(z)){seen.add(z);stack.push(z)}}}}
+let t=choices>0;return {rows,choices,flat,fixed,diff,cycle,flags:[true,!t,t&&!flat,flat>0&&choices>flat,t&&flat===choices,t&&!fixed,t&&diff&&!cycle,t&&!fixed&&!cycle]}}
+$('presets').innerHTML=presets.map((p,j)=>'<button id="p'+j+'" onclick="load(...presets['+j+'])">'+p[2]+'</button>').join('');
+function load(x,y){n=x;m=y;start=0;rev=false;example=0;$('cover').checked=true;a=classify(n,m);let j=presets.findIndex(p=>p[0]===n&&p[1]===m);
+presets.forEach((p,k)=>$('p'+k).setAttribute('aria-pressed',j===k));$('title').textContent=j<0?'Custom table':presets[j][2]+' table';$('source').textContent='S fixed / '+n+' × '+n+' / '+m;changeMode(mode)}
+function changeMode(k){mode=k;pause();$('static').hidden=!!k;$('motion').hidden=!k;for(let z of [0,1])$('m'+z).setAttribute('aria-pressed',z===k);
+let h='<span></span>'+seq(n).map(y=>'<span>'+letters[y]+'</span>').join('');
+for(let x of seq(n)){let l=mode?letters[x]:'r'+(x+1);h+='<span>'+l+'</span>';for(let y of seq(n)){let b=1<<(x*n+y);h+='<button aria-label="'+l+' and '+letters[y]+'" aria-pressed="'+!!(m&b)+'" onclick="load(n,m^'+b+')">'+Number(!!(m&b))+'</button>'}}
+$('grid').style.gridTemplateColumns='25px repeat('+n+',44px)';$('grid').innerHTML=h;$('key').textContent=k?'Rows are current states. Columns are permitted next states. A 1 allows the step.':'Rows are record labels. Columns are possible readings. A 1 permits a pairing.';reset()}
+function cell(l,x,c=''){return '<div class="cell '+c+'">'+l+'<b>'+letters[x]+'</b></div>'}
+function sample(){example++;show()}
+function reverseRows(){rev=!rev;show()}
+function show(){if(mode){motion();return}
+let cover=$('cover').checked,opts=a.rows.flatMap((r,x)=>r.map(y=>[x,y])),count=cover?a.choices:opts.length,j=example%Math.max(count,1),pairs=[];
+if(count&&cover){for(let x of seq(n)){let r=a.rows[x];pairs.push([x,r[j%r.length]]);j=Math.floor(j/r.length)}}else if(count)pairs=[opts[j]];
+$('badge').textContent='No next step';$('answer').textContent=!count?'No assignment fits':!cover?'One pair is enough':!a.flat?'Different values required':a.flat===count?'Only constant values':'Both constant and varied values';
+$('trace').innerHTML=(rev?pairs.reverse():pairs).map(([x,y])=>cell('r'+(x+1),y)).join('');
+$('sample').disabled=count<2;$('status').textContent=count+(cover?' complete assignments':' allowed pairs')+(cover?' · '+a.flat+' constant':'');
+$('note').textContent='Reversing the display preserves the same pairs. No record has to be first.';
+$('story').textContent=!cover?'Removing the coverage requirement lets one pair stand alone whenever the table contains a 1.':!count?'An empty row makes full coverage impossible.':!a.flat?'No single value fits every row. This forces variation across the assumed records. It supplies no event connecting them.':'A shared column lets all records agree. Even many distinguishable labels can describe the same value.'}
+function pause(){clearInterval(timer);timer=null;$('auto').textContent='Play example'}
+function reset(){pause();path=[start];show()}
+function begin(x){start=x;reset()}
+function advance(x){pause();path.push(x);motion()}
+function play(){if(timer){pause();return}let steps=0;$('auto').textContent='Pause';timer=setInterval(()=>{let x=path.at(-1),y=a.rows[x][0];if(y!==undefined)path.push(y);if(y===undefined||y===x||!a.rows[y].length||++steps>=8)pause();motion()},650)}
+function motion(){let x=path.at(-1),r=a.rows[x];$('badge').textContent='Next step assumed';$('answer').textContent=!r.length?'Path ends here':r.length===1&&r[0]===x?'Only rest is allowed':r.includes(x)?'Rest is possible':'Next step must change';
+$('starts').innerHTML=seq(n).map(y=>'<button aria-pressed="'+(y===start)+'" onclick="begin('+y+')">Start '+letters[y]+'</button>').join('');
+$('targets').innerHTML=r.map(y=>'<button onclick="advance('+y+')">'+(y===x?'Stay at ':'Go to ')+letters[y]+'</button>').join('');
+$('auto').disabled=!r.length;$('trace').innerHTML=path.slice(-6).map((y,k)=>cell('step '+(k+Math.max(0,path.length-6)),y,'live')).join('');
+$('status').textContent=a.fixed+' states permit rest · '+(a.cycle?'cycle possible':'no multi-state cycle');
+$('note').textContent='Example playback uses the first allowed column for up to eight steps. Try another start or choose each step yourself.';
+$('story').textContent=!a.choices?'At least one state has no next step. Ending a path and continuing in a fixed state are different conditions.':!a.diff?'All states remain fixed.':!a.cycle?'Change is possible and every path eventually settles. Starting at a resting state permits no change at all along at least one path.':!a.fixed?'Every step must change the state. A cycle is available.':'Both a resting state and a multi-state cycle are available.'}
+function table(k){for(let z of [0,1])$('tab'+z).setAttribute('aria-pressed',z===k);let cols=k?[1,5,6,7]:[1,2,3,4],head=k?['Total','Must<br>move','Can move,<br>must settle','Must move,<br>no cycle']:['Covered','Varied<br>only','Either','Constant<br>only'];
+$('counts').innerHTML='<table><tr><th>Size</th>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+totals.map((r,j)=>'<tr><td>'+(j===4?'All':j+1)+'</td>'+cols.map(c=>'<td>'+num(r[c])+'</td>').join('')+'</tr>').join('')+'</table>';
+$('explain').textContent=k?'Total means every state has a successor. Must move applies at every possible start. Settling excludes all cycles involving distinct states. The displayed tests do not partition the total.':'Covered means every row has a permitted value. The next three columns partition those tables by whether constant or varied assignments fit.'}
+function filter(){let b=+$('size').value,k=$('kind').selectedIndex;list=all.filter(x=>(!b||x[0]===b)&&x[2][k]);i=0;move(0)}
+function move(d){let l=list.length;if(l)i=(i+l+d)%l;let r=list[i];$('index').textContent=l?num(i+1)+' / '+num(l):'No match';$('inspect').disabled=!l;$('preview').textContent=l?'Size '+r[0]+' · mask '+r[1]:'No table satisfies these conditions.'}
+function inspect(){if(list.length){mode=Number($('kind').selectedIndex>=5);load(...list[i]);$('lab').scrollIntoView()}}
+load(...presets[1]);table(0);
+for(let b=1;b<=4;b++)for(let h=0;h<2**(b*b);h++)all.push([b,h,classify(b,h).flags]);filter()
+</script></html>

@@ -1,0 +1,68 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 42 · When balance splits the roles</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:960px;background:#071522;color:#ebf4ff;font:16px/1.53 system-ui;padding:4vw}h1{font-size:clamp(36px,6vw,60px);line-height:1.04;letter-spacing:-.048em;margin:.35em 0}h2{font-size:23px;line-height:1.2}p,li{color:#c0d4e3}small,b,summary{color:#74e8d2}small{font-weight:750;letter-spacing:.13em}section{padding:clamp(12px,3vw,24px);border:1px solid #294760;background:#102638;border-radius:18px;margin:22px 0}.panel{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center}button,select{background:#19354b;border:1px solid #4a6b84;color:inherit;font:inherit;padding:8px;border-radius:8px;margin:3px 3px 3px 0;font-size:14px;cursor:pointer}button[aria-pressed=true]{background:#78e8d3;color:#091422}button:hover,select:hover{border-color:white}strong{display:block;color:#ffcc84;font-size:32px;line-height:1.1}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;text-align:center;font-size:14px}.stats div{background:#081727;border-radius:11px;padding:12px 4px}svg{width:100%;display:block;max-width:460px;margin:auto}svg text{font-family:system-ui;text-anchor:middle}#legend{font-size:14px;text-align:center}.amber{color:#ffcc84}#group{font:15px/1.7 monospace}#group span{display:inline-block;margin:3px 5px 2px 0;color:#dbe8fe}#group span b{padding-left:3px}summary{cursor:pointer}details{margin:12px 0}code{color:#ffcc84}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #314c62;text-align:right;padding:10px 0}td:first-child,th:first-child{text-align:left}#desc{min-height:86px}select{max-width:100%}@media(max-width:680px){.panel{grid-template-columns:1fr;gap:15px}#desc{min-height:0}svg{max-width:365px}}
+</style>
+<small>THE GOD VARIABLE &nbsp; / &nbsp; SANDBOX 42</small>
+<h1>When balance splits the roles</h1>
+<p>Sixteen positions begin on equal terms. Every group of six must balance. All 16 valid sign assignments separate the positions into two roles, even if we allow a complete reversal of the signs.</p>
+<section>
+<small>01 &nbsp; / &nbsp; CHANGE WHAT THE MODEL KEEPS</small>
+<h2>Same signs, different relationships</h2>
+<div id="modes"></div><p id="desc"></p>
+<div class="panel">
+<div><div id="ring"></div><div id="legend"></div></div>
+<div><div id="stats" class="stats"></div>
+<p><label>Balanced assignment<br><select id="state" onchange="draw()"></select></label><button onclick="reverse()">Flip all signs</button></p>
+<label id="which" for="start"></label><br><select id="start" onchange="draw()"></select>
+<div id="group"></div><p id="insight" aria-live="polite"></p></div></div>
+<details><summary>What counts as the same role?</summary><p>Two positions have the same role if we can relabel the entire network to move one onto the other, keep all the specified relationships and preserve either every sign or every reversed sign. Colors label equivalent positions. Neither color has priority. White outlines identify the selected relationship.</p><p>In the six-position model a group's index marks its first position in the diagram. There is a group at every possible index. No starting point is preferred. In the reduced pair model the circle is only a display layout. The thin lines show all the retained pairs.</p></details>
+</section>
+<small>02 &nbsp; / &nbsp; THE REASON</small>
+<h2>Count the neighbors who agree</h2>
+<p>For each index i, balance the positions at offsets <code>0, 1, 2, 4, 5, 6</code>, wrapping around the circle. One group in isolation has 20 assignments with three plus signs and three minus signs. Every position can exchange roles with every other when a global sign flip is allowed.</p>
+<p>After the groups overlap, adjacent positions share four groups. Every other pair shares at most three. That makes neighbors identifiable from the groups alone. Count how many of each position’s two neighbors carry its own sign.</p>
+<div id="counts"></div>
+<p>If all positions played the same role, every count would agree. There are only three possibilities.</p>
+<ul><li><b>Two</b> forces all signs to agree.</li><li><b>Zero</b> forces alternating signs. Each group has a four-to-two split.</li><li><b>One</b> forces pairs of equal signs alternating in blocks of two. Each group repeats the same three signs twice, so the sum cannot vanish.</li></ul>
+<p>Every possibility fails. The example with four pluses followed by four minuses, repeated twice, proves that balance itself is possible.</p>
+<section><small>03 &nbsp; / &nbsp; WHAT WAS TESTED</small>
+<h2>Two kinds of overlap</h2>
+<table><tr><th>Connected pair networks, 2–7 positions</th><th>Count</th></tr><tr><td>Allow opposite nonzero windings</td><td>70,512</td></tr><tr><td>Contain an odd cycle</td><td>1,823,219</td></tr></table>
+<p>Opposite winding on every link requires two alternating classes. A connected network that starts with all positions equivalent keeps that equivalence whenever it can balance.</p>
+<table><tr><th>Repeated group patterns, 3–12 positions</th><th>Count</th></tr><tr><td>No unit-sign solution</td><td>234</td></tr><tr><td>At least one fully equivalent solution</td><td>138</td></tr><tr><td>Solutions always split roles</td><td>6</td></tr></table>
+<p>Each pattern uses all circular shifts of one even-size subset. Rotations of the same seed count once. The six successes all have 12 positions and groups of six. The 16-position example above is a separate follow-up with reflection symmetry.</p>
+<details><summary>Why the pair control has exactly the same solutions</summary><p>Let yᵢ = wᵢ + wᵢ₊₄. Six-way balance says three consecutive y values sum to zero. Subtract neighboring equations to obtain yᵢ₊₃ = yᵢ. On a 16-position ring this makes y constant and therefore zero. We can keep just wᵢ₊₄ = −wᵢ. The four independent cycles can then be swapped or rotated separately. Their original group membership has been discarded.</p></details></section>
+<p>These static constraints force structural differences in a specified network. They do not select a sign, an observer, a history, or a direction of time. The overlap pattern and the nonzero premise are inputs.</p>
+<script>
+const $=id=>document.getElementById(id),D={"n":16,"m":119,"solutions":[3855,7710,11565,15420,19275,23130,26985,30840,34695,38550,42405,46260,50115,53970,57825,61680],"roles":[[[0,3,4,7,8,11,12,15],[1,2,5,6,9,10,13,14]],[[0,1,4,5,8,9,12,13],[2,3,6,7,10,11,14,15]],[[0,1,4,5,8,9,12,13],[2,3,6,7,10,11,14,15]],[[0,3,4,7,8,11,12,15],[1,2,5,6,9,10,13,14]],[[0,1,4,5,8,9,12,13],[2,3,6,7,10,11,14,15]],[[0,3,4,7,8,11,12,15],[1,2,5,6,9,10,13,14]],[[0,3,4,7,8,11,12,15],[1,2,5,6,9,10,13,14]],[[0,1,4,5,8,9,12,13],[2,3,6,7,10,11,14,15]],[[0,1,4,5,8,9,12,13],[2,3,6,7,10,11,14,15]],[[0,3,4,7,8,11,12,15],[1,2,5,6,9,10,13,14]],[[0,3,4,7,8,11,12,15],[1,2,5,6,9,10,13,14]],[[0,1,4,5,8,9,12,13],[2,3,6,7,10,11,14,15]],[[0,3,4,7,8,11,12,15],[1,2,5,6,9,10,13,14]],[[0,1,4,5,8,9,12,13],[2,3,6,7,10,11,14,15]],[[0,1,4,5,8,9,12,13],[2,3,6,7,10,11,14,15]],[[0,3,4,7,8,11,12,15],[1,2,5,6,9,10,13,14]]]}
+let mode=1
+$('state').innerHTML=D.solutions.map((v,i)=>'<option value="'+i+'">'+(i+1)+' / 16 &nbsp; '+Array.from({length:8},(_,j)=>v>>j&1?'+':'−').join('')+' …</option>').join('')
+$('start').innerHTML=Array.from({length:16},(_,i)=>'<option value="'+i+'">Position '+(i+1)+'</option>').join('')
+function reverse(){$('state').value=D.solutions.indexOf(65535^D.solutions[+$('state').value]);draw()}
+function draw(){
+ let r=+$('state').value,s=+$('start').value,x=D.solutions[r],bit=i=>(x>>((i+16)%16))&1
+ let neigh=i=>Number(bit(i-1)===bit(i))+Number(bit(i+1)===bit(i))
+ let group=(mode===2?[0,4]:[0,1,2,4,5,6]).map(i=>(i+s)%16)
+ $('modes').innerHTML=['Before signs','Six-position groups','Reduced pairs'].map((v,i)=>'<button aria-pressed="'+(i===mode)+'" onclick="mode='+i+';draw()">'+v+'</button>').join('')
+ $('desc').textContent=['Ignore the signs. Every position belongs to six groups. Rotations take any position to any other. The white outlines mark one group.','Keep each group and its signs. Every group balances. The positions now separate into two equally sized classes, identified by their local relationships.','Keep only the implied opposite pairs, four positions apart. Every valid sign assignment remains available. Permutations of the four independent cycles restore full equivalence.'][mode]
+ const P=i=>[200+153*Math.sin(i*Math.PI/8),200-153*Math.cos(i*Math.PI/8)]
+ let z='<svg viewBox="0 0 400 400" role="img" aria-label="Sixteen positions with '+(mode===1?'two roles':'one role')+'">'
+ if(mode!==2)z+='<circle cx="200" cy="200" r="153" fill="none" stroke="#567994" stroke-width="2"/>'
+ else for(let i=0;i<16;i++){let [a,b]=P(i),[c,d]=P(i+4);z+='<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+(i===s?'white':'#436481')+'" stroke-width="1.8"/>'}
+ for(let i=0;i<16;i++){
+ let [u,v]=P(i),fill=mode===1?(D.roles[r][0].includes(i)?'#78ead4':'#ffca85'):'#9ac3ed'
+ z+='<circle cx="'+u+'" cy="'+v+'" r="19" fill="'+fill+'"/><text x="'+u+'" y="'+(v+7)+'" font-size="23" fill="#091c2d">'+(mode?(bit(i)?'+':'−'):'·')+'</text><text x="'+(200+1.225*(u-200))+'" y="'+(205+1.225*(v-200))+'" font-size="13" fill="#d5e4f5">'+(i+1)+'</text>'
+ if(group.includes(i))z+='<circle cx="'+u+'" cy="'+v+'" r="23" stroke="#fff" stroke-width="2" fill="none"/>'
+ }
+ z+='<text x="200" y="192" fill="#fff" font-size="28" font-weight="bold">'+(mode===1?'2 roles':'1 role')+'</text><text x="200" y="218" font-size="14" fill="#bdd3e9">'+(mode?'Sum = 0':'All equivalent')+'</text></svg>'
+ $('ring').innerHTML=z
+ $('legend').innerHTML=mode===1?'<b>8 positions</b> &nbsp; · &nbsp; <span class="amber">8 positions</span>':'All 16 positions are equivalent'
+ $('stats').innerHTML='<div><strong>16</strong>valid states</div><div><strong>'+(mode===1?2:1)+'</strong>distinct roles</div>'
+ $('state').disabled=!mode
+ $('which').textContent=mode===2?'Inspect pair starting at':'Inspect group starting at'
+ $('group').innerHTML=group.map(i=>'<span>'+(i+1)+(mode?'<b>'+(bit(i)?'+':'−')+'</b>':'')+'</span>').join('')
+ $('insight').textContent=mode===1?'This group contains three of each sign. Position '+(s+1)+' has '+neigh(s)+' neighbors of its own sign.':mode===2?'Each retained pair contains one of each sign. All four cycles play the same role.':'Every position belongs to the same number of groups.'
+ $('counts').innerHTML=mode===1?[...new Set(Array.from({length:16},(_,i)=>neigh(i)))].map(v=>'<p><b>'+v+' matching neighbors</b> &nbsp; '+Array.from({length:16},(_,i)=>i).filter(i=>neigh(i)===v).map(i=>i+1).join(', ')+'</p>').join(''):'<p>Select six-position groups above to compare the local counts.</p>'
+}
+draw()
+</script></html>

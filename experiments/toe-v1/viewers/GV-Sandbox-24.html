@@ -1,0 +1,47 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 24 · Can OFF lose stability?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:25px 16px 60px;max-width:760px;background:#091523;color:#e3edf4;font:17px/1.52 system-ui}header,b,td:first-child{color:#69e5cf}header{letter-spacing:3px;font-size:13px}h1{font-size:clamp(33px,7vw,54px);line-height:1.08;margin:.5em 0}section{background:#11283a;border-radius:18px;padding:16px}button{background:#19354a;border:1px solid #527285;color:white;font:inherit;padding:8px 11px;border-radius:9px;margin:3px;cursor:pointer}button[aria-pressed=true]{background:#69e5cf;color:#092135}svg{display:block;width:100%;max-width:400px;margin:auto}small,summary{color:#bcd1e1}strong{color:#ffc573}table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #365369;padding:10px 3px}summary{cursor:pointer}h2{line-height:1.2}#verdict{font-size:21px;font-weight:650}input{width:100%;accent-color:#69e5cf}p{margin:12px 0}details{margin:20px 0}label{display:block}#view{display:grid;align-items:center}@media(min-width:600px){#view{grid-template-columns:40% 60%}}
+</style>
+<header>THE GOD VARIABLE / SANDBOX 24</header>
+<h1>Can OFF lose stability?</h1>
+<p>In the original model, removing a link can make more states possible. For a lower-cost state to appear, we had to change how the model counts the cost of a site.</p>
+<section>
+<div><button onclick="model(0)">Per link</button><button onclick="model(1)">Per site</button></div>
+<div id="view"><svg viewBox="0 0 260 192" role="img" aria-label="AB and BC are positive. AC is negative when connected.">
+<path d="M38 149L130 40L222 149" fill="none" stroke="#69e5cf" stroke-width="4"/><path id="wire" d="M38 149H222" stroke="#ffc573" stroke-width="4" stroke-dasharray="8 5"/>
+<g fill="#213f56" stroke="#9db9ce"><circle cx="38" cy="149" r="23"/><circle cx="130" cy="40" r="23"/><circle cx="222" cy="149" r="23"/></g><g fill="white" font-size="18" text-anchor="middle"><text x="38" y="155">A</text><text x="130" y="46">B</text><text x="222" y="155">C</text></g></svg>
+<svg id="plot" viewBox="0 0 350 238" role="img" aria-label="Cost relative to zero for positive and negative amplitudes"></svg></div>
+<button id="cut" onclick="openLink=!openLink;draw()">Remove AC</button>
+<p id="verdict" aria-live="polite"></p><p id="detail"></p>
+<label for="amp">Test amplitude q · <b id="q"></b></label>
+<input type=range id="amp" min="-1" max="1" step=".01" value="0" oninput="draw()">
+<div id="readout"></div><button onclick="el('amp').value=0;draw()">Exact zero</button>
+<p><small>The horizontal axis is amplitude, never time. The curve samples (A, B, C) = (q, √2 q, q). Its vertical scale adapts to the view. The classification uses all directions. The slider only inspects the curve.</small></p>
+</section>
+<h2>What changed?</h2>
+<p><b>Per link.</b> Each link pays half the square of its mismatch. For AC that is (A+C)²/2. Every term is nonnegative. Removing AC leaves A = B = C free, including zero.</p>
+<p><b>Per site.</b> Each site pays x²/2 + x⁴/4. Each link contributes −sxy, with sign s. Removing AC drops the term +AC while keeping all site costs. Along the plotted direction the open cost becomes 2(1−√2)q² + 1.5q⁴. Near zero the negative quadratic wins. The slope at zero is still exactly zero.</p>
+<h2>Every single-link removal</h2>
+<table><tr><td>868</td><td>Minimum to saddle under per-site cost</td></tr><tr><td>3,272</td><td>Saddle to minimum</td></tr><tr><td>392,228</td><td>Saddle in both graphs</td></tr><tr><td>264</td><td>Minimum in both graphs</td></tr></table>
+<p>Across all 396,632 comparisons, the original cost never produced a negative direction. In the 18,336 comparisons from Sandbox 22’s hidden twists, the per-site cost already had a saddle on both sides.</p>
+<details><summary>Does the equal-weight choice decide the result?</summary>
+<p>Let r be the positive ratio of site quadratic strength to link strength, with any positive quartic strength. Each of the 868 examples has a whole interval of ratios where the change holds, starting at 1 inclusive and ending just below the following upper bounds.</p>
+<table><tr><td>420</td><td>3-site component</td><td>√2</td></tr><tr><td>288</td><td>4-site component</td><td>(√17−1)/2</td></tr><tr><td>160</td><td>5-site component</td><td>√7−1</td></tr></table>
+<p>The unit choice is exactly the lower boundary in every case. At the upper boundary the quartic still gives a strict minimum. These intervals apply to this group of 868, not every possible network at other weights.</p></details>
+<h2>Where the test stops</h2>
+<p>Both the graph and the cost rule are supplied. Removing a link compares separate structures. No mechanism removes it. A saddle admits lower values nearby, but supplies neither a first displacement nor a direction of motion.</p>
+<script>
+const el=id=>document.getElementById(id);let site=0,openLink=false;
+function model(i){site=i;draw()}
+function cost(q){return site?((openLink?2:3)-2*Math.SQRT2)*q*q+1.5*q**4:((Math.SQRT2-1)**2+(openLink?0:2))*q*q}
+function draw(){
+document.querySelectorAll('section > div:first-child button').forEach((e,i)=>e.setAttribute('aria-pressed',site===i));
+el('wire').style.opacity=openLink?0:1;el('cut').textContent=openLink?'Restore AC':'Remove AC';
+let q=Number(el('amp').value),X=x=>174+146*x,Y=x=>163-135*x/cost(1),path='';
+for(let k=-100;k<=100;k++){let x=k/100;path+=(k===-100?'M':'L')+X(x)+' '+Y(cost(x))}
+el('plot').innerHTML='<path d="M18 163H332M174 15V202" stroke="#7695ac"/><path d="'+path+'" stroke="#69e5cf" stroke-width="3" fill="none"/><circle cx="'+X(q)+'" cy="'+Y(cost(q))+'" r="6" fill="#ffc573"/><g fill="#c9dbe9" font-size="14"><text x="20" y="18">Cost</text><text x="18" y="224">−1</text><text x="169" y="224">0</text><text x="308" y="224">+1</text></g>';
+el('q').textContent=q.toFixed(2);el('readout').textContent='Cost relative to OFF = '+cost(q).toFixed(6);
+el('verdict').textContent=site&&openLink?'OFF is a saddle':!site&&openLink?'OFF shares the minimum':'OFF is the unique minimum';
+el('detail').textContent=site?(openLink?'Both signs of a small amplitude lower the cost. Neither is selected.':'The quadratic is (A−B+C)²/2. The quartic keeps zero uniquely lowest.'):(openLink?'All equal readings cost zero. The plotted slice misses that flat direction.':'Only zero satisfies all three links.');
+}draw()
+</script></html>

@@ -1,0 +1,41 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 25 · Does OFF have to move?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:740px;padding:24px 15px 60px;background:#081523;color:#e7eff7;font:17px/1.52 system-ui}header,b,td:first-child{color:#68e5cf}header{letter-spacing:3px;font-size:13px}h1{font-size:clamp(34px,7vw,55px);line-height:1.05;margin:.5em 0}section{background:#11283a;padding:16px;border-radius:18px}button{background:#213a50;color:white;border:1px solid #56738a;border-radius:9px;padding:9px 13px;margin:3px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#68e5cf;color:#071828}svg{display:block;width:100%;max-width:530px;margin:auto}small{color:#c1d3df}strong{color:#ffc375}td{border-bottom:1px solid #365269;padding:10px 4px}table{width:100%;font-variant-numeric:tabular-nums}h2{line-height:1.15}summary{cursor:pointer}input{width:100%;accent-color:#69e5cf}#verdict{font-size:19px}p{margin:12px 0}details{margin-top:20px}
+</style>
+<header>THE GOD VARIABLE / SANDBOX 25</header>
+<h1>Does OFF have to move?</h1>
+<p>In all 868 cases, OFF remains a solution. Two equally low alternatives appear when the link is weakened. The equations give no preference between them.</p>
+<section>
+<div><button onclick="choose(1)">3 sites</button><button onclick="choose(2)">4 sites</button><button onclick="choose(3)">5 sites</button></div>
+<p><b>Stationary endpoint readings</b><br><small>Each vertical slice is a separate static problem. The horizontal axis shows how much of one link is missing. It is not time.</small></p>
+<svg id="plot" viewBox="0 0 410 282" role="img" aria-label="A zero solution across all missing fractions and two mirror solutions above and below zero"></svg>
+<small><b>Teal curves</b> · global minima &nbsp; <strong>Amber line</strong> · zero solution</small>
+<p><label for="p">Missing fraction · <b id="value"></b></label><input type=range id="p" min="0" max="100" value="100" oninput="draw()"></p>
+<button onclick="setP(0)">Intact</button><button onclick="setP(50)">Half</button><button onclick="setP(100)">Removed</button>
+<div aria-live="polite"><p id="verdict"></p><table><tbody id="numbers"></tbody></table></div>
+<small>Readings use a sign convention where each intact link in the component favors opposite values. Other components are zero. Costs are dimensionless.</small>
+</section>
+<h2>Give the link a choice</h2>
+<p>Allow the missing fraction to be an unknown between 0 and 1. Assume no separate cost for the link. At zero, every link strength has the same cost and the slope with respect to link strength is zero. No first change is specified.</p>
+<p>If we additionally require the lowest possible cost over both readings and link strength, full removal wins. Both mirror states still tie. That requirement selects possible configurations without explaining how any change occurs.</p>
+<h2>What each rule permits</h2>
+<table><tr><td>Stationarity</td><td>Zero is allowed throughout.</td></tr><tr><td>Local minimum</td><td>Any positive weakening excludes zero in these 868 cases.</td></tr><tr><td>Global minimum</td><td>The same two mirror states win at each positive weakening.</td></tr><tr><td>One specific sign</td><td>No rule here selects it.</td></tr></table>
+<details><summary>Which cases are included?</summary><p>Sandbox 24 identified 420 deletions on three-site components, 288 on four and 160 on five. Each component was a complete graph before deletion. Site sign conventions can make every link negative. The equal site and link weights are inherited from Sandbox 24 and sit at the threshold for this effect. These cases are selected for their curvature change and do not represent generic networks.</p></details>
+<details><summary>How the branches were calculated</summary><p>With m other sites and missing fraction p, let the two endpoints be a and every other reading be −c. For nonzero solutions, z = a² solves z(2−p+z)³ = m³(p−z), with c = a(2−p+z)/m. The left side increases and the right decreases. The graph displays both signs and the zero solution. The reproduction package proves that these exhaust the possibilities.</p></details>
+<script>
+const el=id=>document.getElementById(id);let m=1;
+function root(m,p){let l=0,h=p;for(let i=0;i<60;i++){let z=(l+h)/2;if(z*(2-p+z)**3<m**3*(p-z))l=z;else h=z}let a=Math.sqrt((l+h)/2),c=a*(2-p+a*a)/m;return [a,c,-(2*a**4+m*c**4)/4]}
+function choose(i){m=i;draw()}
+function setP(v){el('p').value=v;draw()}
+function draw(){
+document.querySelectorAll('section > div:first-child button').forEach((e,i)=>e.setAttribute('aria-pressed',m===i+1));
+let p=+el('p').value/100,[a,c,E]=root(m,p),X=t=>44+331*t,Y=t=>126-109*t;
+let s='<path d="M44 17V235H375 M44 17H375" stroke="#486075" fill="none"/><g font-size="14" fill="#c5d8e9"><text x="13" y="22">+1</text><text x="19" y="131">0</text><text x="13" y="239">−1</text><text x="44" y="260">Intact</text><text x="375" y="260" text-anchor="end">Removed</text></g>';
+for(let sign of [1,-1]){let path='';for(let j=0;j<=200;j++){let t=(j/200)**2;path+=(j?'L':'M')+X(t)+' '+Y(sign*root(m,t)[0])}s+='<path d="'+path+'" fill="none" stroke="#68e5cf" stroke-width="3"/>'}
+s+='<path d="M44 126H375" stroke="#ffc375" stroke-width="3"/><path d="M'+X(p)+' 17V235" stroke="white" stroke-dasharray="4 4"/>';
+for(let v of [0,a,-a])s+='<circle cx="'+X(p)+'" cy="'+Y(v)+'" r="5" fill="'+(v||!p?'#68e5cf':'#ffc375')+'" stroke="#081523"/>';
+el('plot').innerHTML=s;el('value').textContent=Math.round(100*p)+'%';
+el('verdict').textContent=p?'Three stationary states. Zero is a saddle.':'One stationary state. Zero is the unique minimum.';
+el('numbers').innerHTML=[['Slope at zero','0'],['Two endpoint values',p?'both +'+a.toFixed(4)+' or both −'+a.toFixed(4):'0'],['Other sites',p?'−'+c.toFixed(4)+' or +'+c.toFixed(4):'0'],['Minimum cost',E.toFixed(6)]].map(([u,v])=>'<tr><td>'+u+'</td><td>'+v+'</td></tr>').join('')}
+draw()
+</script></html>

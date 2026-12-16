@@ -1,0 +1,128 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 03 · Memory and time</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1040px;padding:28px 5% 60px;color:#e8f3fa;background:radial-gradient(ellipse at 70% 12%,#10263a,transparent 45%),#060e19;font:16px/1.52 system-ui}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header,small,h3{font:bold 12px/1.6 monospace;text-transform:uppercase;letter-spacing:1.5px;color:#79dfff}header{border-bottom:1px solid #334655;padding-bottom:15px}h1,h2{font:normal clamp(36px,6vw,64px)/1.08 Georgia;margin:30px 0 15px}h2{font-size:30px;margin-top:6px}p{color:#bccfdd;margin:10px 0 18px}b,strong{color:#ffd494}section,details{border-top:1px solid #314251;padding:24px 0;margin-top:20px}select,button{background:#12283b;color:#e8f3fa;font:inherit;border:1px solid #42607a;border-radius:8px;padding:10px 12px;cursor:pointer;max-width:100%}label{display:block;font-size:14px;color:#a6c6d8}select{display:block;width:100%;margin-top:6px}button:hover,select:hover{border-color:#76daf8}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:#0a1929;border:1px solid #284157;border-radius:15px;padding:18px;min-width:0}.yes{border-color:#56d3ec;background:#0c2838}.off{opacity:.58}svg{width:100%;display:block;margin:auto;max-width:560px}summary{cursor:pointer;color:#8be5ff}pre{font-size:13px;overflow:auto;background:#06101c;padding:14px}#out,#conclusion{border-left:2px solid #ffc172;padding:0 14px;margin:20px 0}#equation{font:18px monospace;color:#86e5fc;padding:18px 0}.card p{margin:4px 0}#cards{margin-top:18px}#cards small{color:#aac3d6}#cards .yes small{color:#7ce5ff}article{padding:22px 0}a{color:#94e1ff}@media(max-width:650px){.grid{grid-template-columns:1fr;gap:12px}.card{padding:14px}header{font-size:10px}body{padding-top:18px}h2{font-size:26px}}
+</style>
+<style>
+body{max-width:1080px}header,.row{flex-wrap:wrap}button{font-size:15px}#board{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:18px 0}.state{border:1px solid #31506b;border-radius:12px;padding:12px;text-align:center;background:#0b1b2e}.state strong{font:32px Georgia}.chips{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:10px}.chips button{padding:8px 0;color:#8ca3b8;border-color:#31445a;background:#091524}.chips button[aria-pressed=true]{background:#154354;border-color:#66d5f0;color:#dbfbff}.state small{display:block;font-size:10px;letter-spacing:1px}.controls{display:flex;gap:10px;flex-wrap:wrap}#result{background:linear-gradient(125deg,#0a2638,#0c1727);padding:18px;border-radius:14px;border:1px solid #295068;margin:16px 0}#count{font:38px Georgia;color:#ffc676}#orders{font:20px/1.7 monospace;letter-spacing:3px;color:#95eaff}#result p{margin:8px 0}.track{height:10px;background:#203246;border-radius:6px;margin:8px 0 18px;overflow:hidden}.track div{height:100%;background:#78ddfc}input{width:100%;accent-color:#79dfff;margin:18px 0}summary{padding:5px 0}.scroll{overflow:auto}th,td{padding:7px;text-align:right;border-bottom:1px solid #314357}table{width:100%;font-size:14px;border-collapse:collapse}#reveal{color:#ffe2b8}h2{line-height:1.2}select{font-size:16px}.state button:focus-visible,button:focus-visible{outline:3px solid #ffc783}#board.hide .chips{display:none}@media(max-width:650px){.state{padding:9px 4px}.chips{grid-template-columns:1fr}.chips button{padding:8px}#board{gap:5px}.state small{letter-spacing:0;font-size:10px}body{padding:15px 3.6%}header{font-size:10px}.state strong{font-size:26px}#orders{font-size:17px}button{font-size:14px}#count{font-size:30px}}
+</style>
+<header><span>GV &nbsp; / &nbsp; God Variable</span><span>Thought experiment 03</span></header>
+<h1>Can memory tell time?</h1>
+<p>Five states. No timestamps, arrows or marked beginning. Each state can hold a reference to another state. The solver sees the records and tests all 120 possible sequences. The original order stays hidden until you reveal it.</p>
+<section><small>01 &nbsp; / &nbsp; Reconstruct a history</small>
+<h2>What do the records tell us?</h2>
+<div class=grid><label>Record pattern<select id=pattern><option value=all>All ten records</option><option value=chain>Four immediate predecessors</option><option value=gap>Nine records, one critical gap</option><option value=blank>No records</option><option value=conflict>Two conflicting records</option><option value=custom disabled>Edited by hand</option></select></label>
+<label>How to interpret a record<select id=rule><option value=either>Past or future, globally unknown</option><option value=past>Records refer to earlier states</option><option value=future>Records refer to later states</option><option value=size>Counts only, assume past records</option><option value=free>References have no time meaning</option></select></label></div>
+<div id=board></div>
+<p id=hint></p>
+<div class=controls><button id=shuffle>Shuffle cards</button><button id=new>New hidden history</button><button id=reset>Reset</button></div>
+<div id=result aria-live=polite><div id=count></div><div id=orders></div><p id=why></p><button id=show>Reveal original</button><p id=reveal></p></div>
+<p>Read candidate sequences from left to right. Letters are arbitrary identifiers. The hidden order generates the test data and scores the result. It is never passed to the solver.</p></section>
+<section><small>02 &nbsp; / &nbsp; Controlled comparisons</small><h2>Four records can beat nine.</h2>
+<div class=grid><div class=card><button id=four>Try four records</button><p>Each state except the first remembers only its immediate predecessor. If records point backward, the four links force a unique history. Record counts stay at one after the first state.</p></div>
+<div class=card><button id=nine>Try nine records</button><p>Remove only the record linking the second and third states. Their order can flip. The other nine comparisons cannot settle that pair.</p></div>
+<div class=card><button id=symmetric>Hide the time convention</button><p>Even perfect records fit two mirror histories when they could all point to the past or all point to the future. If each reference means only “related,” all 120 orders fit.</p></div>
+<div class=card><button id=conflict>Test a contradiction</button><p>Two states remember each other. Neither can be strictly earlier than the other under both claims. Zero candidates means the rule and the data disagree.</p></div></div></section>
+<section><small>03 &nbsp; / &nbsp; Random record loss</small><h2>How much can we forget?</h2>
+<p>Start with all ten true references. Keep each independently with the same probability. Assume surviving records refer to the past and none are false. The slider changes the probability across histories, not the cards above.</p>
+<div class=card><div class=row><label for=q>Chance each record survives</label><strong id=pct></strong></div><input id=q type=range min=0 max=100 value=50><div id=bars></div></div>
+<p>At 50% retention, 1,023 of 1,024 patterns exclude the exact reverse, yet only 64 recover the full history. Even one surviving reference rules out the exact reverse under the past-only rule. That still leaves many other possible histories.</p>
+<details><summary>Inspect the enumeration and formulas</summary>
+<p>The five distinct states have ten possible past references. Every subset was tested against all 120 orders. Relabeling the states leaves the totals unchanged. Each row groups patterns by how many records survived.</p>
+<div class=scroll><table><thead><tr><th>Kept</th><th>Patterns</th><th>Unique by links</th><th>Unique by counts</th><th>Reverse excluded</th></tr></thead><tbody id=table></tbody></table></div>
+<p>With survival probability q, all four adjacent records survive with probability q⁴. This is necessary and sufficient for a unique reconstruction. When any adjacent comparison is missing, swapping those two states preserves every other comparison.</p>
+<p>Counts alone tell us a state holding k distinct past records must have at least k predecessors. Only five different counts force a unique order. That requires all ten records, probability q¹⁰. The exact reverse is excluded with probability 1 − (1 − q)¹⁰.</p>
+<p>Loss is modeled by removing individual references from a snapshot. There is no simulation of time evolution, erasure physics, entropy or observer experience.</p></details>
+<details><summary>Reproduce in Python 3</summary><p>Standard library only. The script verifies all 1,024 record subsets for a fixed hidden order and checks complete and predecessor-only records for every relabeling.</p><button id=save>Download experiment</button><pre id=code>&quot;&quot;&quot;GV 03. Exact enumeration. Standard Python 3, no dependencies.&quot;&quot;&quot;
+from itertools import permutations, combinations
+from math import factorial
+from fractions import Fraction as F
+names=&quot;ABCDE&quot;
+orders=list(permutations(names))
+# One hidden order suffices by relabeling symmetry. Check all relabelings below.
+truth=tuple(&#x27;DBEAC&#x27;)
+def observes(order):
+    return {(later,earlier) for earlier,later in combinations(order,2)}
+def fits(records):
+    return [p for p in orders if records&lt;=relations[p]]
+relations={p:observes(p) for p in orders}
+def totals():
+    edges=sorted(relations[truth])
+    rows={i:[0,0,0,0,0] for i in range(11)}
+    for m in range(1&lt;&lt;10):
+        records={e for j,e in enumerate(edges) if m&gt;&gt;j &amp; 1}
+        k=len(records)
+        eligible=fits(records)
+        assert truth in eligible
+        assert (truth[::-1] in eligible)==(k==0)
+        assert (len(eligible)==1)==all((b,a) in records for a,b in zip(truth,truth[1:]))
+        rev=fits({(b,a) for a,b in records})
+        assert set(rev)=={p[::-1] for p in eligible}
+        sizes=[sum(x==a for x,y in records) for a in truth]
+        unique=len(set(sizes))==5
+        if unique: assert sizes==list(range(5))
+        row=rows[k]
+        for i,v in enumerate([1,len(eligible)==1,unique,len(eligible),truth[::-1] not in eligible]):
+            row[i]+=v
+    assert sum(r[0] for r in rows.values())==1024
+    for p in orders:
+        assert fits(relations[p])==[p]
+        chain=set(zip(p[1:],p))
+        assert fits(chain)==[p]
+    return rows
+def rates(rows,q):
+    # Each of ten true references survives independently with probability q.
+    return [sum(F(r[j])*q**k*(1-q)**(10-k) for k,r in rows.items()) for j in (1,2,4)]
+if __name__==&#x27;__main__&#x27;:
+    rows=totals()
+    for k,r in rows.items():print(k,r)
+    for i in range(101):
+        q=F(i,100)
+        assert rates(rows,q)==[q**4,q**10,1-(1-q)**10]
+    print(&#x27;50% retention&#x27;,rates(rows,F(1,2)))
+    print(&#x27;One predecessor only&#x27;,fits(set(zip(truth[1:],truth))))
+    print(&#x27;Contradiction&#x27;,fits({(&#x27;A&#x27;,&#x27;B&#x27;),(&#x27;B&#x27;,&#x27;A&#x27;)}))
+</pre></details></section>
+<article class=card><small>GV &nbsp; / &nbsp; Interpretation</small><h2>A record can carry an order.</h2><p>The references encode relationships between states. Interpreting those relationships as traces of the past adds an asymmetry. This test cannot establish that time or physical irreversibility emerges from information alone.</p><b>Open question</b><p>Can the GV constraint explain why states retain traces of one side of a history and lack traces of the other, without labeling either side “past” in advance?</p></article>
+<script>
+const $=id=>document.getElementById(id),names='ABCDE',rows=[[1, 0, 0, 120, 0], [10, 0, 0, 600, 10], [45, 0, 0, 1450, 45], [120, 0, 0, 2200, 120], [210, 1, 0, 2299, 210], [252, 6, 0, 1717, 252], [210, 15, 0, 923, 210], [120, 20, 0, 351, 120], [45, 15, 0, 90, 45], [10, 6, 0, 14, 10], [1, 1, 1, 1, 1]];
+function perm(s){return s.length?[...s].flatMap(x=>perm(s.replace(x,'')).map(y=>x+y)):['']}
+const orders=perm(names);
+function solve(rec,rule){
+ const n=Object.fromEntries([...names].map(x=>[x,rec.filter(e=>e[0]===x).length]));
+ return orders.filter(p=>{
+ const past=rec.every(([a,b])=>p.indexOf(b)<p.indexOf(a)),future=rec.every(([a,b])=>p.indexOf(b)>p.indexOf(a));
+ return rule==='free'||(rule==='size'?[...p].every((x,i)=>n[x]<=i):rule==='past'?past:rule==='future'?future:past||future)
+ })
+}
+let truth='DBEAC',cards='CADEB',records=[],visible=false;
+function mix(x){let y;do{y=orders[Math.floor(Math.random()*120)]}while(x===y);return y}
+function load(){
+ let t=$('pattern').value;records=[];
+ for(let i=1;i<5;i++)for(let j=0;j<i;j++)if(t==='all'||(t==='chain'&&j===i-1)||(t==='gap'&&!(i===2&&j===1)))records.push(truth[i]+truth[j]);
+ if(t==='conflict')records=['AB','BA'];visible=false;render()
+}
+function render(){
+ const r=$('rule').value,res=solve(records,r),size=r==='size';
+ $('board').className=size?'hide':'';
+ $('board').innerHTML=[...cards].map(a=>'<div class="state"><strong>'+a+'</strong><small>'+records.filter(e=>e[0]===a).length+' kept</small><div class="chips">'+[...names].filter(b=>a!==b).map(b=>'<button aria-label="'+a+' records '+b+'" aria-pressed="'+records.includes(a+b)+'" data-ref="'+a+b+'">'+b+'</button>').join('')+'</div></div>').join('');
+ $('hint').textContent=size?'Only the number of records in each state enters the comparison. Switch modes to edit individual records.':'Blue letters are stored records. Tap a letter to add or remove it. For example, a blue B under A means A contains a record of B.';
+ $('count').textContent=res.length+' compatible '+(res.length===1?'order':'orders');
+ $('orders').textContent=res.slice(0,4).map(x=>[...x].join(' ')).join('   /   ')+(res.length>4?'  …':'');
+ $('why').textContent=!res.length?'No ordering meets every condition.':r==='free'?'A relationship with no temporal meaning excludes no orders.':r==='either'?'Each reading has an equally valid reverse. All records must share one convention.':size?'A state must have enough earlier positions to account for its record count.':res.length===1?'The selected time convention fixes the entire sequence.':'Several histories meet the selected convention.';
+ $('show').textContent=visible?'Hide original':'Reveal original';
+ $('reveal').textContent=visible?'Original: '+[...truth].join(' ')+' · '+(res.includes(truth)?res.length===1?'Recovered uniquely':'One of the candidates':'Excluded by these assumptions'):''
+}
+$('board').onclick=e=>{const x=e.target.dataset.ref;if(!x)return;records=records.includes(x)?records.filter(a=>a!==x):records.concat(x);$('pattern').value='custom';render();$('board').querySelector('[data-ref="'+x+'"]').focus({preventScroll:true})};
+$('pattern').onchange=load;$('rule').onchange=render;$('show').onclick=()=>{visible=!visible;render()};$('shuffle').onclick=()=>{cards=mix(cards);render()};
+$('new').onclick=()=>{truth=mix(truth);cards=mix(cards);if($('pattern').value==='custom')$('pattern').value='all';load()};
+function preset(t,r){$('pattern').value=t;$('rule').value=r;load();$('pattern').scrollIntoView({block:'center'})}
+$('reset').onclick=()=>{truth='DBEAC';cards='CADEB';$('q').value=50;rates();preset('all','either')};
+for(const [id,t,r] of [['four','chain','past'],['nine','gap','past'],['symmetric','all','either'],['conflict','conflict','past']])$(id).onclick=()=>preset(t,r);
+$('table').innerHTML=rows.map(([n,u,c,sum,v],i)=>'<tr>'+[i,n,u,c,v].map(a=>'<td>'+a+'</td>').join('')+'</tr>').join('');
+function rates(){
+ const q=+$('q').value/100;$('pct').textContent=$('q').value+'%';
+ $('bars').innerHTML=[['Exact reverse excluded',4],['Unique order from references',1],['Unique order from counts',2]].map(([name,j])=>{const v=100*rows.reduce((s,a,i)=>s+a[j]*q**i*(1-q)**(10-i),0);
+ return '<div class=row><span>'+name+'</span><b>'+(v>0&&v<.001?'&lt;0.001':v<100&&v>99.999?'&gt;99.999':+v.toFixed(3))+'%</b></div><div class=track><div style="width:'+v+'%"></div></div>'}).join('')
+}
+$('q').oninput=rates;rates();load()
+</script></html>

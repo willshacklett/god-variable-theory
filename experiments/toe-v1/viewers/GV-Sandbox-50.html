@@ -1,0 +1,52 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 50 · Does nothing have an OFF position?</title>
+<style>
+*{box-sizing:border-box}body{background:#071522;color:#eef6ff;max-width:860px;margin:auto;padding:4vw;font:16px/1.55 system-ui}h1{font-size:clamp(33px,6vw,54px);letter-spacing:-.045em;line-height:1.06;margin:.4em 0}h2{font-size:22px}p{color:#c0d5e5}small,b,summary{color:#73e9d0}small{letter-spacing:.12em;font-weight:700}section{background:#102638;border:1px solid #2a475f;padding:clamp(12px,3vw,24px);border-radius:17px;margin:24px 0}button{color:inherit;background:#19374d;border:1px solid #50728c;cursor:pointer;padding:9px;border-radius:9px;margin:3px 2px;font-size:15px}button[aria-pressed=true]{background:#76ead3;color:#081622}button:hover{border-color:white}table{width:100%;border-collapse:collapse}td,th{padding:8px 0;border-bottom:1px solid #315069;text-align:right}td:first-child,th:first-child{text-align:left}.gold,code{color:#ffce88}#box{display:flex;justify-content:center;align-items:center;height:140px;background:#071522;border:1px dashed #58728a;border-radius:16px;margin:13px 0}#device{display:flex;width:145px;height:68px;border-radius:36px;background:#38526b;padding:8px}#device.on{background:#36ac95;justify-content:flex-end}i{background:#f0f9ff;width:52px;border-radius:50%}#matrix button{width:100%;margin:0}#matrix td{padding:5px}#matrix th{text-align:center}.result{border-left:3px solid #ffce88;padding:8px 13px}summary{cursor:pointer}
+</style>
+<small>THE GOD VARIABLE &nbsp; / &nbsp; SANDBOX 50</small>
+<h1>Does nothing have<br>an OFF position?</h1>
+<p>Choose the case you want to describe. Only the switch belongs to the scene. The border, the controls and the labels belong to this page.</p>
+<section><small>01 &nbsp; / &nbsp; THE DISTINCTION</small>
+<div id="options"></div><div id="box" role="img"></div>
+<div id="readout" aria-live="polite"></div>
+<button onclick="pick(flip(current))">Exchange OFF and ON</button>
+<p id="comment"></p>
+<details><summary>Why the empty panel still has a label</summary><p>The page represents the absence of a switch. An actual absence of every object would also exclude this page. A description can refer to a missing thing without becoming a thing inside the described case.</p></details></section>
+<small>02 &nbsp; / &nbsp; AUDIT A RULE</small>
+<h2>Can symmetry force a switch to exist?</h2>
+<p>Each row gives an input description. Select the outputs that a consistency rule allows for that input. The settings preserve symmetry between OFF and ON. A description is self-consistent when its row allows itself. The table is static.</p>
+<section>
+<div id="presets"></div>
+<table id="matrix"></table>
+<p id="fixed" class="result" aria-live="polite"></p><p id="explain"></p>
+<details><summary>What changes when several outputs are allowed?</summary><p>A deterministic rule has one output per input. If the input is absence, swapping OFF and ON leaves it unchanged. Its unique output must also be unchanged. Only absence passes. With several outputs a rule may instead allow both present cases and exclude absence. Inspect the first row to see the extra requirement.</p></details>
+</section>
+<small>03 &nbsp; / &nbsp; TWO KINDS OF ZERO</small>
+<table><tr><th>Internal description</th><th>Assignments</th></tr><tr><td>One switch fixed OFF</td><td>1</td></tr><tr><td>Zero slots to fill</td><td>1 empty assignment</td></tr><tr><td>One slot with no legal reading</td><td>0</td></tr><tr><td>No system specified</td><td>Inapplicable</td></tr></table>
+<p>A zero value is a reading. An empty assignment fills no slots. An inconsistent requirement admits no assignment. If there is no system at all, the model has no internal state to measure.</p>
+<section><small>04 &nbsp; / &nbsp; EXACT TEST</small>
+<h2>All 19,683 two-input rules</h2><p>There are nine ordered input pairs, each with three candidate outputs. Of the 81 rules that respect the OFF and ON exchange, 54 admit only absence in the equation x = F(x,x) and 27 admit all three descriptions. None force presence. If we require symmetry under every permutation of all three labels, three rules remain and each admits all three.</p>
+<p>The absence label is external. The experiment cannot establish whether absolute nothingness is physically possible, or why anything exists.</p></section>
+<script>
+const $=x=>document.getElementById(x),names=['Absent','OFF','ON'],flip=i=>[0,2,1][i]
+let current=1,R
+function pick(k){
+ current=k
+ $('options').innerHTML=names.map((v,i)=>'<button aria-pressed="'+(i===k)+'" onclick="pick('+i+')">'+v+'</button>').join('')
+ $('box').innerHTML=k?'<div id="device" class="'+(k===2?'on':'')+'"><i></i></div>':''
+ $('box').setAttribute('aria-label',k?'Switch is '+names[k]:'No switch')
+ $('readout').innerHTML='<b>System present</b> &nbsp; '+(k?'Yes':'No')+'<br><b>Switch value</b> &nbsp; '+['Undefined',0,1][k]
+ $('comment').textContent=k?'Swapping changes the value. The switch remains present.':'There is no switch to reverse. The label “Absent” remains on the page.'
+}
+const examples=[['Identity',1,2],['Reverse',1,4],['Require presence',6,2],['No solution',6,4],['Allow all',7,7]]
+function reflected(m){return (m&1)|((m&2)<<1)|((m&4)>>1)}
+function set(a,f){R=[a,f,reflected(f)];draw()}
+function toggle(i,j){R[i]^=1<<j;if(i!==flip(i)||j!==flip(j))R[flip(i)]^=1<<flip(j);draw()}
+function draw(){
+ $('presets').innerHTML=examples.map(([v,a,f])=>'<button aria-pressed="'+(R[0]===a&&R[1]===f)+'" onclick="set('+a+','+f+')">'+v+'</button>').join('')
+ $('matrix').innerHTML='<tr><th>Input</th>'+names.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+names.map((x,i)=>'<tr><td>'+x+'</td>'+names.map((y,j)=>'<td><button aria-label="'+x+' permits '+y+'" aria-pressed="'+!!(R[i]>>j&1)+'" onclick="toggle('+i+','+j+')">'+(R[i]>>j&1?'Yes':'·')+'</button></td>').join('')+'</tr>').join('')
+ let fixed=names.filter((_,i)=>R[i]>>i&1)
+ $('fixed').textContent='Self-consistent cases — '+(fixed.join(', ')||'none')
+ $('explain').textContent=(R.every(v=>v)?R.every(v=>[1,2,4].includes(v))?'One output per input. ':'Several outputs are permitted. ':'At least one input has no permitted output. ')+(R[0]&1?'Absence is self-consistent.':R[0]===0?'The rule rejects the absent input outright.':fixed.length?'The first row explicitly requires presence whenever the input is absence. Both present values remain possible.':'The first row excludes absence and neither present value satisfies the rule. There is no solution.')
+}
+pick(1);set(1,2)
+</script></html>

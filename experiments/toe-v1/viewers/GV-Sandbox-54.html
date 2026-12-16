@@ -1,0 +1,46 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 54 · Who is there?</title>
+<style>
+*{box-sizing:border-box}body{background:#081422;color:#eaf3fc;font:17px/1.55 system-ui;margin:auto;padding:40px 5% 70px;max-width:830px}small{color:#78e3cf;letter-spacing:2px;font:bold 13px monospace}h1{font:normal clamp(38px,7vw,56px) Georgia;margin:12px 0}p{color:#c4d3e2}h2{font-size:21px}section{background:#102439;border:1px solid #324861;padding:5%;border-radius:18px;margin:22px 0}#pair{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:6px}svg{width:100%;display:block}path{fill:none;stroke:#76dacb;stroke-width:4}circle{fill:#fbd699}text{fill:white;font:21px system-ui}button,select{font:inherit;background:#192e47;border:1px solid #54738d;border-radius:10px;color:white;padding:9px;margin:3px;cursor:pointer}button[aria-pressed=true]{color:#061826;background:#80e3d2}b,output{color:#ffda98}#results{border-left:3px solid #ffda98;padding-left:14px;margin:18px 0}summary{cursor:pointer}strong{font:36px Georgia}#profiles{display:flex;gap:6px;flex-wrap:wrap}span{padding:5px 9px;border-radius:6px;background:#071928;font:15px monospace;color:#9df4e3}
+</style>
+<small>GOD VARIABLE &nbsp; / &nbsp; 54</small><h1>Who is there?</h1>
+<p>Can we recover participants from relationships alone? Gold dots represent participants. Each green line represents one relationship.</p>
+<section><small>01 &nbsp; / &nbsp; SAME PAIRWISE EVIDENCE</small>
+<div id=pair><div><svg viewBox="0 0 200 180" role=img aria-label="Three relationships forming a triangle"><path d="M100 25L25 150H175Z"/><circle cx="100" cy="25" r="9"/><circle cx="25" cy="150" r="9"/><circle cx="175" cy="150" r="9"/><text x="36" y="82">A</text><text x="150" y="82">B</text><text x="93" y="139">C</text></svg><b>3 participants</b></div>
+<div><svg viewBox="0 0 200 180" role=img aria-label="Three relationships sharing the center of a star"><path d="M100 25V104L25 150M100 104L175 150"/><circle cx="100" cy="25" r="9"/><circle cx="25" cy="150" r="9"/><circle cx="175" cy="150" r="9"/><circle cx="100" cy="104" r="9"/><text x="74" y="70">A</text><text x="35" y="121">B</text><text x="150" y="121">C</text></svg><b>4 participants</b></div></div>
+<p>Every relationship has two participants. Every pair shares exactly one. Every permutation of A, B and C preserves the pattern in each example.</p>
+<button id=reveal aria-pressed=false onclick="toggle()">Check all three together</button><p id=answer aria-live=polite></p></section>
+<section><small>02 &nbsp; / &nbsp; NO FIXED GROUP SIZE</small><h2>Build roles from memberships</h2>
+<p>A profile lists every relationship a participant belongs to. AB means membership in A and B only. Each distinct profile counts once. Here a relationship can have any positive number of participants.</p>
+<label for=m>Relationships </label><select id=m onchange="init(+this.value)"></select>
+<p>Select membership sizes. Each selection includes every profile of that size, so no relationship is favored.</p><div id=layers></div>
+<div id=results aria-live=polite></div><div id=profiles></div><p id=options></p>
+<details><summary>Why can the counts change?</summary><p>The evidence in this panel only says whether every pair overlaps. The number of people in an overlap can vary. Distinct relationship labels may also have the same participants. The first panel fixes more evidence and still leaves two answers.</p></details></section>
+<small>03 &nbsp; / &nbsp; THE BOUNDARY</small>
+<p>Given all intersection counts, recover the membership profiles by starting with the largest groups. From each intersection count subtract the participants already accounted for in strictly larger groups. What remains belongs to exactly that group.</p>
+<p>Intersection counts encode participation. They do not explain why anyone exists. With zero relationships, the construction yields zero participating roles. Nothing in it requires the first relationship.</p>
+<script>
+const $=id=>document.getElementById(id)
+let openAnswer=false,n,mask
+function toggle(){openAnswer=!openAnswer;$('reveal').setAttribute('aria-pressed',openAnswer);$('answer').textContent=openAnswer?'Triangle: nobody belongs to all three. Star: one participant belongs to all three. This single extra measurement separates the two cases.':''}
+function group(k,b){
+ let names=[]
+ for(let p=1;p<2**k;p++){
+ let a=Array.from('ABCDEFGHI').slice(0,k).filter((_,i)=>p>>i&1).join('')
+ if(b>>(a.length-1)&1)names.push(a)
+ }
+ return names
+}
+function init(k){n=k;mask=(1<<k)-1;draw()}
+function flip(i){mask^=1<<i;draw()}
+function draw(){
+ $('layers').innerHTML=Array.from({length:n},(_,i)=>'<button aria-pressed="'+!!(mask>>i&1)+'" onclick="flip('+i+')">'+(i+1)+'</button>').join('')
+ const p=group(n,mask)
+ $('results').innerHTML='<strong>'+p.length+'</strong> distinct profiles<br>'+(!n?'Empty case. No relationship supplied.':!mask?'No supplied relationship has a participant.':n===1?'One relationship. No pairs to compare.':mask===1?'No pair overlaps.':'Every pair overlaps.')
+ $('profiles').innerHTML=p.slice(0,18).map(a=>'<span>'+a+'</span>').join('')+(p.length>18?' + '+(p.length-18)+' more':'')
+ let counts=new Set()
+ for(let b=n<2?n:2;b<2**n;b++)counts.add(group(n,b).length)
+ $('options').textContent=n>=2?'Symmetric profile counts with every pair overlapping — '+[...counts].sort((a,b)=>a-b).join(', '):''
+}
+$('m').innerHTML=Array.from({length:10},(_,i)=>'<option>'+i+'</option>').join('')
+$('m').value=0;init(0)
+</script></html>

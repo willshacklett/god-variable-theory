@@ -1,0 +1,141 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 05 · A clock inside the pattern</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1040px;padding:28px 5% 60px;color:#e8f3fa;background:radial-gradient(ellipse at 70% 12%,#10263a,transparent 45%),#060e19;font:16px/1.52 system-ui}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header,small,h3{font:bold 12px/1.6 monospace;text-transform:uppercase;letter-spacing:1.5px;color:#79dfff}header{border-bottom:1px solid #334655;padding-bottom:15px}h1,h2{font:normal clamp(36px,6vw,64px)/1.08 Georgia;margin:30px 0 15px}h2{font-size:30px;margin-top:6px}p{color:#bccfdd;margin:10px 0 18px}b,strong{color:#ffd494}section,details{border-top:1px solid #314251;padding:24px 0;margin-top:20px}select,button{background:#12283b;color:#e8f3fa;font:inherit;border:1px solid #42607a;border-radius:8px;padding:10px 12px;cursor:pointer;max-width:100%}label{display:block;font-size:14px;color:#a6c6d8}select{display:block;width:100%;margin-top:6px}button:hover,select:hover{border-color:#76daf8}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:#0a1929;border:1px solid #284157;border-radius:15px;padding:18px;min-width:0}.yes{border-color:#56d3ec;background:#0c2838}.off{opacity:.58}svg{width:100%;display:block;margin:auto;max-width:560px}summary{cursor:pointer;color:#8be5ff}pre{font-size:13px;overflow:auto;background:#06101c;padding:14px}#out,#conclusion{border-left:2px solid #ffc172;padding:0 14px;margin:20px 0}#equation{font:18px monospace;color:#86e5fc;padding:18px 0}.card p{margin:4px 0}#cards{margin-top:18px}#cards small{color:#aac3d6}#cards .yes small{color:#7ce5ff}article{padding:22px 0}a{color:#94e1ff}@media(max-width:650px){.grid{grid-template-columns:1fr;gap:12px}.card{padding:14px}header{font-size:10px}body{padding-top:18px}h2{font-size:26px}}
+</style>
+<style>
+body{max-width:1170px;padding:26px 5% 54px}header,.row,.buttons{flex-wrap:wrap}.buttons{display:flex;gap:7px;margin:10px 0}button{padding:8px 12px;font-size:15px}button[aria-pressed=true]{color:#07192a;background:#87e5fb;border-color:#87e5fb;font-weight:700}button:disabled{opacity:.4;cursor:default}h2{line-height:1.2}#lab{display:grid;grid-template-columns:36% 1fr;align-items:center;gap:14px;background:radial-gradient(ellipse at 17% 50%,#15374c,#081927 70%);padding:14px;border-radius:18px;border:1px solid #244258;margin:15px 0}#dial svg{max-width:310px}#dial [data-j]{cursor:pointer}#dial [data-j]:focus circle{stroke:white;stroke-width:3}#strings svg{max-width:620px}input{accent-color:#88e6ff;width:100%}#dial input{margin:0 5%;width:90%}#decision{border-left:2px solid #fac478;padding-left:15px;margin-top:20px}.big{font:36px Georgia;color:#ffcd86}#spectrum{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0}#spectrum button{padding:8px 0}.scroll{overflow:auto}table{white-space:nowrap;width:100%;border-collapse:collapse;text-align:right;font:14px/1.5 system-ui;font-variant-numeric:tabular-nums}th,td{padding:9px;border-bottom:1px solid #234253}th{color:#80dbfa}tr.active{background:#163d4c}summary{padding:6px 0}label{font-size:15px}select{font-size:16px}.card{margin-top:10px}.card h3{margin:0}.mono{color:#90e8ff;font:17px monospace;overflow-wrap:anywhere}.gold{color:#ffc778}#state{text-align:center;font-size:14px;color:#adc4d5}#strings{min-width:0}.card p{margin:8px 0}#legend{display:flex;gap:18px;justify-content:center;font:14px system-ui}#legend span:first-child{color:#7fe7fa}#legend span:last-child{color:#ffc777}@media(max-width:700px){body{padding:16px 4%}header{font-size:10px}#lab{grid-template-columns:1fr;padding:9px;gap:4px}#dial svg{max-width:226px}#spectrum button{font-size:13px}.big{font-size:30px}h2{font-size:26px}.grid{gap:6px}.buttons button{font-size:14px}}
+</style>
+<header><span>GV &nbsp; / &nbsp; God Variable</span><span>Thought experiment 05</span></header>
+<h1>A clock inside the pattern</h1>
+<p>Can one part of a fixed structure tell us what another part looks like? Here, twelve possible readings form a ring. Each reading is paired with a shape on five linked points between fixed ends. We solve for all the pairings together.</p>
+<div class=card><small>Finding</small><p>Five standing-wave modes fit the chosen ring. Two complementary readings can identify a position within one cycle. The ring, the coupling rule and the choice of solution are inputs. Nothing forces a reading to advance.</p></div>
+<section><small>01 &nbsp; / &nbsp; Read the relationship</small><h2>Pick a position on the clock.</h2>
+<p>Choose a mode, then tap a number or move the slider. The display selects a row of a fixed solution. There is no playback or elapsed time. The lines join five points and two fixed ends.</p>
+<div id=spectrum></div>
+<div id=lab><div id=dial><div id=face></div><input type=range min=0 max=11 value=1 id=read aria-label="Clock position"></div>
+<div id=strings><div id=legend><span>● Cosine</span><span>● Sine</span></div><div id=wave></div><div id=state></div></div></div>
+<div class=buttons><button id=single>Cosine only</button><button id=both>Both readings</button><button id=reflect>Reflect cycle</button><button id=reset>Reset</button></div>
+<p id=decision aria-live=polite></p>
+<div class=grid><div class=card><h3>Distinct readouts</h3><div id=unique class=big></div><p>How many distinguishable shapes or pairs appear across the ring?</p></div>
+<div class=card><h3>Positions matching this readout</h3><div id=matches class=big></div><p>Highlighted positions give exactly the same selected reading, up to rounding.</p></div></div>
+<p><b>Try mode 1 at position 1.</b> Cosine alone also fits position 11. Adding sine resolves that ambiguity. Now try mode 2. Even with both readings, positions 1 and 7 coincide. The pattern repeats twice per circuit.</p>
+<details><summary>What counts as a clock?</summary><p>Our limited test asks whether the observed pair identifies a unique position in a chosen cycle with a fixed phase convention. The two channels are chosen solutions offset by a quarter turn in phase. The constraint permits them but does not require both to exist or to have that offset. We assume exact measurements and a known mode.</p><p>Reflecting the cycle reverses the ordering and gives an equally valid solution. The starting label is arbitrary. No readout counts completed laps. A phase reading does not tell us that anything is moving.</p></details>
+</section>
+<section><small>02 &nbsp; / &nbsp; Change the assumptions</small><h2>Which patterns survive?</h2>
+<label>Reference structure and relative coupling<select id=trial></select></label>
+<div id=verdict class=card aria-live=polite></div>
+<p>The controls below apply to this comparison. The dial above always shows the 12-position baseline. Only exact matches with periodic closure count. A blank result still allows a flat zero field.</p>
+<div class=scroll><table><thead><tr><th>Reference</th><th>Coupling</th><th>Spatial modes</th><th>Independent solutions</th></tr></thead><tbody id=testrows></tbody></table></div>
+<p>The 12-position ring was chosen to match the chain’s geometry. The 1% change tests that choice. Losing every exact match says something about this closure rule. An ordinary spring chain can still vibrate when its parameters change.</p>
+</section>
+<section><small>03 &nbsp; / &nbsp; Ordinary oscillators</small><h2>Did GV add a new vibration?</h2>
+<p>No new mode appeared. For each mode, the ordinary five-mass spring chain has the same spatial shape. A discrete spring calculation initialized from the first two rows reproduces both channels around the entire ring, including closure.</p>
+<div class=scroll><table><thead><tr><th>Mode</th><th>Turns per ring</th><th>Spring ω*</th><th>Cosine readouts</th><th>Paired readouts</th></tr></thead><tbody id=modes></tbody></table></div>
+<p>* Angular frequency in the continuous spring comparison with unit masses and springs. Turns per ring count phase winding in the chosen orientation. The static model has no physical seconds or frequencies in hertz.</p>
+<details><summary>How the calculation works</summary>
+<p>Let X be a table of 12 readings by 5 chain sites. C is the undirected ring Laplacian, and S is the fixed-end chain stiffness matrix with 2 on the diagonal and −1 on each neighboring diagonal. The one equation for all 60 entries is</p>
+<p class=mono>C X = g X S</p>
+<p>The coupling g is 1 at baseline. There is no distinguished first row or evolution step. The minus sign between the two operators when brought to one side encodes a wave-like relationship. The solver tests the nullspace of the full matrix and independently compares the two spectra, with numerical tolerance 10⁻⁹.</p>
+<p>For N reference positions, ring eigenvalues are 4 sin²(πk/N). Chain eigenvalues are 4 sin²(πm/12) for m = 1,…,5. Equal eigenvalues at N = 12 and g = 1 give two independent real solutions for each spatial mode. At position j and site s the displayed solutions are</p>
+<p class=mono>X₁ = sin(πms/6) cos(2πmj/12)</p><p class=mono>X₂ = sin(πms/6) sin(2πmj/12)</p>
+<p>The zero field and every linear combination also solve the constraint. At each fixed reference label the space of allowed five-component shapes has rank five. That means the label alone cannot predict a shape until we choose a particular solution.</p>
+<p>The comparison recurrence is x[j+1] = 2x[j] − x[j−1] − Sx[j]. It uses an explicit step only as a separate check. The normalized all-linked control connects every pair with weight 2/11. The disconnected control has C = 0.</p>
+</details>
+<details><summary>Inspect or download the reproducible experiment</summary><p>Requires Python 3 and NumPy. The checks cover eigenvalues, matrix rank, reversal, readout ambiguity and the spring comparison.</p><button id=save>Download Python</button><pre id=code>&quot;&quot;&quot;GV 05. Python 3 + numpy. Run with python gv05.py. All constraints imposed at once.&quot;&quot;&quot;
+import numpy as np
+from math import gcd
+tol=1e-9
+def distinct(x):
+    return len(np.unique(np.round(x,8),axis=0))
+S=2*np.eye(5)-np.eye(5,k=1)-np.eye(5,k=-1)
+lam,V=np.linalg.eigh(S)
+def solve(n=12,g=1,kind=&#x27;ring&#x27;):
+    I=np.eye(n)
+    L=2*I-np.roll(I,1,axis=0)-np.roll(I,-1,axis=0)
+    if kind==&#x27;complete&#x27;: L=(n*I-np.ones_like(I))*2/(n-1) # weighted degree 2
+    if kind==&#x27;empty&#x27;: L=0*I
+    K=np.kron(L,np.eye(5))-g*np.kron(I,S)
+    # Full static nullspace, no recurrence or initial data in the solver.
+    vals,U=np.linalg.eigh(K)
+    Q=U[:,np.abs(vals)&lt;tol]
+    assert np.linalg.norm(K@Q)&lt;tol
+    # Independent counts via separate graph spectra
+    matches=[(i+1,float(a)) for i,a in enumerate(lam) for b in np.linalg.eigvalsh(L) if abs(g*a-b)&lt;tol]
+    assert len(matches)==Q.shape[1]
+    assert np.linalg.matrix_rank(K,tol)==5*n-len(matches)
+    return K,Q,sorted(set(i for i,a in matches))
+def run():
+    tests=[]
+    for n,g,k in [(12,1,&#x27;ring&#x27;),(12,.5,&#x27;ring&#x27;),(12,1.01,&#x27;ring&#x27;),(11,1,&#x27;ring&#x27;),(18,1,&#x27;ring&#x27;),(24,1,&#x27;ring&#x27;),(12,1,&#x27;complete&#x27;),(12,1,&#x27;empty&#x27;)]:
+        K,Q,m=solve(n,g,k)
+        tests.append([n,g,k,m,Q.shape[1]])
+    K,Q,_=solve()
+    assert Q.shape==(60,10)
+    modes=[]
+    theta=2*np.pi*np.arange(12)/12
+    for m,v in enumerate(V.T,1):
+        a=np.cos(m*theta)[:,None]*v
+        b=np.sin(m*theta)[:,None]*v
+        for x in (a,b):
+            for y in (x,x[(-np.arange(12))%12]):
+                assert np.linalg.norm(K@y.ravel())&lt;tol
+                assert np.linalg.norm(Q@(Q.T@y.ravel())-y.ravel())&lt;tol
+            # Ordinary, explicitly indexed spring-chain recurrence for comparison only
+            ordinary=[x[0],x[1]]
+            for _ in range(12):
+                ordinary.append(2*ordinary[-1]-ordinary[-2]-S@ordinary[-1])
+            assert np.max(np.abs(np.array(ordinary)-x[np.arange(14)%12]))&lt;tol
+        period=12//gcd(12,m)
+        assert distinct(np.c_[a,b])==period and distinct(a)==period//2+1
+        modes.append([m,float(lam[m-1]),float(np.sqrt(lam[m-1])),distinct(a),distinct(np.c_[a,b])])
+    # The joint constraint alone leaves every five-vector possible at any one label.
+    assert all(np.linalg.matrix_rank(Q[5*j:5*j+5],tol)==5 for j in range(12))
+    assert distinct(np.c_[np.cos(theta),np.sin(theta)])==12
+    assert distinct(np.cos(theta))==7
+    return dict(tests=tests,modes=modes)
+if __name__==&#x27;__main__&#x27;:
+    for key,rows in run().items():
+        print(key)
+        for row in rows:print(row)
+</pre></details>
+</section>
+<div class=card><small>What remains open</small><h2>Can we remove the ring?</h2><p>Here we supplied the cyclic order. A stronger test would hide the connections and ask whether independent correlations select a particular clock geometry over equally good alternatives. Even successful reconstruction would leave the passage and direction of time unexplained.</p></div>
+<script>
+const $=id=>document.getElementById(id),data={"tests": [[12, 1, "ring", [1, 2, 3, 4, 5], 10], [12, 0.5, "ring", [3], 2], [12, 1.01, "ring", [], 0], [11, 1, "ring", [], 0], [18, 1, "ring", [2, 4], 4], [24, 1, "ring", [1, 2, 3, 4, 5], 10], [12, 1, "complete", [], 0], [12, 1, "empty", [], 0]], "modes": [[1, 0.26794919243112253, 0.5176380902050414, 7, 12], [2, 1.0000000000000004, 1.0000000000000002, 4, 6], [3, 2.0, 1.4142135623730951, 3, 4], [4, 3.0000000000000004, 1.7320508075688774, 2, 3], [5, 3.7320508075688776, 1.9318516525781366, 7, 12]]},pi=Math.PI,range=n=>Array.from({length:n},(_,i)=>i);
+let m=1,paired=true,sign=1;
+const pair=j=>[Math.cos(2*pi*m*j/12),sign*Math.sin(2*pi*m*j/12)];
+const key=j=>pair(j).slice(0,paired?2:1).map(x=>Math.round(x*1e8)).join(',');
+function graph(v,color){
+ const pts=range(7).map(i=>[30+77*i,128-96*v*Math.sin(pi*m*i/6)]);
+ return '<polyline fill="none" stroke="'+color+'" stroke-width="3" points="'+pts.map(p=>p.join(',')).join(' ')+'"/>'+pts.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+color+'"/>').join('')
+}
+function draw(){
+ const j=+$('read').value,ids=range(12),matches=ids.filter(i=>key(i)===key(j)),count=new Set(ids.map(key)).size,[a,b]=pair(j);
+ $('spectrum').innerHTML=range(5).map(i=>'<button data-m="'+(i+1)+'" aria-pressed="'+(m===i+1)+'">Mode '+(i+1)+'</button>').join('');
+ const pt=i=>[150+116*Math.sin(i*pi/6),150-116*Math.cos(i*pi/6)];
+ $('face').innerHTML='<svg viewBox="0 0 300 300" aria-label="Twelve possible positions"><circle cx="150" cy="150" r="116" stroke="#42687f" stroke-width="2" fill="none"/><line x1="150" y1="150" x2="'+pt(j)[0]+'" y2="'+pt(j)[1]+'" stroke="#7bdcff" stroke-width="2"/><circle cx="150" cy="150" r="53" fill="#091929"/><text x="150" y="145" text-anchor="middle" fill="#8adeff" font-size="12">POSITION</text><text x="150" y="177" text-anchor="middle" fill="white" font-size="30">'+j+'</text>'+ids.map(i=>{
+ let [x,y]=pt(i);return '<g data-j="'+i+'" tabindex="0" role="button" aria-label="Select '+i+'"><circle cx="'+x+'" cy="'+y+'" r="20" fill="'+(j===i?'#82e4ff':matches.includes(i)?'#ffcd84':'#122d42')+'" stroke="#5585a2"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" fill="'+(matches.includes(i)?'#061727':'white')+'" font-size="17">'+i+'</text></g>'}).join('')+'</svg>';
+ $('wave').innerHTML='<svg viewBox="0 0 522 256" role="img" aria-label="Selected standing wave samples">'+range(7).map(i=>'<path d="M'+(30+77*i)+' 20 v216" stroke="#264356"/>').join('')+'<path d="M30 128H492" stroke="#6d8998" stroke-dasharray="5 5"/>'+graph(a,'#7be6fd')+(paired?graph(b,'#ffbf70'):'')+'</svg>';
+ $('legend').lastElementChild.hidden=!paired;
+ $('state').textContent='Cosine '+(+a.toFixed(3))+(paired?'   •   Sine '+(+b.toFixed(3)):'')+'   /   '+(sign===1?'Original':'Reflected');
+ $('single').setAttribute('aria-pressed',!paired);$('both').setAttribute('aria-pressed',paired);
+ $('unique').textContent=count+' of 12';$('matches').textContent=matches.join(', ');
+ $('decision').textContent=(count===12?'Every position has a distinct reading for this chosen pair.':matches.length===1?'This position is distinct, but other positions share a reading.':'The same reading occurs at '+matches.length+' positions. ')+(sign<0?' Reflection flips the sine channel and leaves cosine unchanged.':' Reflection also satisfies the same equation.');
+}
+$('spectrum').onclick=e=>{if(e.target.dataset.m){m=+e.target.dataset.m;draw()}};
+function pick(e){const g=e.target.closest('[data-j]');if(g){$('read').value=g.dataset.j;draw()}}
+$('face').onclick=pick;$('face').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}};
+$('read').oninput=draw;$('single').onclick=()=>{paired=false;draw()};$('both').onclick=()=>{paired=true;draw()};$('reflect').onclick=()=>{sign*=-1;draw()};
+const title=([n,g,k])=>n+' '+(k==='ring'?'in a ring':k==='empty'?'unlinked':'all linked');
+const tr=(a,active)=>'<tr class="'+(active?'active':'')+'">'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+$('trial').innerHTML=data.tests.map((r,i)=>'<option value="'+i+'">'+title(r)+' · coupling '+r[1]+'</option>').join('');
+function trial(){
+ const i=+$('trial').value,r=data.tests[i];
+ $('testrows').innerHTML=data.tests.map((a,j)=>tr([title(a),a[1],a[3].join(', ')||'None',a[4]],i===j)).join('');
+ $('verdict').innerHTML='<div class=big>'+r[3].length+' of 5 modes</div><p>'+(r[4]?'Allowed spatial modes: '+r[3].join(', ')+'. Each admits two independent phase components.':'No nonzero shape meets all the constraints for this choice.')+'</p>'
+}
+$('trial').onchange=trial;$('modes').innerHTML=data.modes.map(([i,l,w,c,p])=>tr([i,i,w.toFixed(4),c,p],false)).join('');
+$('reset').onclick=()=>{m=1;paired=true;sign=1;$('read').value=1;$('trial').value=0;draw();trial()};
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('code').textContent],{type:'text/plain'}));a.download='GV05.py';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('reset').onclick()
+</script></html>

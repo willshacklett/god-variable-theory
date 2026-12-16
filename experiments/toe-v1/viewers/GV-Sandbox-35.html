@@ -1,0 +1,56 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 35 · Two turns or none?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:770px;background:#081522;color:#e8eff7;font:17px/1.53 system-ui;padding:25px 14px 55px}header,b,td:first-child{color:#68e5cf}header{letter-spacing:3px;font-size:13px}h1{font-size:clamp(35px,7vw,53px);line-height:1.06;margin:.5em 0}section{background:#11283b;padding:15px;border-radius:18px;margin:18px 0}button{font:inherit;color:white;background:#203950;border:1px solid #54728b;border-radius:10px;margin:3px;padding:8px 10px;cursor:pointer}button[aria-pressed=true]{background:#68e5cf;color:#081623}small,summary{color:#c0d4e2}strong{color:#ffc575}p{margin:12px 0}h2{line-height:1.15}td{padding:10px 4px;border-bottom:1px solid #36516a}table{width:100%;border-collapse:collapse}summary{cursor:pointer}.pair{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:4px}svg{width:100%;display:block;max-width:300px;margin:auto}#keys button{font:15px monospace}#verdict{font-size:20px;font-weight:650}details{margin:17px 0}hr{border:0;border-top:1px solid #345369;margin:16px 0}#reading{font-size:15px}
+</style>
+<header>THE GOD VARIABLE / SANDBOX 35</header>
+<h1>Two turns or none?</h1>
+<p>The two rings have the same collection of three-site views when left and right are interchangeable. Yet their global patterns differ. No site is moving.</p>
+<section>
+<div class="pair"><div><b>Ring A</b><svg id="a" viewBox="0 0 250 250" role="img"></svg></div><div><b>Ring B</b><svg id="b" viewBox="0 0 250 250" role="img"></svg></div></div>
+<div class="pair"><div id="sa"></div><div id="sb"></div></div>
+<p><small>Static phase labels &nbsp; <b>0 = 0°</b> &nbsp; <strong>1 = 120°</strong> &nbsp; <span style="color:#c7baff">2 = 240°</span>. Adjacent labels are joined by the shorter arc on the phase circle.</small></p>
+<div id="reading"></div><button onclick="sign=-sign;draw()">Reverse the reading</button>
+<hr>
+<b>What can the local readings tell us?</b>
+<div id="modes"></div>
+<p id="verdict" aria-live="polite"></p><p id="hint"></p>
+<div id="keys"></div><p id="desc"></p>
+</section>
+<h2>Where the difference lives</h2>
+<p>In Ring A the two copies of 0, 1, 2, 0 contribute the same sign. In Ring B one copy is reversed. Two equal contributions add, and two opposite contributions cancel. Reversing the reading convention flips both contributions. No fact about the static rings declares a future.</p>
+<p>The magnitudes differ because the local summaries discard how the pieces fit together. If the labels at each named site and all connections were identical, both patterns would give the same winding under the same arc rule.</p>
+<h2>Original model versus added controls</h2>
+<p>Sandbox 34 supplied three shapes. Each was a tree, so none contained a closed cycle. To run this test we supplied rings, phase values and an arc rule. The diagrams compare static maps. The turns describe how the assigned phases fit around a ring, not a history of someone traveling around it.</p>
+<table><tr><td>28,500,870</td><td>Assignments across 42 size and phase combinations</td></tr><tr><td>14,053,560</td><td>Contain an opposite-phase tie. No direction chosen</td></tr><tr><td>7,600,554</td><td>Zero winding with unique shorter arcs</td></tr><tr><td>3,423,378</td><td>Positive under one reading convention</td></tr><tr><td>3,423,378</td><td>Negative under that same convention</td></tr></table>
+<details><summary>Can a wider view always settle it?</summary>
+<p>A five-site view distinguishes these particular rings. For any fixed radius r ≥ 1, insert 2r zeros before each of two blocks. Use 12 and 12 for A, then 12 and 21 for B. No window of width 2r+1 can touch both blocks. Reversing one block preserves the collection of windows up to reflection. The absolute winding remains two versus zero.</p></details>
+<details><summary>What if the arc rule is removed?</summary>
+<p>Discrete phase labels alone do not specify winding. A path between the same two angles could include additional full turns. Even the shorter-arc convention gives two equal choices for a half turn. Neither alternative was silently selected in the census.</p></details>
+<script>
+const el=id=>document.getElementById(id),A=[0,0,1,2,0,0,1,2],B=[0,0,1,2,0,0,2,1],colors=['#69e6cf','#ffc575','#c7baff'];
+let sign=1,mode=0,key='';
+function score(x){return sign*x.reduce((s,v,i)=>s+[0,1,-1][(x[(i+1)%8]-v+3)%3],0)/3}
+function keys(x){let r=mode===1?2:1;return x.map((v,i)=>{let z=Array.from({length:2*r+1},(_,j)=>x[(i+(j-r)*sign+8)%8]).join(''),y=z.split('').reverse().join('');return mode===2?z:z<y?z:y})}
+function ring(id,x,K){
+let p=x.map((_,i)=>[125+98*Math.sin(i*Math.PI/4),125-98*Math.cos(i*Math.PI/4)]);
+let s='<polygon points="'+p.map(a=>a.join(',')).join(' ')+'" fill="none" stroke="#55758e" stroke-width="4"/>';
+p.forEach(([a,b],i)=>{s+='<g transform="translate('+a+','+b+')">'+(K[i]===key?'<circle r="24" stroke="white" fill="none" stroke-width="3"/>':'')+'<circle r="18" fill="'+colors[x[i]]+'"/><text y="7" font-size="20" fill="#081623" text-anchor="middle">'+x[i]+'</text></g>'});
+let w=score(x);s+='<text x="125" y="130" text-anchor="middle" font-size="42" fill="white">'+(w>0?'+':'')+w+'</text><text x="125" y="153" text-anchor="middle" font-size="16" fill="#b5cbdc">winding</text>';
+el(id).innerHTML=s;el(id).setAttribute('aria-label','Labels clockwise '+x.join(', ')+'. Winding '+w);
+let steps=x.map((v,i)=>[0,1,-1][(x[(i+sign+8)%8]-v+3)%3]);
+el('s'+id).textContent=steps.filter(i=>i>0).length+' positive · '+steps.filter(i=>i<0).length+' negative'}
+function choose(i){mode=i;key='';draw()}
+function selectKey(k){key=k===key?'':k;draw()}
+function draw(){
+let ka=keys(A),kb=keys(B),ks=[...new Set([...ka,...kb])].sort(),count=(a,k)=>a.filter(v=>v===k).length;
+if(!ks.includes(key))key='';
+ring('a',A,ka);ring('b',B,kb);
+el('reading').textContent='Reading '+(sign===1?'clockwise':'counterclockwise')+' around the drawing. Three signed steps make one turn.';
+el('modes').innerHTML=['3 sites','5 sites','3 sites + direction'].map((s,i)=>'<button aria-pressed="'+(mode===i)+'" onclick="choose('+i+')">'+s+'</button>').join('');
+let same=ks.every(k=>count(ka,k)===count(kb,k));
+el('verdict').textContent=same?'Same collection of local views':'Different collections of local views';
+el('hint').textContent=['Each view includes a center and its two neighbors. A reversed view counts as the same.','Looking two links each way reveals the different arrangement here.','A shared reading direction is now supplied. Reversed views count separately.'][mode]+' Tap a view to highlight its centers.';
+el('keys').innerHTML=ks.map(k=>'<button aria-pressed="'+(key===k)+'" onclick="selectKey(\''+k+'\')">'+k+'</button>').join('');
+el('desc').textContent=key?'View '+key+' occurs '+count(ka,key)+' times in A and '+count(kb,key)+' times in B.':'No positions are kept in the collection.'}
+draw()
+</script></html>

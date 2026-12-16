@@ -1,0 +1,48 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 47 · Truth in an empty model</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:860px;background:#071521;color:#eff6ff;font:16px/1.55 system-ui;padding:4vw}h1{font-size:clamp(34px,6vw,55px);line-height:1.06;letter-spacing:-.04em;margin:.4em 0}p{color:#c5d6e4}small,b,summary{color:#75ead3}small{font-weight:bold;letter-spacing:.12em}section{background:#102638;border:1px solid #2d4b63;border-radius:17px;padding:clamp(12px,3vw,23px);margin:23px 0}h2{font-size:22px}button{padding:9px;background:#1c394e;color:inherit;border:1px solid #4b6e87;font:inherit;font-size:15px;border-radius:8px;margin:3px;cursor:pointer}button:hover{border-color:white}button[aria-pressed=true]{background:#75ead3;color:#071521}#inside{border:1px dashed #6c8ca3;background:#071521;border-radius:14px;min-height:106px;margin:15px 0;display:flex;align-items:center;justify-content:center;gap:10px}i{display:block;width:28px;height:28px;background:#79afd9;border-radius:50%}.gold,code{color:#ffcb82}table{width:100%;border-collapse:collapse}td,th{padding:9px 0;border-bottom:1px solid #345068;text-align:right}td:first-child,th:first-child{text-align:left}summary{cursor:pointer}#cells{display:grid;grid-template-columns:repeat(4,1fr)}#cells button{font:14px monospace}.formula{font-size:21px;color:#ffcb82}#msg{min-height:54px}
+</style>
+<small>THE GOD VARIABLE &nbsp; / &nbsp; SANDBOX 47</small>
+<h1>Can “nothing exists” be true?</h1>
+<p>The dashed region stands for the domain of the model. Only dots count as objects. The border, controls and words belong to the page. No observer or inscription is required inside the model.</p>
+<section><small>01 &nbsp; / &nbsp; THE EMPTY CASE</small>
+<h2>Choose how many objects to admit</h2>
+<div id="nums"></div><div id="inside" role="img"></div><div id="conventions"></div>
+<p id="msg" aria-live="polite"></p><table id="tab"></table>
+<details><summary>What changes between the three settings?</summary>
+<p>Classical evaluation permits zero objects. The second setting adds the requirement that at least one object exist whenever a sentence is true. This is a necessary condition for a truthmaker inside the domain. It supplies no account of which object would do the job. The third setting simply withholds all verdicts at zero. That is a choice of semantics.</p></details>
+</section>
+<small>02 &nbsp; / &nbsp; CHECK THE ASSUMPTION</small><h2>How much does a truthmaker premise add?</h2>
+<p>Write E for “something exists” and N for “nothing exists.” Then N means ¬E. If N requires even one thing in this domain, we have</p>
+<div class="formula">N ⇒ E &nbsp; ≡ &nbsp; ¬E ⇒ E &nbsp; ≡ &nbsp; E</div>
+<p>In classical logic that requirement already says something exists. Even requiring a domain member for a single tautology has the same effect.</p>
+<section><small>03 &nbsp; / &nbsp; BUILD A TRUTH TABLE</small><h2>Which possibilities make your sentence true?</h2>
+<p>For this extra test only, imagine two yes/no properties. Each object belongs to one of four types. A digit 1 below means at least one object of that type exists. Select patterns to declare the sentence true in those cases.</p>
+<div><button onclick="setTable(1)">Nothing exists</button><button onclick="setTable(65534)">Something exists</button><button onclick="setTable(65535)">Always true</button><button onclick="setTable(0)">Always false</button></div>
+<div id="cells"></div><p id="meaning" aria-live="polite"></p>
+<p>Only the <code>0000</code> pattern describes zero objects. Every Boolean combination of the four occupancy statements fits one of the 65,536 possible tables.</p>
+<table><tr><th>Where it can be true</th><th>Tables</th></tr><tr><td>Only empty</td><td>1</td></tr><tr><td>Empty and some occupied cases</td><td>32,767</td></tr><tr><td>Only occupied cases</td><td>32,767</td></tr><tr><td>Nowhere</td><td>1</td></tr></table>
+<p>The counts describe logical possibilities in this fragment. They give no odds for the universe.</p></section>
+<small>04 &nbsp; / &nbsp; THE BOUNDARY</small><p>The experiment asks what follows once a meaning for “true” is supplied. It cannot determine whether truth itself exists independently of all facts, propositions, observers and rules of evaluation.</p>
+<script>
+const $=id=>document.getElementById(id)
+let n=0,mode=0,T=1
+function buttons(items,active,variable){return items.map((v,j)=>'<button aria-pressed="'+(j===active)+'" onclick="'+variable+'='+j+';draw()">'+v+'</button>').join('')}
+function assess(n,mode){if(!n&&mode)return Array(4).fill(mode===1?'Excluded':'Undefined');return [!!n,!n,true,false].map(x=>x?'True':'False')}
+function draw(){
+ $('nums').innerHTML=buttons([0,1,2,3,4,5,6],n,'n')
+ $('inside').innerHTML='<i></i>'.repeat(n);$('inside').setAttribute('aria-label',n+' objects')
+ $('conventions').innerHTML=buttons(['Classical','Require an object','Withhold at zero'],mode,'mode')
+ $('msg').textContent=n?'A domain member exists. No property of being an observer or a record was assigned.':[
+ 'No object witnesses existence. Its negation is true. The verdict appears outside the domain.',
+ 'The added premise excludes this model. The premise gives no truth value here.',
+ 'This convention withholds evaluation. Undefined and false have different meanings.'][mode]
+ $('tab').innerHTML=assess(n,mode).map((x,j)=>'<tr><td>'+['Something exists','Nothing exists','E or its negation','E and its negation'][j]+'</td><td class="gold">'+x+'</td></tr>').join('')
+}
+function setTable(v){
+ T=v
+ $('cells').innerHTML=Array.from({length:16},(_,i)=>'<button aria-pressed="'+!!(T>>i&1)+'" onclick="setTable(T^'+(1<<i)+')">'+i.toString(2).padStart(4,'0')+'</button>').join('')
+ $('meaning').textContent=T===0?'No possibility satisfies this sentence.':T===1?'True only when the domain is empty.':T===65535?'True in every possibility, including empty.':T&1?'Can be true with zero objects and with some objects.':'Requires at least one object to be true.'
+}
+draw();setTable(1)
+</script></html>

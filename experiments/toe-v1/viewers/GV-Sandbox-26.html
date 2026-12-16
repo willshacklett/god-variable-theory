@@ -1,0 +1,38 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 26 · What adds to zero?</title>
+<style>
+*{box-sizing:border-box}body{max-width:730px;margin:auto;background:#091625;color:#e7eff8;font:17px/1.53 system-ui;padding:26px 16px 60px}header,b,td:first-child{color:#68e4cc}header{letter-spacing:3px;font-size:13px}h1{font-size:clamp(33px,7vw,53px);line-height:1.07;margin:.5em 0}section{background:#12283b;border-radius:18px;padding:15px}button{font:inherit;border-radius:9px;background:#203950;color:white;border:1px solid #527187;padding:8px 11px;margin:3px;cursor:pointer}button[aria-pressed=true]{background:#68e4cc;color:#071624}small{color:#c3d3e0}strong{color:#ffc475}svg{display:block;margin:auto;max-width:435px;width:100%}h2{line-height:1.2}td{border-bottom:1px solid #36526a;padding:10px 4px}table{width:100%;font-variant-numeric:tabular-nums}p{margin:13px 0}summary{cursor:pointer}#sum{font-size:20px}details{margin:16px 0}
+</style>
+<header>THE GOD VARIABLE / SANDBOX 26</header>
+<h1>What adds to zero?</h1>
+<p>Global zero means the signed readings add to zero. Every example below obeys that rule. Only the selection of a minimum can rule out the blank state here.</p>
+<section>
+<div id="cases"><button onclick="choose(0)">Negative ring</button><button onclick="choose(1)">Positive ring</button><button onclick="choose(2)">Three sites</button></div>
+<svg id="plot" viewBox="0 0 360 248" role="img" aria-label="Signed readings"></svg>
+<div id="controls"><button onclick="show(0)">All zero</button><button onclick="show(1)">Minimum</button><button id="mirror" onclick="show(-1)">Mirror</button></div>
+<div aria-live="polite"><p id="sum"></p><p id="cost"></p><p id="desc"></p></div>
+<small>Dashed links favor opposite signs. Solid links favor equal signs. The buttons compare solutions of static equations. No motion or time is modeled.</small>
+</section>
+<h2>What makes nonzero values necessary?</h2>
+<p>All 59,809 patterns allow zero under the link equations. We then used the alternative cost from Sandbox 25, replacing the hard link equations with preferences. Zero is still stationary everywhere.</p>
+<table><tr><td>57,868</td><td>Every lowest-cost balanced state contains both signs.</td></tr><tr><td>1,941</td><td>Only all-zero minimizes the balanced cost.</td></tr></table>
+<p>The starting point matters. The model assumes real readings, a common sign convention, a sum of zero, and a particular cost. Minimization is a separate choice. The total is a sum of readings, not a measured energy.</p>
+<h2>Back to the 868 link removals</h2>
+<table><tr><td>72</td><td>The previous minima already summed to zero.</td></tr><tr><td>675</td><td>The previous minima failed the sum test. New balanced minima contain both signs.</td></tr><tr><td>121</td><td>Requiring balance makes zero the unique minimum.</td></tr></table>
+<details><summary>Why reversing signs can change the answer</summary><p>Reverse the reading conventions on alternating sites of the negative ring. This turns the links positive. To preserve the original physical sum you must also reverse those sites’ weights. Keeping all weights at +1 changes the question. Of 4,089 groups related by sign changes, 1,620 gave mixed answers with the weights held fixed.</p></details>
+<details><summary>Where the plotted values come from</summary><p>Use the unit site cost x²/2 + x⁴/4 and link term −sxy. On a four-site ring the link sum is −s(A+C)(B+D). Balance makes this s(A+C)². For fixed opposite-site totals, convexity gives A=C=q and B=D=−q at a minimum. A negative ring gives q⁴−2q², minimized at ±1. A positive ring gives q⁴+6q², minimized at zero.</p><p>For the two negative links in the three-site example, write A=2q. At fixed A the other two values must be equal at a minimum. The cost is −q²+9q⁴/2, minimized at q=±1/3. No paired magnitudes were imposed in the search.</p></details>
+<script>
+let kind=0;const el=id=>document.getElementById(id);
+function choose(i){kind=i;document.querySelectorAll('#cases button').forEach((e,j)=>e.setAttribute('aria-pressed',i===j));el('mirror').hidden=i===1;show(1)}
+function show(sign){
+let tri=kind===2,pos=kind===1,x=(tri?[2,-1,-1]:[1,-1,1,-1]).map(v=>v*(pos?0:sign)),den=tri?3:1;
+let pts=tri?[[180,50],[75,194],[285,194]]:[[84,50],[276,50],[276,197],[84,197]],edges=tri?[[0,1],[0,2]]:[[0,1],[1,2],[2,3],[3,0]];
+let fmt=v=>v?(v>0?'+':'−')+Math.abs(v)+(tri?'/3':''):'0',html='';
+for(let [i,j] of edges){let [a,b]=pts[i],[c,d]=pts[j];html+='<path d="M'+a+' '+b+'L'+c+' '+d+'" stroke-width="4" stroke="'+(pos?'#69e5cf':'#ffc475')+'" stroke-dasharray="'+(pos?'none':'8 5')+'"/>'}
+pts.forEach(([a,b],i)=>{html+='<g transform="translate('+a+','+b+')"><circle r="41" fill="#213f57"/><g text-anchor="middle"><text y="-10" fill="#b9cada" font-size="14">'+'ABCD'[i]+'</text><text y="17" fill="'+(x[i]>0?'#69e5cf':x[i]<0?'#ffc475':'white')+'" font-size="22">'+fmt(x[i])+'</text></g></g>'});
+el('plot').innerHTML=html;el('plot').setAttribute('aria-label',x.map(fmt).join(', '));
+document.querySelectorAll('#controls button').forEach((e,i)=>e.setAttribute('aria-pressed',[0,1,-1][i]===sign));
+el('sum').innerHTML='<b>Sum = '+x.reduce((a,b)=>a+b,0)/den+'</b> &nbsp; · &nbsp; Cost = '+(!sign||pos?'0':tri?'−1/18':'−1');
+el('cost').textContent=pos?'Zero is the only balanced minimum.':!sign?'Zero satisfies stationarity. A lower balanced cost exists.':'One of two equal minima. The mirror reverses every sign.';
+el('desc').textContent=['Two positive readings cancel two negative readings.','The same ring has positive links. Its preferred common sign conflicts with a zero total.','One reading balances two smaller readings. No two sites cancel each other exactly.'][kind];return x}
+choose(0)
+</script></html>

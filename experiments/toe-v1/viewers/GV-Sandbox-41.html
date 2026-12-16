@@ -1,0 +1,66 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 41 · What does the minimum tell us?</title>
+<style>
+*{box-sizing:border-box}body{background:#071622;color:#eef6ff;font:16px/1.52 system-ui;max-width:930px;margin:auto;padding:4vw}h1{font-size:clamp(32px,6vw,54px);letter-spacing:-.04em;line-height:1.06;margin:.4em 0}h2{font-size:22px;line-height:1.2}p{color:#c4d5e2}small,b,summary{color:#73ead3}small{font-size:12px;letter-spacing:.13em;font-weight:700}section,article{background:#102638;border:1px solid #29475d;border-radius:15px;padding:clamp(12px,2.5vw,23px);margin:18px 0}button,select{background:#1d3a50;border:1px solid #4d6c82;color:inherit;padding:10px 8px;font:inherit;border-radius:8px;cursor:pointer;margin:3px;font-size:14px;max-width:100%}button[aria-pressed=true]{background:#74ebd1;color:#061523}button:hover{border-color:#eee}.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));gap:12px}article{margin:8px 0}article p{margin:8px 0;font-size:15px}strong{display:block;font-size:29px;color:#ffca7e}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}.row div{background:#071724;border-radius:10px;padding:9px;font-size:14px}.digits{font:bold 19px/1.6 monospace;letter-spacing:.18em;margin:12px 0}.digits em{font-style:normal;color:#ffca7e}table{border-collapse:collapse;width:100%;font-size:clamp(13px,2.1vw,16px)}td,th{text-align:right;padding:9px 0;border-bottom:1px solid #355065}td:first-child,th:first-child{text-align:left}summary{cursor:pointer}details{margin:10px 0}code{color:#ffca7e;overflow-wrap:anywhere}#list{max-height:190px;overflow:auto;font:15px/1.9 monospace}#list span{display:inline-block;margin-right:10px}#list b{color:#ffca7e}
+</style>
+<small>THE GOD VARIABLE &nbsp; / &nbsp; SANDBOX 41</small>
+<h1>What does the minimum tell us?</h1>
+<p>These two pairs have six sites, six phase labels and windings +1 and −1. Both differ in exactly two places. The gold digits show where. Neither decoder sees those locations or the partner.</p>
+<section><small>01 &nbsp; / &nbsp; INFORMATION GIVEN TO BOTH DECODERS</small>
+<div id="switch"></div><p id="rule">Choose the evidence.</p></section>
+<div class="duo" id="cards" aria-live="polite"></div>
+<p>The number under A → B counts all complete B words allowed by A and the selected evidence. One candidate means exact recovery. Both rings stay fixed when you change the evidence.</p>
+<section><small>02 &nbsp; / &nbsp; SEE THE CANDIDATES</small><h2>Reverse the question</h2>
+<select id="choice" onchange="show()"><option>6 sites · one versus seventeen</option><option>6 sites · symmetric ambiguity</option><option>7 sites · incomparable recovery</option><option>7 sites · mutual reconstruction</option><option>9 sites · Sandbox 39 parameters</option><option>7 sites · identical recovery sets</option></select>
+<div id="current"></div><div id="side"></div><p id="report"></p><div id="list"></div>
+<p>Gold marks the actual partner. Each list is computed from the known word by enumerating all phase assignments. The list depends on the evidence selected above.</p>
+<details><summary>What is a recovery set?</summary><p>For each possible set of missing readings, ask whether every legal completion gives the original winding. The successful sets form the ring’s recovery profile. This calculation uses the ring alone and includes the intact case. It measures how well the winding survives loss. No readings are erased in the partner test.</p><p>Strict nesting means one profile contains every successful set of the other, plus at least one more. Incomparable profiles each contain a successful set the other lacks. Counting the sets alone cannot establish nesting.</p></details></section>
+<section><small>03 &nbsp; / &nbsp; EXACT COUNTS</small><h2>What if the distance is known to equal 2k?</h2>
+<table><tr><th>Exact word recovery</th><th>Ordered pairs</th></tr><tr><td>Neither direction</td><td>6,143,328,548</td></tr><tr><td>Both directions</td><td>1,376</td></tr><tr><td>One direction</td><td>12,656</td></tr></table>
+<p>Of the one-way cases, 8,552 have strict nesting, 1,512 have identical recovery sets and 2,592 are incomparable. Across all 74 nonempty combinations, each has a symmetric example attaining the bound. These are labeled counts with both signs represented.</p>
+<details><summary>Why merely knowing the bound adds nothing</summary><p>Every allowed partner of winding −k already differs from a given +k ring on at least 2k sites. Negating all phase digits pairs the two winding classes one to one. The candidate lists are equally large in either direction. Knowing the actual distance removes alternatives only when some exceed the bound.</p></details>
+<details><summary>Why the mirror examples work</summary><p>We can distribute the turns into blocks with matching endpoints and exactly 2k internal sites in total. Give A the required positive phase steps and B the opposite steps, padding the rest with equal digits. The lower bound forces every internal site to differ. Negating all digits swaps the rings and preserves every recovery test. The reproduction notes give the construction for any feasible size.</p></details>
+</section><p>Each ring closes from the final digit to the first. Use the shorter phase step, excluding exact half-turn ties. Registered sites and a shared phase convention are assumed. No rule selects minimum-distance pairs or establishes a temporal direction.</p>
+<script>
+const X=[{"n": 6, "q": 6, "k": 1, "a": "021324", "b": "421320", "A": 1, "B": 17, "base": 2556, "f": 8, "g": 3, "rel": "stronger"}, {"n": 6, "q": 6, "k": 1, "a": "000024", "b": "000042", "A": 8, "B": 8, "base": 2556, "f": 3, "g": 3, "rel": "equal"}, {"n": 7, "q": 4, "k": 1, "a": "0010123", "b": "0010321", "A": 1, "B": 3, "base": 308, "f": 9, "g": 7, "rel": "incomparable"}, {"n": 7, "q": 4, "k": 1, "a": "0000123", "b": "0000321", "A": 1, "B": 1, "base": 308, "f": 9, "g": 9, "rel": "equal"}, {"n": 9, "q": 3, "k": 2, "a": "000012012", "b": "000210021", "A": 15, "B": 27, "base": 468, "f": 3, "g": 2, "rel": "stronger"}, {"n": 7, "q": 6, "k": 1, "a": "0011224", "b": "2011204", "A": 1, "B": 11, "base": 14490, "f": 8, "g": 8, "rel": "equal"}],$=s=>document.getElementById(s),fmt=x=>x.toLocaleString('en-US')
+let exact=false,side=0
+const cache=new Map()
+function wind(x,q){
+ let s=0
+ for(let i=0;i<x.length;i++){let d=(q+Number(x[(i+1)%x.length])-x[i])%q;if(d*2===q)return null;s+=d*2>q?d-q:d}
+ return s/q
+}
+function options(r,j,cond){
+ const x=j?r.b:r.a,id=[r.n,r.q,x,cond].join('/')
+ if(cache.has(id))return cache.get(id)
+ let out=[],w=wind(x,r.q)
+ for(let i=0;i<r.q**r.n;i++){
+ let y=i.toString(r.q).padStart(r.n,'0')
+ if(wind(y,r.q)!==-w)continue
+ let d=0;for(let l=0;l<r.n;l++)d+=x[l]!==y[l]
+ if(cond?d===2*r.k:d>=2*r.k)out.push(y)
+ }
+ cache.set(id,out);return out
+}
+function digits(r){
+ return '<div class="digits">'+[r.a,r.b].map((word,j)=>(j?'B ':'A ')+[...word].map((x,i)=>r.a[i]===r.b[i]?x:'<em>'+x+'</em>').join('')).join('<br>')+'</div>'
+}
+function card(r,i){
+ let a=options(r,0,exact).length,b=options(r,1,exact).length
+ return '<article><small>PAIR '+(i+1)+'</small>'+digits(r)+'<div class="row"><div>A → B<strong>'+fmt(a)+'</strong></div><div>B → A<strong>'+fmt(b)+'</strong></div></div><p>'+(a===1&&b>1?'A fixes B. The reverse is ambiguous.':'Both directions remain ambiguous.')+'</p></article>'
+}
+function show(){
+ let r=X[$("choice").selectedIndex],words=options(r,side,exact)
+ $('current').innerHTML=digits(r)+'<p>'+r.q+' labels · winding ±'+r.k+' · '+2*r.k+' different sites</p><p>Safe loss patterns — A has '+r.f+' and B has '+r.g+'. '+({equal:'The recovery sets coincide.',stronger:'A strictly contains B’s recovery set.',incomparable:'Neither recovery set contains the other.'})[r.rel]+'</p>'
+ $('side').innerHTML=['Read A','Read B'].map((s,i)=>'<button aria-pressed="'+(side===i)+'" onclick="side='+i+';show()">'+s+'</button>').join('')
+ $('report').textContent=fmt(words.length)+' possible '+(side?'A':'B')+(words.length===1?' word':' words')
+ let y=side?r.a:r.b
+ $('list').innerHTML=[y,...words.filter(x=>x!==y)].map(x=>'<span>'+(x===y?'<b>'+x+'</b>':x)+'</span>').join('');$('list').scrollTop=0
+}
+function draw(v){
+ exact=v
+ $('switch').innerHTML=['Only the bound · D ≥ 2k','Exact distance · D = 2k'].map((s,i)=>'<button aria-pressed="'+(exact===!!i)+'" onclick="draw('+!!i+')">'+s+'</button>').join('')
+ $('rule').textContent=exact?'Each decoder is told that this pair reaches the minimum. No site locations are supplied.':'Every complementary partner satisfies this bound. Switch to exact distance to see what the extra information buys.'
+ $('cards').innerHTML=X.slice(0,2).map(card).join('');show()
+}
+draw(false)
+</script></html>

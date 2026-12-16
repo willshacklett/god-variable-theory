@@ -1,0 +1,242 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GV 34 · A middle without a beginning</title>
+<style>
+*{box-sizing:border-box}body{background:#081522;color:#e7eff8;margin:auto;padding:25px 15px 55px;max-width:730px;font:17px/1.54 system-ui}header,b,td:first-child{color:#6de5ce}header{letter-spacing:3px;font-size:13px}h1{font-size:clamp(34px,7vw,53px);line-height:1.04;margin:.52em 0}section{background:#11283b;padding:16px;border-radius:18px;margin:18px 0}button{font:inherit;border-radius:10px;border:1px solid #507189;background:#1d3b50;color:#eff4fb;margin:3px;padding:8px 11px;cursor:pointer}button[aria-pressed=true]{background:#6de5ce;color:#081522}button:focus-visible{outline:3px solid #fff}strong{color:#ffc476}small{color:#c1d3e4}h2{font-size:24px;line-height:1.2}p{margin:12px 0}table{width:100%;border-collapse:collapse}td{padding:10px 4px;border-bottom:1px solid #345167}summary{cursor:pointer}details{margin-top:18px}#graph{position:relative;height:110px;margin:12px auto 0;max-width:520px}#graph button{position:absolute;top:52px;width:clamp(41px,11vw,55px);height:clamp(41px,11vw,55px);border-radius:50%;padding:0;transform:translate(-50%,-50%);margin:0;font-weight:bold;background:#1d3b50;border:2px solid #6de5ce}#graph button[aria-pressed=true]{background:#ffc476;border-color:#ffc476;color:#081522}#graph i{position:absolute;top:50px;height:4px;background:#597993}#graph i.mid{background:#6de5ce;box-shadow:0 0 13px #6de5ce66}#graph span{position:absolute;top:83px;transform:translateX(-50%);font-size:13px;color:#c1d3e4}.read{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:9px 0;border-top:1px solid #345167}.read code{letter-spacing:5px;font-size:18px;color:#ffc476}#verdict{font-size:20px;font-weight:650}hr{border:0;border-top:1px solid #345167;margin:20px 0}#stats{color:#c1d3e4}
+</style>
+<header>GOD VARIABLE / SANDBOX 34</header>
+<h1>A middle without a beginning.</h1>
+<p>The four-site chain tells us which sites lie between others. Read it from either end and every relationship still holds. Can anything inside it select a first site?</p>
+<section>
+<b>Every exact size from Sandbox 33</b>
+<div id="sizes"></div>
+<p id="stats"></p>
+<div id="graph"></div>
+<small>Site letters are removable labels. A teal line marks a link that stays in place under every symmetry of the unmarked structure.</small>
+<p>Tap a site to add or remove an <strong>external mark</strong>. Compare the same pattern from each end. A 1 marks a site and a 0 leaves it blank.</p>
+<div id="reads"></div>
+<div id="verdict" aria-live="polite"></div><p id="story"></p>
+<button onclick="reset()">Clear marks</button><button onclick="markOne()">Mark one end</button><button onclick="reflect()">Reflect drawing</button>
+<hr><small>Reflection changes the drawing. It never changes a connection or adds a clock. A mark supplies extra information. It does not make a site earlier in time.</small>
+</section>
+<h2>What survives every relabeling?</h2>
+<table><tr><td>24</td><td>Ways to list four labeled sites</td></tr><tr><td>2</td><td>Listings that respect all between-relations</td></tr><tr><td>0</td><td>Complete listings preserved by reflection</td></tr><tr><td>1</td><td>Middle link preserved as a pair</td></tr></table>
+<p>The middle link is recognizable without any labels. Removing it leaves two pairs. Removing either outer link leaves a singleton and a triple. Reflection preserves the middle link while exchanging its ends.</p>
+<h2>A weaker kind of order</h2>
+<p>Among 219 strict partial orders on four sites, seven respect the reflection. One compares nothing. The remaining six form three pairs of opposites.</p>
+<table><tr><td>Nearby</td><td>Each end precedes the closer middle site, or the reverse.</td></tr><tr><td>Farther</td><td>Each end precedes the farther middle site, or the reverse.</td></tr><tr><td>Both</td><td>Each end precedes both middle sites, or the reverse.</td></tr></table>
+<p>The network distinguishes ends from middle sites. We supply the meaning of “precedes.” None of these comparisons orders all four sites.</p>
+<h2>Do the smaller pieces tell a history?</h2>
+<p>There are four single sites, three connected pairs, two connected triples and one whole chain. They can be ranked by inclusion. Only the whole chain satisfies the same exact-four rules on its own. A nested sequence of pieces therefore cannot serve as a sequence of valid earlier states under those rules.</p>
+<details><summary>Scope and controls</summary>
+<p>All 34,816 Sandbox 33 entries were inspected for exact size. Of those, 14,688 qualified. Each size has one shape up to renaming. The calculation tests symmetry of the undirected structure with no privileged names, marks or embedded coordinates. A one-site order is vacuous. The two-site order has an end exchange. The four-site order has a reversal. No physical evolution law was assumed.</p>
+<p>Among the 16 possible four-site binary mark patterns, four agree with their reflection and 12 distinguish the ends. Picking which distinguishable end counts as first still takes a convention.</p></details>
+<script>
+const data=[
+  {
+    "n": 1,
+    "rules": 11584,
+    "labeled": 1,
+    "shapes": 1,
+    "edges": [],
+    "automorphisms": [
+      [
+        0
+      ]
+    ],
+    "vertex_roles": 1,
+    "fixed_sites": [
+      0
+    ],
+    "fixed_edges": [],
+    "between": [],
+    "compatible": [
+      [
+        0
+      ]
+    ],
+    "marked_start": 1,
+    "invariant_orientations": 1,
+    "counts": {
+      "partial": 1,
+      "total": 1,
+      "invariant_partial": 1,
+      "invariant_total": 1
+    },
+    "connected_pieces": {
+      "1": 1
+    },
+    "valid_piece_sizes": [
+      1
+    ]
+  },
+  {
+    "n": 2,
+    "rules": 3072,
+    "labeled": 1,
+    "shapes": 1,
+    "edges": [
+      [
+        0,
+        1
+      ]
+    ],
+    "automorphisms": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "vertex_roles": 1,
+    "fixed_sites": [],
+    "fixed_edges": [
+      [
+        0,
+        1
+      ]
+    ],
+    "between": [],
+    "compatible": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "marked_start": 1,
+    "invariant_orientations": 0,
+    "counts": {
+      "partial": 3,
+      "total": 2,
+      "invariant_partial": 1,
+      "invariant_total": 0
+    },
+    "connected_pieces": {
+      "1": 2,
+      "2": 1
+    },
+    "valid_piece_sizes": [
+      2
+    ]
+  },
+  {
+    "n": 4,
+    "rules": 32,
+    "labeled": 12,
+    "shapes": 1,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "automorphisms": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        0,
+        3,
+        2
+      ]
+    ],
+    "vertex_roles": 2,
+    "fixed_sites": [],
+    "fixed_edges": [
+      [
+        0,
+        1
+      ]
+    ],
+    "between": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        1,
+        0,
+        3
+      ],
+      [
+        2,
+        0,
+        3
+      ],
+      [
+        2,
+        1,
+        3
+      ]
+    ],
+    "compatible": [
+      [
+        2,
+        1,
+        0,
+        3
+      ],
+      [
+        3,
+        0,
+        1,
+        2
+      ]
+    ],
+    "marked_start": 1,
+    "invariant_orientations": 0,
+    "counts": {
+      "partial": 219,
+      "total": 24,
+      "invariant_partial": 7,
+      "invariant_total": 0
+    },
+    "connected_pieces": {
+      "1": 4,
+      "2": 3,
+      "3": 2,
+      "4": 1
+    },
+    "valid_piece_sizes": [
+      4
+    ]
+  }
+],el=id=>document.getElementById(id);
+let idx,marks,rev;
+function load(i){idx=i;rev=false;reset()}
+function reset(){marks=Array(data[idx].n).fill(0);draw()}
+function markOne(){marks=Array(data[idx].n).fill(0);marks[rev?marks.length-1:0]=1;draw()}
+function reflect(){rev=!rev;draw()}
+function flip(i){marks[i]^=1;draw()}
+function draw(){
+let r=data[idx],n=r.n,arr=Array.from({length:n},(_,i)=>i);if(rev)arr.reverse();
+el('sizes').innerHTML=data.map((a,i)=>'<button aria-pressed="'+(idx===i)+'" onclick="load('+i+')">'+a.n+' site'+(a.n===1?'':'s')+'</button>').join('');
+el('stats').textContent=r.rules.toLocaleString('en-US')+' rule entries · '+r.vertex_roles+' structural role'+(r.vertex_roles===1?'':'s')+' before marking';
+let pos=i=>n===1?50:12+76*i/(n-1),h='';
+for(let i=0;i<n-1;i++)h+='<i class="'+(2*i+2===n?'mid':'')+'" style="left:'+pos(i)+'%;width:'+(pos(i+1)-pos(i))+'%"></i>';
+arr.forEach((v,i)=>{let name=String.fromCharCode(65+v);h+='<button aria-label="Mark site '+name+'" aria-pressed="'+!!marks[v]+'" style="left:'+pos(i)+'%" onclick="flip('+v+')">'+name+'</button><span style="left:'+pos(i)+'%">'+(n===1?'only':i===0||i===n-1?'end':'middle')+'</span>'});
+el('graph').innerHTML=h;
+let x=arr.map(i=>marks[i]).join(''),y=x.split('').reverse().join('');
+el('reads').innerHTML='<div class="read">'+(n===1?'Only site':'From left')+'<code>'+x+'</code></div>'+(n===1?'':'<div class="read">From right<code>'+y+'</code></div>');
+el('verdict').textContent=n===1?'No pair to order':x===y?'Both ends still agree':'The added marks distinguish the ends';
+el('story').textContent=n===1?'A single site gives no comparison.':x!==y?'The difference comes from the added pattern. Both readings describe the same marked network.':marks.some(Boolean)?'This mark pattern preserves reflection symmetry.':'With no marks, neither end has a structural claim to be first.'}
+load(data.length-1)
+</script></html>
