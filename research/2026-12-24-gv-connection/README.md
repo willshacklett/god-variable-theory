@@ -2,7 +2,7 @@
 
 **Status: exploratory theory; no new empirical prediction established.**
 
-This archive preserves the nine research reports provided during the December 24 discussion, plus the conceptual decisions and unresolved questions. The reports are retained as received. Their references to scripts and numerical output are historical; those separate scripts and outputs were not provided in this exchange and are not included in this archive. The reports' numerical results are reported results, not independently rerun or externally audited here.
+This archive preserves the ten research reports provided during the December 24 discussion, plus the conceptual decisions and unresolved questions. The reports are retained as received. Their references to scripts and numerical output are historical; those separate scripts and outputs were not provided in this exchange and are not included in this archive. The reports' numerical results are reported results, not independently rerun or externally audited here.
 
 ## Working interpretation (postulates, not derived physics)
 
@@ -26,6 +26,7 @@ This archive preserves the nine research reports provided during the December 24
 | [07 — Clock rate](07-clock-rate-underdetermination.md) | Multiple clock-rate laws are compatible with the premises. Space, relative motion, clock readings, and their comparison are unspecified. No time-dilation law is derived. |
 | [08 — Curvature gate audit](08-curvature-gate-audit.md) | Gated metric f(R) is underdetermined by GV. The tested settings violate the reported stability criterion; background residuals do not establish failure of all possible model solutions. |
 | [09 — Held-out prediction audit](09-held-out-prediction-audit.md) | No reviewed candidate provides an independently specified GV-specific physical prediction beyond conventional physics. |
+| [10 — First-state spatial structure (GB-16)](10-first-state-spatial-structure.md) | A unique beginning does not select an initially nonspatial state or a spatial state. Neither internal multiplicity, adjacency, nor a scale of distance follows from the existing premises. |
 
 ## Additional analytical conclusions from the discussion
 
@@ -49,3 +50,9 @@ This archive does not alter the existing theory claims or software. No productio
 - Report 09 audits existing GV candidates under a corrected standard: independently measured constants are allowed, but the observable and rejection criteria should be fixed in advance, the test evidence should be held out, and the mechanism should not be chosen or adjusted to reproduce that test outcome. A prediction need not be parameter-free.
 - The dark-energy ansatz in Report 09, w ≈ −1 + λ²/(24πG), has a conditional restriction w ≥ −1 for real λ and positive G; it cannot match arbitrary w below −1. That restriction is also shared with ordinary canonical quintessence, and the report identifies no independently fixed GV-specific deviation.
 - **Current decision:** retain both negative/underdetermined audits. Do not resume generic simulations or fit parameters to rescue the candidates; a next physical test needs an independently motivated mechanism and an observable prediction distinct from the strongest ordinary baseline.
+
+## Later December 24 follow-up: origin of space (GB-16)
+
+A unique least moment is not a unique point in space. One complete initial state can contain one or many distinguishable constituents; the source itself need not be spatial. Report 10 compares two hypotheses without selecting either: (1) no internal spatial distinction at the first moment, with space emerging later; (2) spatial relationships already present in the first state. The premises plus the first hypothesis's initial clause permit a static, nonspatial history; that countermodel shows the emergence clause does not follow, not that a separately specified emergence law is impossible.
+
+Both approaches need a physical definition of internal distinction and measurable separation; the timing, topology, adjacency, geometry, and scale are not fixed. "2" as the first spatial relationship inside manifestation remains a hypothesis, distinct from sustenance between 0 and 1. No physical prediction is derived. The next useful work is a concrete definition of separation or a genuinely new, independently motivated physical mechanism, not repeating the balance or adjacency tests.
