@@ -2,7 +2,7 @@
 
 **Status: exploratory theory; no new empirical prediction established.**
 
-This archive preserves the seven research reports provided during the December 24 discussion, plus the conceptual decisions and unresolved questions. The reports are retained as received. Their references to scripts and numerical output are historical; those separate scripts and outputs were not provided in this exchange and are not included in this archive. The reports' numerical results are reported results, not independently rerun or externally audited here.
+This archive preserves the nine research reports provided during the December 24 discussion, plus the conceptual decisions and unresolved questions. The reports are retained as received. Their references to scripts and numerical output are historical; those separate scripts and outputs were not provided in this exchange and are not included in this archive. The reports' numerical results are reported results, not independently rerun or externally audited here.
 
 ## Working interpretation (postulates, not derived physics)
 
@@ -24,6 +24,8 @@ This archive preserves the seven research reports provided during the December 2
 | [05 — Sustenance](05-continuous-sustenance.md) | Existence implies connection; the bare implication is weaker than the adopted dependence premise. |
 | [06 — Sustaining invariant](06-sustaining-invariant.md) | An invariant can constrain admissible configurations without forcing change or specifying dynamics. No new physical invariant was identified. |
 | [07 — Clock rate](07-clock-rate-underdetermination.md) | Multiple clock-rate laws are compatible with the premises. Space, relative motion, clock readings, and their comparison are unspecified. No time-dilation law is derived. |
+| [08 — Curvature gate audit](08-curvature-gate-audit.md) | Gated metric f(R) is underdetermined by GV. The tested settings violate the reported stability criterion; background residuals do not establish failure of all possible model solutions. |
+| [09 — Held-out prediction audit](09-held-out-prediction-audit.md) | No reviewed candidate provides an independently specified GV-specific physical prediction beyond conventional physics. |
 
 ## Additional analytical conclusions from the discussion
 
@@ -39,3 +41,11 @@ Given an eternal, unchanged source and a first manifestation, what necessary rel
 Before another generic simulation, define what the first manifestation is physically and identify a specific, independently motivated state-transition law linking sustenance to space, motion, or clocks. State new assumptions explicitly; establish a falsification condition, compare against the strongest conventional physical baseline, and do not tune parameters to obtain the desired answer. Current results neither establish nor disprove GV as a physical theory; they show that these premises alone are underdetermined.
 
 This archive does not alter the existing theory claims or software. No production implementation or new validation run is implied.
+
+## Later December 24 follow-up: explicit prediction audit
+
+- The curvature gate review identified the exact historical gravity and companion files and commits. The gate is an example of metric f(R) gravity with free parameters, and the adopted GV premises do not derive its functional form or scale. Report 08 records failed tested parameter choices, possible documentation errors, and limits: neither a full modified background solution nor growth computation was performed. The standard expansion history's residual is not a full exclusion of the gated family. The gate remains shelved rather than retuned.
+- The follow-up discussion considered local connection, finite information capacity, and causal continuity as proposed principles, not established GV laws. None as stated gave a sufficiently specified observable prediction; no additional law or parameter was adopted.
+- Report 09 audits existing GV candidates under a corrected standard: independently measured constants are allowed, but the observable and rejection criteria should be fixed in advance, the test evidence should be held out, and the mechanism should not be chosen or adjusted to reproduce that test outcome. A prediction need not be parameter-free.
+- The dark-energy ansatz in Report 09, w ≈ −1 + λ²/(24πG), has a conditional restriction w ≥ −1 for real λ and positive G; it cannot match arbitrary w below −1. That restriction is also shared with ordinary canonical quintessence, and the report identifies no independently fixed GV-specific deviation.
+- **Current decision:** retain both negative/underdetermined audits. Do not resume generic simulations or fit parameters to rescue the candidates; a next physical test needs an independently motivated mechanism and an observable prediction distinct from the strongest ordinary baseline.
