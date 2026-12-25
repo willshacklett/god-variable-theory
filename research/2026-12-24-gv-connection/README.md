@@ -108,7 +108,7 @@ Other review clarifications: use an unordered balance {+q, −q} rather than ass
 
 Claude proposed no-added-asymmetry as a possible new principle. For a genuine polarity reversal σ, an invariant source, a reversal-equivariant admissibility rule, and a unique admissible state up to carrier renaming, σX = X follows. In the finite signed-multiset model, every value then occurs as often as its opposite, so N(X) = 0. This is conditional on the additional assumptions, not derived from Case B.
 
-If instead the admissible set is reversal-closed but has multiple states, {+q,+q,−q} and its opposite are compatible with Case B but neither is neutral. Symmetric probability weights and finite expected absolute net are necessary conditions for the usual zero-mean argument; a symmetric ensemble can still contain imbalanced states. No probability law or uniqueness principle has been adopted. Mere renaming of signs is not a physical reversal. Neither the actual reversal operation nor its physical identification has been established. Global neutrality therefore remains optional.
+If instead the admissible set is reversal-closed but has multiple states, {+q,+q,−q} and its opposite are compatible with Case B but neither is neutral. With a reversal-symmetric probability measure and finite expected absolute net, mean zero follows; reversal closure alone gives no measure, and a symmetric ensemble can still contain imbalanced states. No probability law or uniqueness principle has been adopted. Mere renaming of signs is not a physical reversal. Neither the actual reversal operation nor its physical identification has been established. Global neutrality therefore remains optional.
 
 ### Sign-independent imbalance and a concrete physical comparison
 
