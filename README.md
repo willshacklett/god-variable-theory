@@ -161,16 +161,19 @@ Operational product repositories are outside this research launch; local
 ## Foundational GV research — December 24, 2026
 
 The [December 24 connection research archive](research/2026-12-24-gv-connection/README.md)
-preserves 24 research reports (16 original reports and eight Claude review and
-trial-model responses), the evolving assumptions, negative results, corrections, and current
-research question. This is an exploratory foundational track, not a revision
+preserves 30 research entries (16 original reports, thirteen Claude review and
+trial-model responses, and a final checkpoint), the evolving assumptions, negative
+results, corrections, and current research question. This is an exploratory foundational track, not a revision
 of the empirical evidence standard above.
 
 The current working model postulates an unchanged eternal source as an abstract
-opposite balance {+q, −q}, q ≠ 0, a unique first manifested moment, continuous
-dependence on the source, and continuous preservation of both distinct opposite
-contributions (Case B). It does not identify q with electric charge or derive
-physical energy, space, motion, causality, or clock rates.
+opposite balance {+q, −q}, q ≠ 0, mutual existential dependence E(Z) ↔ E(M),
+continuous sustenance, and continuous preservation of both distinct opposite
+contributions (Case B). Given the proposed source, manifested existence follows
+conditionally from the new mutual-dependence premise; it does not prove the
+source's existence. The earlier unique-first-moment postulate remains separate,
+not derived. GV does not identify q with electric charge or derive physical
+energy, space, motion, causality, or clock rates.
 
 The independent review corrected an overbroad local-neutrality claim and clarified
 that global neutrality follows conditionally from genuine reversal symmetry plus
@@ -189,9 +192,13 @@ alone are not physical polarity. These assumptions do not follow from GV;
 the clock is periodic, not a derived beginning, and the result introduces no
 new prediction. It illustrates relational change without confirming GV.
 
-The open question is what makes the two abstract opposite contributions physically
-real rather than an arbitrary decomposition of zero, and what measurement could
-distinguish the proposed relationship from ordinary physics. No new empirical
+The late-evening review considered interference visibility and a possible
+coherence floor. The floor was set aside: a decohered subsystem still exists,
+and mutual dependence and Case B require no observable coherence. The open
+question is what makes the abstract source pair physically real and what
+independently motivated restriction on a measurable quantity would distinguish
+the sustaining relationship from ordinary physics. Mutual dependence is a
+foundational metaphysical premise, not a verified physical mechanism. No new empirical
 prediction or physical GV candidate has been established. No tuning or new
 validation run is claimed. Original reports remain accessible with corrections
 documented in the archive.
