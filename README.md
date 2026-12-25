@@ -161,8 +161,8 @@ Operational product repositories are outside this research launch; local
 ## Foundational GV research — December 24, 2026
 
 The [December 24 connection research archive](research/2026-12-24-gv-connection/README.md)
-preserves 30 research entries (16 original reports, thirteen Claude review and
-trial-model responses, and a final checkpoint), the evolving assumptions, negative
+preserves 40 research entries (16 original Grok reports, fifteen Claude responses,
+eight Perplexity responses and documents, and a foundational checkpoint), the evolving assumptions, negative
 results, corrections, and current research question. This is an exploratory foundational track, not a revision
 of the empirical evidence standard above.
 
@@ -202,6 +202,27 @@ foundational metaphysical premise, not a verified physical mechanism. No new emp
 prediction or physical GV candidate has been established. No tuning or new
 validation run is claimed. Original reports remain accessible with corrections
 documented in the archive.
+
+### GV and string theory: admissibility research
+
+The earlier [GV Constraint String Theory](https://github.com/willshacklett/gv-constraint-string-theory)
+toy-model work was reviewed separately. Fitted lattice and duality results are not
+a demonstrated connection to conventional quantum string theory. The latest
+archive preserves the original audit, corrections, refined specification and
+three revisions of candidate-map research; source checks confirmed the corrected
+epsilon range and merge-conflict markers in three named scripts.
+
+The proposed bridge is an independently motivated physical admissibility
+restriction respecting existing symmetries, not an assumed new gauge symmetry.
+It must explicitly map the abstract GV pair to observable physical structure,
+admit and exclude appropriate baseline configurations, and yield a prospectively
+specified test. Weyl co-presence excludes conformally flat exact backgrounds;
+local observations alone do not falsify a whole-universe restriction. Topological
+Poincaré-dual pairing in a specified manifold remains a candidate template
+because nontrivial topology can exist in flat geometry. Matched-circle searches
+test particular spatial topologies, not GV by themselves. No physical map,
+chosen topology, new dynamic law or distinctive prediction has been derived.
+The adopted foundational premises remain unchanged.
 
 ## Evidence Ledger
 
