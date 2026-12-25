@@ -2,11 +2,11 @@
 
 **Status: exploratory theory; no new empirical prediction established.**
 
-This archive preserves the sixteen research reports provided during the December 24 discussion, plus the conceptual decisions and unresolved questions. The reports are retained as received. Their references to scripts and numerical output are historical; those separate scripts and outputs were not provided in this exchange and are not included in this archive. The reports' numerical results are reported results, not independently rerun or externally audited here.
+This archive preserves the twenty research reports provided during the December 24 discussion (sixteen original Grok reports and four Claude independent-review responses), plus the conceptual decisions and unresolved questions. The reports are retained as received; the four Claude responses include an added provenance header. Corrections are recorded here and in the subsequent review reports without rewriting the original record. Their references to scripts and numerical output are historical; those separate scripts and outputs were not provided in this exchange and are not included in this archive. The reports' numerical results are reported results, not independently rerun or externally audited here.
 
 ## Working interpretation (postulates, not derived physics)
 
-- **0:** in the latest working model, the eternal, unchanged source is an intrinsic balance Z = (+q, −q), q ≠ 0. The sum is zero, but the two contributions are distinct. This is an abstract polarity postulate, not physical electric charge, spatial separation, or zero energy. The light analogy (zero rest mass but nonzero energy and momentum) does not establish a pre-spacetime source. An alternative distinct source sustaining Z was considered and not selected as the working model.
+- **0:** in the latest working model, the eternal, unchanged source is an intrinsic balance Z = {+q, −q}, q ≠ 0. The sum is zero, but the two contributions are distinct. This is an abstract polarity postulate, not physical electric charge, spatial separation, or zero energy. The light analogy (zero rest mass but nonzero energy and momentum) does not establish a pre-spacetime source. An alternative distinct source sustaining Z was considered and not selected as the working model.
 - **1:** singularity or first manifestation. Its physical nature remains unspecified.
 - **2:** proposed direction, relationship, or two manifestations joined. The meaning is not yet fixed. If it denotes the dependence of 1 on 0, that relationship exists whenever 1 exists; if it denotes a second manifestation, a further account is needed.
 - Creation/switch-on is an explicit postulate: a history has a unique least element b (b ≤ m for every moment m), with no commitment to discrete or continuous time. This describes a temporal boundary, not a switch occurring in an earlier physical time. The origin of the switch remains open.
@@ -35,6 +35,10 @@ This archive preserves the sixteen research reports provided during the December
 | [14 — Source as zero](14-source-as-zero.md) | Source-is-balance and distinct-source-sustains-balance give identical initial structural consequences under the corrected postulate. Source-is-balance selected as working model, not established physics. |
 | [15 — Continuous pair preservation](15-continuous-pair-preservation.md) | Case A preserves the opposite pair only at creation; Case B preserves both values as distinct aspects throughout existence. Case B adopted; it does not force motion or coupling. |
 | [16 — Global versus local polarity](16-global-local-polarity.md) | Pair preservation and global neutrality are distinct. Whole-state neutrality permits imbalanced parts; neutrality of every singleton part is incompatible with nonzero distinct carriers. Global and local neutrality remain unadopted. |
+| [17 — Claude independent review](17-claude-independent-review.md) | Corrects Report 16's overbroad partition claim; global neutrality constrains compensating changes but supplies no cause. Proposes conditional reversal-symmetry argument. |
+| [18 — Uniqueness versus reversal](18-claude-uniqueness-and-reversal.md) | Unique state plus actual reversal symmetry implies neutrality; a reversal-closed set alone does not. Ensemble neutrality requires an appropriate symmetric measure and integrability. |
+| [19 — Sign-invariant imbalance](19-claude-sign-invariant-imbalance.md) | For finite equal-magnitude opposite contributions, D = (n₊ − n₋)² is invariant under reversal. It is an abstract count, not a physical observable. |
+| [20 — Optical interference](20-claude-optical-interference.md) | Coherent matched waves operationalize relative phase and a model of D, but ordinary optics already supplies those results; Case B adds no falsifiable restriction. |
 
 ## Additional analytical conclusions from the discussion
 
@@ -56,7 +60,7 @@ This archive does not alter the existing theory claims or software. No productio
 - The curvature gate review identified the exact historical gravity and companion files and commits. The gate is an example of metric f(R) gravity with free parameters, and the adopted GV premises do not derive its functional form or scale. Report 08 records failed tested parameter choices, possible documentation errors, and limits: neither a full modified background solution nor growth computation was performed. The standard expansion history's residual is not a full exclusion of the gated family. The gate remains shelved rather than retuned.
 - The follow-up discussion considered local connection, finite information capacity, and causal continuity as proposed principles, not established GV laws. None as stated gave a sufficiently specified observable prediction; no additional law or parameter was adopted.
 - Report 09 audits existing GV candidates under a corrected standard: independently measured constants are allowed, but the observable and rejection criteria should be fixed in advance, the test evidence should be held out, and the mechanism should not be chosen or adjusted to reproduce that test outcome. A prediction need not be parameter-free.
-- The dark-energy ansatz in Report 09, w ≈ −1 + λ²/(24πG), has a conditional restriction w ≥ −1 for real λ and positive G; it cannot match arbitrary w below −1. That restriction is also shared with ordinary canonical quintessence, and the report identifies no independently fixed GV-specific deviation.
+- The dark-energy ansatz in Report 09, w ≈ −1 + λ²/(24πG), is a slow-roll, scalar-dominated approximation (see Report 17), and has a conditional restriction w ≥ −1 for real λ and positive G; it cannot match arbitrary w below −1. That restriction is also shared with ordinary canonical quintessence, and the report identifies no independently fixed GV-specific deviation.
 - **Current decision:** retain both negative/underdetermined audits. Do not resume generic simulations or fit parameters to rescue the candidates; a next physical test needs an independently motivated mechanism and an observable prediction distinct from the strongest ordinary baseline.
 
 ## Later December 24 follow-up: origin of space (GB-16)
@@ -71,7 +75,7 @@ Reports 11–16 are the follow-up to the spatial-origin tests. The radar-distanc
 
 ### Adopted working postulates and conditional results
 
-1. The eternal source is Z = (+q, −q), with q ≠ 0; +q + (−q) = 0. The alternative separate source sustaining Z is logically possible but not the current working model.
+1. The eternal source is Z = {+q, −q}, with q ≠ 0; +q + (−q) = 0. The alternative separate source sustaining Z is logically possible but not the current working model.
 2. The creation boundary b is the least moment of manifested history; there is no prior manifested moment. The source remains unchanged.
 3. The first manifestation contains distinct equal-and-opposite aspects corresponding to the source polarity. Their origin does not deplete the source.
 4. The manifestation continuously depends on the source. Will adopted **Case B** after the comparison in Report 15: the opposite pair remains represented throughout manifested existence, even if the carriers change.
@@ -86,6 +90,32 @@ For every manifested moment m, the conditional structural conclusion is that the
 
 The source pair may be abstract, not two particles or spatial points; opposition is not itself coupling. Static histories still satisfy Case B. No dynamics, geometry, measurable charge, clock law, physical energy scale, irreversible arrow, or new empirical prediction has been established. The prior negative results remain intact.
 
-### Pending next test (not run; Grok weekly allowance exhausted)
+### Proposed global-neutrality test — reviewed by Claude
 
-Treat **global neutrality** as a new candidate postulate, not an established GV law. Retain Case B and suppose total manifested polarity is zero at every moment. For a fixed partition, determine whether changes in one block require compensating net changes in the others; distinguish algebraic constraints and coordinated changes from a causal interaction or a transfer law. Check whether static histories remain possible. Do not assume spatial geometry, physical charge, energy transfer, or a preferred temporal arrow. No tuning. A result obtained only from the new postulate must be identified as conditional. No report for this proposed test exists yet.
+Grok's weekly allowance was exhausted before this proposed test. Claude subsequently reviewed the archive and the question (Reports 17–18). For a fixed finite partition with an additive net and global neutrality as an extra premise, the change in a block's net must be the negative sum of changes in the other blocks. With exactly two blocks this means equal-and-opposite changes, but there is no causal direction or demonstrated transfer. A common schedule, independent correlated outcomes, or a static history can satisfy the constraint. Fixed blocks, temporal identities, and an additive net are additional modeling assumptions. Global neutrality remains **unadopted**.
+
+## Independent review and corrections — December 24 evening (Reports 17–20)
+
+Claude reported a read-only review of both READMEs and the 16 archived reports. These four forwarded responses are preserved verbatim with provenance headers. The review was not an independent reproduction of numerical scripts and did not audit all other branches/files.
+
+### Erratum to Report 16 (Section 8)
+
+The claim that any partition separating a +q carrier from a −q carrier makes local neutrality impossible is false. Consider the four distinct carriers a:+q, b:−q, c:+q, d:−q. The partition {a,b} | {c,d} separates a from d, yet both block nets are zero. (The original report itself contains this kind of state.) Local neutrality fails precisely when a block has nonzero net. A singleton nonzero carrier is one sufficient example. The broader enumeration-based claim in Section 8 does not justify the incorrect generalization. The original report is retained, not silently amended. The main conclusion remains: neutrality of every singleton is incompatible with continuous pair preservation; a weaker partition-dependent local neutrality can coexist with it.
+
+Other review clarifications: use an unordered balance {+q, −q} rather than assuming an ordered pair; global sums require finite collections or suitable absolute convergence; "continuous" sustenance means at every manifested moment and does not assert mathematical continuity without a topology. Dependence on the fixed source alone is not a specified physical law. Report 09's dark-energy expression is an approximation, not a universal equation.
+
+### Conditional neutrality and symmetry
+
+Claude proposed no-added-asymmetry as a possible new principle. For a genuine polarity reversal σ, an invariant source, a reversal-equivariant admissibility rule, and a unique admissible state up to carrier renaming, σX = X follows. In the finite signed-multiset model, every value then occurs as often as its opposite, so N(X) = 0. This is conditional on the additional assumptions, not derived from Case B.
+
+If instead the admissible set is reversal-closed but has multiple states, {+q,+q,−q} and its opposite are compatible with Case B but neither is neutral. Symmetric probability weights and finite expected absolute net are necessary conditions for the usual zero-mean argument; a symmetric ensemble can still contain imbalanced states. No probability law or uniqueness principle has been adopted. Mere renaming of signs is not a physical reversal. Neither the actual reversal operation nor its physical identification has been established. Global neutrality therefore remains optional.
+
+### Sign-independent imbalance and a concrete physical comparison
+
+For finite nonzero ±q carriers of equal magnitude, N(X) = q(n₊ − n₋). Summing a same/opposite relation over all ordered carrier pairs, including self-pairs, yields D = (n₊ − n₋)² = (N/q)². It distinguishes zero from nonzero net without an absolute sign convention. Even a symmetric ensemble with zero mean signed net can have positive mean D. The measure is a formal count, not a physical measurement; other magnitudes require a defined additive structure. Pair preservation does not fix D.
+
+Claude compared D with conventional coherent wave interference. For equal-amplitude, coherent matched waves, phase difference determines measured intensity proportional to |a+b|²; opposite phases can cancel in the selected mode. In a lossless beam splitter, energy is redistributed between outputs rather than destroyed by a dark port. Amplitude is not energy. Ordinary optics already predicts this behavior. A zero total field does not establish hidden separately real components, and Case B does not identify a particular physical source pair or exclude conventional results. This route supplies an operational analogy but **no GV-specific empirical prediction**, and does not establish light before spacetime.
+
+### Current stopping point and next research question
+
+**What makes the two opposite contributions physically real rather than merely a mathematical decomposition of zero?** A physically identifiable pair and a reproducible measurement or intervention would be needed to distinguish it from an arbitrary decomposition. The next fruitful advance would be an independently motivated identification and a prospectively specified difference from a conventional baseline; neither exists yet. Leave the optical analogy and conditional global-neutrality argument intact; do not tune or continue algebraic balance tests merely to force a breakthrough. Case B remains the adopted working postulate, not confirmed physics. No physical measurements, new simulations, or distinctive empirical predictions were established during these reviews.
