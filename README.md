@@ -158,6 +158,26 @@ are not current findings. Toy plots and philosophical analogies are not evidence
 Operational product repositories are outside this research launch; local
 `ecosystem/` clones are ignored and neither modified nor required.
 
+## Foundational GV research — December 24, 2026
+
+The [December 24 connection research archive](research/2026-12-24-gv-connection/README.md)
+preserves 16 original reports, the evolving assumptions, negative results,
+and the next proposed test. This is an exploratory foundational track, not
+a revision of the empirical evidence standard above.
+
+The current working model postulates an unchanged eternal source as an abstract
+opposite balance (+q, −q), q ≠ 0, a unique first manifested moment, continuous
+dependence on the source, and continuous preservation of both distinct opposite
+contributions (Case B). It does not identify q with electric charge or derive
+physical energy, space, motion, causality, or clock rates.
+
+The latest analysis distinguishes pair preservation from whole-state neutrality
+and neutrality of individual parts. Whole-state neutrality remains a candidate,
+not an adopted law. Static histories remain admissible; no new empirical
+prediction or physical GV candidate has been established. The pending test
+will examine whether global neutrality constrains changes across parts without
+assuming a physical coupling. No tuning; no new validation run is claimed.
+
 ## Evidence Ledger
 
 [Readable evidence inventory](docs/EVIDENCE.md) and
