@@ -161,8 +161,8 @@ Operational product repositories are outside this research launch; local
 ## Foundational GV research — December 24, 2026
 
 The [December 24 connection research archive](research/2026-12-24-gv-connection/README.md)
-preserves 20 research reports (16 original reports and four Claude independent
-reviews), the evolving assumptions, negative results, corrections, and current
+preserves 24 research reports (16 original reports and eight Claude review and
+trial-model responses), the evolving assumptions, negative results, corrections, and current
 research question. This is an exploratory foundational track, not a revision
 of the empirical evidence standard above.
 
@@ -179,6 +179,15 @@ imbalance D = (n₊ − n₋)² can be modeled by ordinary coherent optical inte
 under specified conditions; that analogy does not establish a physical source pair
 or a new GV prediction. Global neutrality, uniqueness and a physical reversal
 operation remain unadopted; static histories remain admissible.
+
+The Page–Wootters construction is now recorded as a conventional relational-time
+trial model: under explicitly assumed quantum, pure-state, clock–rest and
+coherence conditions, the full conditional remaining system can evolve inside
+a stationary constrained whole even if reduced subsystems appear static.
+Energy-reference shifts leave observable dynamics unchanged, so opposite signs
+alone are not physical polarity. These assumptions do not follow from GV;
+the clock is periodic, not a derived beginning, and the result introduces no
+new prediction. It illustrates relational change without confirming GV.
 
 The open question is what makes the two abstract opposite contributions physically
 real rather than an arbitrary decomposition of zero, and what measurement could
