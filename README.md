@@ -161,22 +161,31 @@ Operational product repositories are outside this research launch; local
 ## Foundational GV research — December 24, 2026
 
 The [December 24 connection research archive](research/2026-12-24-gv-connection/README.md)
-preserves 16 original reports, the evolving assumptions, negative results,
-and the next proposed test. This is an exploratory foundational track, not
-a revision of the empirical evidence standard above.
+preserves 20 research reports (16 original reports and four Claude independent
+reviews), the evolving assumptions, negative results, corrections, and current
+research question. This is an exploratory foundational track, not a revision
+of the empirical evidence standard above.
 
 The current working model postulates an unchanged eternal source as an abstract
-opposite balance (+q, −q), q ≠ 0, a unique first manifested moment, continuous
+opposite balance {+q, −q}, q ≠ 0, a unique first manifested moment, continuous
 dependence on the source, and continuous preservation of both distinct opposite
 contributions (Case B). It does not identify q with electric charge or derive
 physical energy, space, motion, causality, or clock rates.
 
-The latest analysis distinguishes pair preservation from whole-state neutrality
-and neutrality of individual parts. Whole-state neutrality remains a candidate,
-not an adopted law. Static histories remain admissible; no new empirical
-prediction or physical GV candidate has been established. The pending test
-will examine whether global neutrality constrains changes across parts without
-assuming a physical coupling. No tuning; no new validation run is claimed.
+The independent review corrected an overbroad local-neutrality claim and clarified
+that global neutrality follows conditionally from genuine reversal symmetry plus
+unique admissibility, neither established by Case B. The sign-invariant abstract
+imbalance D = (n₊ − n₋)² can be modeled by ordinary coherent optical interference
+under specified conditions; that analogy does not establish a physical source pair
+or a new GV prediction. Global neutrality, uniqueness and a physical reversal
+operation remain unadopted; static histories remain admissible.
+
+The open question is what makes the two abstract opposite contributions physically
+real rather than an arbitrary decomposition of zero, and what measurement could
+distinguish the proposed relationship from ordinary physics. No new empirical
+prediction or physical GV candidate has been established. No tuning or new
+validation run is claimed. Original reports remain accessible with corrections
+documented in the archive.
 
 ## Evidence Ledger
 
