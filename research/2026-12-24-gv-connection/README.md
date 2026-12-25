@@ -2,7 +2,7 @@
 
 **Status: exploratory theory; no new empirical prediction established.**
 
-This archive preserves the twenty research reports provided during the December 24 discussion (sixteen original Grok reports and four Claude independent-review responses), plus the conceptual decisions and unresolved questions. The reports are retained as received; the four Claude responses include an added provenance header. Corrections are recorded here and in the subsequent review reports without rewriting the original record. Their references to scripts and numerical output are historical; those separate scripts and outputs were not provided in this exchange and are not included in this archive. The reports' numerical results are reported results, not independently rerun or externally audited here.
+This archive preserves the twenty-four research reports provided during the December 24 discussion (sixteen original Grok reports and eight Claude review and trial-model responses), plus the conceptual decisions and unresolved questions. The reports are retained as received; the eight Claude responses include an added provenance header. Corrections are recorded here and in the subsequent review reports without rewriting the original record. Their references to scripts and numerical output are historical; those separate scripts and outputs were not provided in this exchange and are not included in this archive. The reports' numerical results are reported results, not independently rerun or externally audited here.
 
 ## Working interpretation (postulates, not derived physics)
 
@@ -39,6 +39,10 @@ This archive preserves the twenty research reports provided during the December 
 | [18 — Uniqueness versus reversal](18-claude-uniqueness-and-reversal.md) | Unique state plus actual reversal symmetry implies neutrality; a reversal-closed set alone does not. Ensemble neutrality requires an appropriate symmetric measure and integrability. |
 | [19 — Sign-invariant imbalance](19-claude-sign-invariant-imbalance.md) | For finite equal-magnitude opposite contributions, D = (n₊ − n₋)² is invariant under reversal. It is an abstract count, not a physical observable. |
 | [20 — Optical interference](20-claude-optical-interference.md) | Coherent matched waves operationalize relative phase and a model of D, but ordinary optics already supplies those results; Case B adds no falsifiable restriction. |
+| [21 — Page–Wootters trial](21-claude-page-wootters-trial.md) | A constrained stationary quantum whole can exhibit clock-conditioned evolution; this is existing physics, not a GV derivation. |
+| [22 — Coherence and energy reference](22-claude-coherence-and-energy-reference.md) | Identical energy populations can exhibit distinct dynamics depending on coherence. Energy signs depend on reference; the level gap and correlation survive. Case B fixes no coherence. |
+| [23 — Unity, purity, nonseparability](23-claude-unity-purity-and-entanglement.md) | Unity as balance or classical correlation permits static examples and incoherent mixtures. Quantum purity plus both correlated branches is sufficient in the restricted model, not derived; a purified environment can conceal coherence locally. |
+| [24 — Exhaustive clock–rest split](24-claude-exhaustive-clock-rest.md) | With a pure constrained whole, exhaustive R, distinct correlated energy branches and suitable clock states, full conditional R evolves even when reduced subsystems are static. Still conventional physics, with no first moment or GV-specific prediction. |
 
 ## Additional analytical conclusions from the discussion
 
@@ -116,6 +120,38 @@ For finite nonzero ±q carriers of equal magnitude, N(X) = q(n₊ − n₋). Sum
 
 Claude compared D with conventional coherent wave interference. For equal-amplitude, coherent matched waves, phase difference determines measured intensity proportional to |a+b|²; opposite phases can cancel in the selected mode. In a lossless beam splitter, energy is redistributed between outputs rather than destroyed by a dark port. Amplitude is not energy. Ordinary optics already predicts this behavior. A zero total field does not establish hidden separately real components, and Case B does not identify a particular physical source pair or exclude conventional results. This route supplies an operational analogy but **no GV-specific empirical prediction**, and does not establish light before spacetime.
 
-### Current stopping point and next research question
+### Stopping point after the optical review
 
 **What makes the two opposite contributions physically real rather than merely a mathematical decomposition of zero?** A physically identifiable pair and a reproducible measurement or intervention would be needed to distinguish it from an arbitrary decomposition. The next fruitful advance would be an independently motivated identification and a prospectively specified difference from a conventional baseline; neither exists yet. Leave the optical analogy and conditional global-neutrality argument intact; do not tune or continue algebraic balance tests merely to force a breakthrough. Case B remains the adopted working postulate, not confirmed physics. No physical measurements, new simulations, or distinctive empirical predictions were established during these reviews.
+
+## Relational-time trial model — December 24 evening (Reports 21–24)
+
+Claude proposed the established Page–Wootters relational-time mechanism as a trial model for the intuition that an unchanged whole could contain change and that time might be relational. This is the strongest conventional trial model examined in this discussion, **not an adopted GV physical law or a derivation of the source**. The quantum constrained whole has not been shown to be the eternal source or the first manifestation.
+
+### Clock-conditioned change versus simple balance
+
+With an assumed quantum clock C and remaining system R, let H = H_C + H_R and impose HΨ = 0. In the illustrated two-branch model, distinct clock energy eigenstates are correlated with distinct opposite rest energy eigenstates. A coherent superposition and an incoherent mixture can have the same energy populations and both satisfy the constraint. The coherent state gives evolving conditional expectation values of noncommuting rest observables; the incoherent mixture is static for those observables, while partial coherence gives a reduced oscillation amplitude.
+
+Under equal-and-opposite changes of energy reference, H_C → H_C + κI and H_R → H_R − κI, the total Hamiltonian is unchanged. Conditional observable dynamics are unchanged up to an overall phase. Absolute opposite energy labels can become {0, −2E} in the rest; the level gap and correlations are invariant. Therefore opposite energy signs are not a physically established identification of GV's q. Case B does not select these particular energy branches or their coherence.
+
+### Unity and the exhaustive clock–rest correction
+
+Balance alone, classical correlation, and the statement that the source is one whole do not independently establish a pure quantum state or entanglement. A single product eigenstate can be stationary even if pure. In the restricted two-branch model, purity of the clock–rest state together with nonzero weights in both distinct correlated branches is sufficient for coherence; partial coherence can also produce evolution, so full purity is not necessary for all relational change. A globally pure state can give an incoherent reduced clock–subsystem state if another system carries which-branch information.
+
+Report 24 addresses that last observation by including **all remaining manifested degrees of freedom** in R, including an environment. Under explicitly assumed conditions,
+   
+Ψ = √p |−E⟩_C |χ₊⟩_R + √(1−p) |+E⟩_C |χ₋⟩_R, with 0 < p < 1 and E ≠ 0,
+
+and H_Rχ± = ±Eχ±. If the clock reading projects onto both branches with nonzero overlap, the normalized conditional pure state of full R has two nonzero weights w and 1−w and a changing relative phase. Its overlap satisfies
+
+|⟨ψ_R(0)|ψ_R(t)⟩|² = 1 − 4w(1−w) sin²(Et/ħ).
+
+For 0 < w < 1 the conditional ray changes periodically with period πħ/|E|. The notation t = 0 here is a conventional clock-reading origin, not the first moment of GV creation. Local reduced states can remain static while a suitable joint observable of the subsystem and environment has oscillating correlations. Observation requires joint access and a measurement protocol; the whole changing does not guarantee what an internal observer can measure. Exhaustive R removes the hidden-environment loophole for the **conditional full-state result under the trial assumptions**, not for accessibility, purity verification, or clock choice.
+
+The earlier phrase "no relational change without entanglement" applies to the restricted two-qubit trial model, not relational change in general. Classical constrained models can also have change relative to a clock.
+
+### Current checkpoint
+
+The conventional result illustrates a stationary whole with clock-conditioned internal change. It does not explain creation, derive a minimum moment (the illustrated clock is periodic), provide an arrow of time, physically identify the source pair, or yield a distinct GV prediction. The adopted abstract Case B postulate remains unchanged; GV does not currently derive a Hilbert space, Born rule, total Hamiltonian constraint, exhaustive clock–rest factorization, appropriate clock reading states, global purity, correlated branches, or coherence. No clock-selection principle has been established, and an alternative choice of clock may change the conditional description. Nothing in this trial model warrants adopting these ingredients solely to recover the desired result.
+
+Retain this model as an illustration and stop extending it unless there is an independently motivated GV-specific physical principle. The research question remains what makes the opposite contributions physically real and what independently specified observation or intervention would distinguish GV from conventional physics. A future clock-related proposal would need to identify clock and rest (or justify an empirically equivalent clock-independent rule), account for relevant coherence, and specify a test against established relational quantum mechanics, including finite-clock and environmental effects. No tuning. No physical measurement or new empirical prediction is claimed.
